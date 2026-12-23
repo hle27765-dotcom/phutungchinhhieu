@@ -266,6 +266,46 @@
     .tn-mega-card{padding:17px;border:1px solid #dce3ee;border-radius:12px;text-align:left;background:white;display:flex;flex-direction:column;gap:8px}.tn-mega-card:hover{color:#0038ff;border-color:#0038ff}.dark .tn-mega-card{background:#19202e;border-color:#344155}.tn-mega-card strong{font-size:17px;font-weight:800}.tn-mega-card small{font-size:13px;color:#64748b;line-height:1.55}.dark .tn-mega-card small{color:#cbd5e1}
     @media(max-width:640px){.tn-extras{padding:24px 16px 38px}.tn-branch-card{grid-template-columns:1fr;gap:10px;padding:13px}.tn-branch-photo{height:180px}.tn-contact-form{padding:18px}.tn-page-tab{font-size:12px;padding:9px 12px}.tn-contact-item{font-size:14px}}
 
+      /* Smart vehicle finder — compact enhancement to the existing catalog */
+    .tn-finder-section{padding:24px 0 8px;background:#f4f6f9;scroll-margin-top:150px}
+    .dark .tn-finder-section{background:#11151d}
+    .tn-finder-panel{border:1px solid #d9e2f1;border-top:3px solid #0038ff;border-radius:17px;background:white;padding:21px 24px;box-shadow:0 5px 18px #12234d09}
+    .dark .tn-finder-panel{background:#141821;border-color:#29354a;border-top-color:#5b7dff}
+    .tn-finder-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .tn-finder-icon{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;background:#edf2ff;color:#0038ff}
+    .dark .tn-finder-icon{background:#243261;color:#8fafff}
+    .tn-finder-heading h2{font-size:1.24rem;line-height:1.35;font-weight:850;color:#142247}
+    .dark .tn-finder-heading h2{color:#f1f5f9}
+    .tn-finder-heading p{font-size:13px;line-height:1.5;color:#64748b;margin-top:3px}
+    .dark .tn-finder-heading p,.dark .tn-finder-foot p{color:#a9b6cc}
+    .tn-finder-fields{display:grid;grid-template-columns:1fr 1.28fr 1.1fr 1.35fr auto;gap:12px;align-items:end}
+    .tn-finder-field{min-width:0}
+    .tn-finder-field label{display:block;font-size:12px;font-weight:750;margin:0 0 7px;color:#334155}
+    .dark .tn-finder-field label{color:#dbe5f7}
+    .tn-finder-field label span{font-size:10px;font-weight:500;color:#64748b}
+    .tn-finder-field select{width:100%;height:45px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#18233c;font-size:14px}
+    .dark .tn-finder-field select{background:#0b0e14;color:#e2e8f0;border-color:#39465b}
+    .tn-finder-field select:disabled{opacity:.56;cursor:not-allowed}
+    .tn-finder-field select:focus,.tn-finder-submit:focus-visible,.tn-finder-reset:focus-visible{outline:2px solid #456eff;outline-offset:3px}
+    .tn-finder-submit{height:45px;white-space:nowrap;border-radius:10px;background:#0038ff;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 19px;font-weight:800;font-size:14px}
+    .tn-finder-submit:hover{background:#002ad1}.tn-finder-submit:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}.dark .tn-finder-submit:disabled{background:#2d384b;color:#97a5bb}
+    .tn-finder-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:13px}
+    .tn-finder-foot p{font-size:11px;color:#64748b;line-height:1.5;flex:1 1 250px}
+    .tn-finder-strict{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:650}.tn-finder-strict input{width:16px;height:16px;accent-color:#0038ff}
+    .tn-finder-reset{font-size:12px;font-weight:750;color:#0038ff;text-decoration:underline;white-space:nowrap}
+    .dark .tn-finder-reset{color:#90b0ff}
+    .tn-finder-results{border:1px solid #cbd9f8;border-radius:12px;background:#eff4ff;padding:13px 16px;margin-bottom:16px;color:#183f9b}
+    .dark .tn-finder-results{background:#1a2749;border-color:#354e82;color:#c5d7ff}
+    .tn-finder-results p{font-size:12px;line-height:1.6;margin-top:4px}
+    .tn-finder-result-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .tn-finder-result-actions button{font-size:12px;font-weight:750;text-decoration:underline}
+    .tn-fit-mark{display:block;padding:5px 7px;font-size:10px;line-height:1.45;font-weight:650;border-radius:6px;background:#eff4ff;color:#214699}
+    .tn-fit-mark.year{background:#eaf8ef;color:#176b39}.tn-fit-mark.unknown{background:#fff5db;color:#855a00}
+    .dark .tn-fit-mark{background:#1e3056;color:#bdd1ff}.dark .tn-fit-mark.year{background:#193d2a;color:#a6e1b7}.dark .tn-fit-mark.unknown{background:#433517;color:#f9d878}
+    @media(max-width:1050px){.tn-finder-fields{grid-template-columns:repeat(4,minmax(0,1fr))}.tn-finder-submit{grid-column:1/-1}}
+    @media(max-width:640px){.tn-finder-section{padding-top:15px;scroll-margin-top:175px}.tn-finder-panel{padding:17px 13px}.tn-finder-heading{gap:10px;margin-bottom:15px}.tn-finder-icon{width:38px;height:38px}.tn-finder-heading h2{font-size:1rem}.tn-finder-heading p{font-size:12px}.tn-finder-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.tn-finder-field label{font-size:11px}.tn-finder-field select{height:43px;font-size:13px;padding:0 6px}.tn-finder-field label span{display:none}.tn-finder-submit{height:44px}.tn-finder-foot{gap:9px}}
+
+    .tn-finder-strict.hidden,.tn-finder-reset.hidden,.tn-finder-results.hidden{display:none!important}
   </style>
 
   <!-- Persist Theme Before Paint (Default: Sáng & Xanh) -->
@@ -427,6 +467,7 @@
             <a href="#san-pham" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-[#0038FF] hover:bg-[#002AD1] text-white text-sm font-bold transition-colors">
               Khám Phá Sản Phẩm
             </a>
+            <a href="#vehicle-finder" onclick="event.preventDefault();scrollVehicleFinder()" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-slate-300 dark:border-slate-700 hover:border-[#0038FF] text-slate-900 dark:text-white text-sm font-bold transition-colors">Tìm phụ tùng theo xe</a>
             <a href="#chi-nhanh-tram-ban-le" onclick="showSitePage('branches','retail',event)" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-slate-300 dark:border-slate-700 hover:border-[#0038FF] text-slate-900 dark:text-white text-sm font-bold transition-colors">
               Xem Hệ Thống Trạm
             </a>
@@ -449,6 +490,28 @@
     <section class="py-5 bg-[#f4f6f9] dark:bg-[#11151d] border-b border-slate-200/80 dark:border-slate-800/80">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div id="brand-logo-strip" class="flex items-center gap-3 overflow-x-auto pb-1"></div>
+      </div>
+    </section>
+
+    <!-- Optional product-first vehicle application finder -->
+    <section id="vehicle-finder" class="tn-finder-section" aria-labelledby="finder-title">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="tn-finder-panel">
+          <div class="tn-finder-heading">
+            <div class="tn-finder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17l4-7h5l3 7M14 10l-1-4h4M9 10l-3 0M9 10l4 7H5"/></svg></div>
+            <div><h2 id="finder-title">Tìm phụ tùng theo dòng xe</h2><p>Không nhớ mã phụ tùng? Chọn xe của bạn để tìm sản phẩm trong danh mục.</p></div>
+          </div>
+          <form id="vehicle-finder-form">
+            <div class="tn-finder-fields">
+              <div class="tn-finder-field"><label for="finder-maker">Hãng xe</label><select id="finder-maker" required><option value="">Chọn hãng xe</option></select></div>
+              <div class="tn-finder-field"><label for="finder-model">Dòng xe</label><select id="finder-model" required disabled><option value="">Chọn hãng xe trước</option></select></div>
+              <div class="tn-finder-field"><label for="finder-year">Đời xe <span>(không bắt buộc)</span></label><select id="finder-year"><option value="">Không rõ / tất cả</option></select></div>
+              <div class="tn-finder-field"><label for="finder-part">Loại phụ tùng</label><select id="finder-part"><option value="">Tất cả phụ tùng</option></select></div>
+              <button type="submit" id="finder-submit" class="tn-finder-submit" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>Tìm phụ tùng</button>
+            </div>
+            <div class="tn-finder-foot"><label class="tn-finder-strict hidden" id="finder-strict-wrap"><input type="checkbox" id="finder-strict">Chỉ hiển thị sản phẩm có ghi năm đã chọn</label><p id="finder-form-note">Dựa trên tên, thẻ và mô tả ứng dụng trong catalog; vui lòng đối chiếu mã phụ tùng trước khi mua.</p><button type="button" id="finder-reset" class="tn-finder-reset hidden">Xóa lựa chọn</button></div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -597,6 +660,7 @@
 
           <!-- Right Product Grid -->
           <div class="flex-1 min-w-0">
+            <div id="finder-results" class="tn-finder-results hidden" role="status" aria-live="polite"></div>
             <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
             <div id="pagination" class="mt-8 flex flex-wrap justify-between items-center gap-4"></div>
 
@@ -1205,7 +1269,7 @@
       .replace(/\bshmode\b/g,'sh mode').replace(/\bpg[- ]?1\b/g,'pg1')
       .replace(/\b(?:cup|cub)\s*(50|70|90|100|110|125)\b/g,'cub $1').replace(/\bcup\b/g,'cub');
     const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const state = { category:'Tất cả', brand:'', vehicle:'Tất cả', minPrice:null, maxPrice:null, sort:'popular', search:'', page:1, cart:[], detail:null, detailQty:1, homeScroll:0, detailTab:'description' };
+    const state = { category:'Tất cả', brand:'', vehicle:'Tất cả', fitment:null, minPrice:null, maxPrice:null, sort:'popular', search:'', page:1, cart:[], detail:null, detailQty:1, homeScroll:0, detailTab:'description' };
     const fmtVND = n => n === null || n === undefined ? 'Liên hệ' : Number(n).toLocaleString('vi-VN') + '₫';
     const fmtProductPrice=p=>p.price===null?'Liên hệ':p.priceMax!=null&&p.priceMax>p.price?fmtVND(p.price)+' – '+fmtVND(p.priceMax):fmtVND(p.price);
     const canBuy = p => !!(p && p.inStock && p.purchasable && p.price !== null);
@@ -1298,7 +1362,7 @@
       const n=Math.round(p.rating || 0);
       return `<div class="flex items-center gap-1.5 text-xs" aria-label="${p.rating} trên 5, ${p.reviewCount} đánh giá"><span class="text-amber-400 tracking-wide" aria-hidden="true">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span><span class="text-slate-500 dark:text-slate-400">(${p.reviewCount})</span></div>`;
     }
-    function card(p) {
+    function card(p, showFitment=false) {
       const id=escapeHTML(p.id);
       return `<article class="group flex flex-col min-w-0 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-[#0038FF]/50 transition-colors">
         <div class="relative aspect-[4/3] bg-white overflow-hidden">
@@ -1309,6 +1373,7 @@
         <div class="p-4 flex flex-col flex-1 gap-2">
           <div class="text-[10px] uppercase tracking-wide font-bold text-[#0038FF] dark:text-blue-400">${escapeHTML(p.subcategory||p.category)}</div>
           <button data-product="${id}" type="button" class="text-left text-sm font-bold text-slate-900 dark:text-white leading-snug hover:text-[#0038FF] dark:hover:text-blue-400">${escapeHTML(p.name)}</button>
+          ${showFitment===true&&state.fitment?finderBadge(p):''}
           ${stars(p)}
           <div class="mt-auto pt-1 font-mono text-base font-extrabold text-slate-800 dark:text-slate-100">${fmtProductPrice(p)}</div>
         </div>
@@ -1324,6 +1389,7 @@
       let list=PRODUCTS.filter(p=> categoryMatch(p,state.category)
         && (!state.brand || p.brand===state.brand)
         && (state.vehicle==='Tất cả' || p.vehicles.includes(state.vehicle))
+        && (!state.fitment || finderMatches.has(p.id))
         && (state.minPrice===null || (p.price!==null && p.price>=state.minPrice))
         && (state.maxPrice===null || (p.price!==null && p.price<=state.maxPrice))
         && terms.every(q=>p.searchIndex.includes(q)));
@@ -1331,22 +1397,24 @@
       else if(state.sort==='price-desc')list.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));
       else if(state.sort==='reviews')list.sort(compareReviews);
       else if(state.sort==='newest')list.sort(compareNewest);
-      else list.sort(compareSales);
+      else list.sort((a,b)=>state.fitment?(finderMatches.get(b.id).score-finderMatches.get(a.id).score||compareSales(a,b)):compareSales(a,b));
       document.getElementById('product-count').textContent=list.length;
       const pill=document.getElementById('active-filter-pill');
       const filters=[];
       if(state.category!=='Tất cả')filters.push(categoryLabel(state.category));
       if(state.brand)filters.push(state.brand);
       if(state.vehicle!=='Tất cả')filters.push(state.vehicle);
+      if(state.fitment)filters.push(state.fitment.maker+' '+state.fitment.model+(state.fitment.year?' '+state.fitment.year:'')+(state.fitment.part?' / '+finderPartLabels[state.fitment.part]:''));
       if(state.search)filters.push(state.search);
       if(state.minPrice!==null||state.maxPrice!==null)filters.push(`${fmtVND(state.minPrice??0)} – ${state.maxPrice===null?'∞':fmtVND(state.maxPrice)}`);
       pill.classList.toggle('hidden',!filters.length);
       document.getElementById('active-filter-text').textContent=filters.join(' • ');
+      finderResultSummary(list);
       const grid=document.getElementById('product-grid');
       document.getElementById('empty-state').classList.toggle('hidden',list.length!==0);
       const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
       state.page=Math.min(Math.max(1,state.page),pages);
-      grid.innerHTML=list.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE).map(card).join('');
+      grid.innerHTML=list.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE).map(p=>card(p,true)).join('');
       wireCards(grid);
       renderPagination(list.length,pages);
     }
@@ -1515,6 +1583,7 @@
     // 9. Vehicle Fitment Pills
     document.querySelectorAll('.veh-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if(state.fitment)finderClearSelection(true,false);
         state.vehicle = btn.dataset.vehicle;
         document.querySelectorAll('.veh-btn').forEach(b => {
           b.className = b === btn
@@ -1547,6 +1616,7 @@
     });
 
     function resetAllFilters() {
+      finderClearSelection(true,false);
       state.category = 'Tất cả';
       state.brand = '';
       state.vehicle = 'Tất cả';
@@ -2798,7 +2868,165 @@
       document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleBranchMenu(false);});
     }
 
+    // Product-fitment lookup: actual catalog wording, never invented cross-fitment.
+    // Exact variants are separated where catalog labels permit. Broader options are marked as families.
+    const finderModels={
+      'Honda':[['Wave (tất cả phiên bản)','wave'],['Wave RS','wave rs'],['Wave RSX','wave rsx','rsx'],['Wave Alpha','wave alpha','w alpha'],['Wave RS China','wave rs china','wave rs trung quoc','waverscn','wave rscn','wave rs cn','rscn'],['Dream / Super Dream','dream','super dream'],['Vision','vision'],['Air Blade','air blade','airblade'],['Lead','lead'],['SH (không gồm SH Mode)','sh','shvn','sh y','sh nhap'],['SH Mode','sh mode','shmode'],['Future','future','ftneo'],['Blade','blade'],['Winner (tất cả phiên bản)','winner'],['Winner X','winner x','winnerx'],['Sonic','sonic'],['Cub / Super Cub','cub','super cub'],['PCX','pcx'],['Vario','vario'],['Click','click'],['Scoopy','scoopy'],['Spacy','spacy'],['Dylan','dylan'],['MSX','msx'],['Monkey','monkey'],['ADV','adv'],['Rebel','rebel'],['CBR','cbr'],['CB (dòng CB)','cb125','cb150','cb300','cb400','cb500','cb650','cb750','cb1000'],['Dio','dio'],['Grom','grom']],
+      'Yamaha':[['Exciter','exciter','exiter'],['Sirius','sirius'],['Jupiter','jupiter'],['PG-1','pg1'],['Grande','grande','granade'],['Janus','janus'],['NVX / Aerox','nvx','aerox'],['FreeGo','freego','free go'],['Nouvo','nouvo'],['Mio','mio'],['Taurus','taurus'],['Fino','fino'],['R15 / YZF-R15','r15','yzf r15','yzf-r15'],['FZ','fz'],['MT','mt15','mt-15','mt03','mt-03','mt07','mt-07','mt09','mt-09','mt10','mt-10'],['XSR','xsr'],['NMAX','nmax'],['TFX','tfx'],['Luvias','luvias']],
+      'Suzuki':[['Raider','raider'],['Satria','satria'],['Viva','viva'],['Axelo','axelo'],['Smash','smash'],['GSX','gsx'],['Hayate','hayate'],['Address','address']],
+      'SYM':[['Attila','attila'],['Elizabeth','elizabeth'],['Angel','angel'],['Elegant','elegant']],
+      'Piaggio / Vespa':[['Vespa (tất cả phiên bản)','vespa'],['LX','vespa lx','piaggio lx','lx125','lx150'],['Sprint','sprint'],['Primavera','primavera'],['Liberty','liberty'],['Medley','medley'],['GTS','vespa gts','gts'],['Zip','piaggio zip','zip']],
+      'VinFast':[['Klara','klara'],['Feliz','feliz'],['Vento','vento'],['Evo200 / Evo Grand','evo200','evo 200','evo grand'],['Theon','theon'],['Vero X','vero x','vero-x'],['Ludo','ludo'],['Impes','impes']],
+      'Kawasaki':[['Ninja','ninja'],['Versys','versys'],['Z650','z650'],['Z900','z900'],['Vulcan','vulcan']],
+      'KTM':[['Duke','duke'],['RC','ktm rc','rc125','rc200','rc250','rc390'],['Adventure','ktm adventure']],
+      'Royal Enfield':[['Himalayan','himalayan','hymalyan'],['Interceptor','interceptor'],['Meteor','meteor','remeteor']],
+      'Triumph':[['Bonneville','bonneville'],['Tiger','triumph tiger'],['Street Triple','street triple'],['Trident','trident']],
+      'BMW':[['GS','bmw gs','r1200gs','r1250gs','f800gs','f850gs','g310gs'],['S1000RR','s1000rr'],['R nineT','r nine t','r ninet']],
+      'Ducati':[['Monster','ducati monster','monster'],['Multistrada','multistrada'],['Panigale','panigale'],['Scrambler','ducati scrambler']]
+    };
+    const finderPartLabels={chain:'Nhông sên dĩa / sên rời',camchain:'Sên cam',bearing:'Bạc đạn / vòng bi',lighting:'Bóng đèn',wiper:'Gạt mưa',horn:'Còi xe',cvt:'Dây curoa / bi nồi / ắc nồi',clutch:'Nồi xe / ly hợp',tyre:'Lốp xe / săm',suspension:'Phuộc / trợ lực',rim:'Vành / căm / hộp sên',spark:'Bugi',brake:'Bố thắng / phanh',air:'Lọc gió',oil:'Nhớt / nước mát',battery:'Bình ắc quy',paint:'Sơn xe',tools:'Dụng cụ',other:'Phụ tùng khác'};
+    let finderMatches=new Map(),finderIndex=null;
+    const finderEl=id=>document.getElementById(id);
+    const finderOption=(value,label)=>'<option value="'+escapeHTML(value)+'">'+escapeHTML(label)+'</option>';
+    const finderPatternCache=new Map();
+    function finderModelPattern(model){
+      if(!finderPatternCache.has(model)){
+        // Allow compact capacities (DREAM110, RSX110, SHMODE2020) but not longer
+        // alphabetic suffixes, e.g. RS must not match RSX.
+        const aliases=[...new Set(model.slice(1).map(vehicleAliasNorm).filter(Boolean))].sort((a,b)=>b.length-a.length);
+        const escaped=aliases.map(x=>x.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'[\\s-]*'));
+        finderPatternCache.set(model,new RegExp('(?:^|[^a-z0-9])('+escaped.join('|')+')(?=$|[^a-z])','g'));
+      }
+      const result=finderPatternCache.get(model);result.lastIndex=0;return result;
+    }
+    function finderModelText(text,model){
+      let t=vehicleAliasNorm(text);
+      const name=model[0];
+      if(name==='Blade')t=t.replace(/\bair[\s-]*blade(?:\s*\d+)?\b/g,' ');
+      if(name==='SH (không gồm SH Mode)')t=t.replace(/\bsh[\s-]*mode(?:\s*\d+)?\b/g,' ');
+      // A Chinese-market RS variant is not interchangeable with other RS kits.
+      if(name==='Wave RS')t=t.replace(/\b(?:wave[\s-]*rs[\s-]*(?:china|trung quoc|cn)|waverscn|wave rscn|rscn)\b/g,' ');
+      if(name==='Wave RSX')t=t.replace(/\b(?:wave[\s-]*rs[\s-]*(?:china|trung quoc|cn)|waverscn|wave rscn|rscn)\b/g,' ');
+      return t;
+    }
+    function finderRanges(text,model){
+      const t=finderModelText(text,model),re=finderModelPattern(model);
+      const hits=[...t.matchAll(re)],ranges=[];
+      for(const hit of hits){
+        const after=t.slice(hit.index+hit[0].length,hit.index+hit[0].length+65);
+        // Require the year directly after this model, its capacity, or one explicit
+        // model code. Avoid taking an unrelated product/spec/second model's year.
+        const year=after.match(/^\s*(?:(?:50|70|90|100|110|115|125|135|150|155|160|175|200|250|300|350|400|500|650|750|800|900|1000|1200)(?:\s*cc)?(?:\s*[/\-]\s*\d{2,4})?\s*)?(?:[-\s(]*(?:k[a-z0-9]{2,3}|[a-z]\d[a-z0-9]{1,3})\s*)?[\s(,-]*(?:(?:doi\s*)|(?:nam\s*))?((?:19|20)\d{2}|['’‘]\d{2})(?!\d)(?:\s*(?:-|den|to|~)\s*((?:19|20)\d{2}|['’‘]?\d{2}|nay|hien tai))?(\s*(?:\+|>|den nay|toi nay))?/);
+        if(!year)continue;
+        const parse=y=>{const n=Number(y.replace(/['’‘]/g,''));return n<100?(n>=80?1900+n:2000+n):n;};
+        const start=parse(year[1]),end=year[3]||['nay','hien tai'].includes(year[2])?2026:year[2]?parse(year[2]):start;
+        if(start>=1980&&start<=2026&&end>=start&&end<=2026)ranges.push([start,end]);
+      }
+      return {hit:hits.length>0,ranges};
+    }
+    function finderBuildIndex(){
+      if(finderIndex)return finderIndex;
+      // Restrict description evidence to marked fitment/application text. Do not
+      // treat general articles, comparisons, SKU strings or model metadata as proof.
+      const application=/\b(?:ung dung|tuong thich|phu hop|lap cho|lap dat cho|dung cho|danh cho|ap dung|su dung cho|dong xe|cho xe|xe ap dung)\b/;
+      const negative=/\b(?:khong (?:phu hop|tuong thich|dung|lap|danh cho)|ngoai tru|loai tru|khong nen lap)\b/;
+      finderIndex=PRODUCTS.map(p=>{
+        const pieces=String(p.description||'').replace(/<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)>/gi,' ').replace(/<\/?(?:p|div|ul|ol|li|tr|br|h[1-6]|table)\b[^>]*>/gi,'\n').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').split(/\n|[;•]/).map(x=>x.trim()).filter(Boolean);
+        let carry=0;const apps=[];
+        for(const line of pieces){
+          const n=norm(line);
+          if(n.length>900){carry=0;continue;}
+          if(negative.test(n)){carry=0;continue;}
+          if(application.test(n)){apps.push(line);carry=2;}
+          else if(carry&&line.length<350&&!/^(?:thong so|dac diem|xuat xu|bao hanh|luu y|kich thuoc|huong dan)\b/.test(n)){apps.push(line);carry--;}
+          else carry=0;
+        }
+        return {p,title:p.name,tags:(p.tags||[]).filter(x=>norm(x)!==norm(p.sku)),apps,negative};
+      });return finderIndex;
+    }
+    function finderEvidence(row,model,year){
+      const title=finderRanges(row.title,model);
+      const tags=row.tags.map(t=>finderRanges(t,model)).filter(x=>x.hit);
+      const apps=row.apps.map(t=>finderRanges(t,model)).filter(x=>x.hit);
+      if(row.negative.test(norm(row.title)))return null;
+      const source=title.hit?'title':apps.length?'application':tags.length?'tag':null;
+      if(!source)return null;
+      // Year constraints come only from title or marked application text, never tags.
+      const ranges=[...title.ranges,...apps.flatMap(x=>x.ranges)];
+      if(year&&ranges.length&&!ranges.some(([a,b])=>year>=a&&year<=b))return null;
+      const yearStatus=year?(ranges.some(([a,b])=>year>=a&&year<=b)?'exact':'unknown'):'model';
+      return {source,yearStatus,score:(yearStatus==='exact'?100:0)+(source==='title'?30:source==='application'?20:10)};
+    }
+    function calculateFinderMatches(selection){
+      const result=new Map();const model=finderModels[selection.maker]?.find(m=>m[0]===selection.model);
+      if(!model)return result;
+      for(const row of finderBuildIndex()){
+        if(selection.part&&row.p.group!==selection.part)continue;
+        const evidence=finderEvidence(row,model,Number(selection.year)||null);
+        if(evidence&&(!selection.strict||evidence.yearStatus==='exact'))result.set(row.p.id,evidence);
+      }
+      return result;
+    }
+    function finderUpdateFields(){
+      const maker=finderEl('finder-maker').value,model=finderEl('finder-model'),year=finderEl('finder-year').value;
+      const old=model.value;
+      model.innerHTML=finderOption('',maker?'Chọn dòng xe':'Chọn hãng xe trước')+(finderModels[maker]||[]).map(m=>finderOption(m[0],m[0])).join('');
+      model.disabled=!maker;model.value=(finderModels[maker]||[]).some(m=>m[0]===old)?old:'';
+      finderEl('finder-submit').disabled=!maker||!model.value;
+      finderEl('finder-strict-wrap').classList.toggle('hidden',!year);
+      if(!year)finderEl('finder-strict').checked=false;
+      finderEl('finder-reset').classList.toggle('hidden',!maker&&!year&&!finderEl('finder-part').value&&!state.fitment);
+    }
+    function finderApplySelection(s){
+      if(!finderModels[s.maker]?.some(m=>m[0]===s.model))return false;
+      s={maker:s.maker,model:s.model,year:s.year||'',part:s.part||'',strict:!!(s.year&&s.strict)};
+      // New fitment search starts from all products. Subsequent category, brand, price
+      // and keyword filters can refine it without discarding selections.
+      resetAllFilters();
+      finderEl('finder-maker').value=s.maker;finderUpdateFields();finderEl('finder-model').value=s.model;
+      finderEl('finder-year').value=s.year;finderEl('finder-part').value=s.part;finderEl('finder-strict').checked=s.strict;
+      state.fitment=s;finderMatches=calculateFinderMatches(s);finderUpdateFields();
+      renderProducts();scrollCatalog();return true;
+    }
+    function finderClearSelection(resetForm=true,rerender=false){
+      state.fitment=null;finderMatches=new Map();
+      if(resetForm&&finderEl('finder-maker')){
+        finderEl('finder-maker').value='';finderEl('finder-year').value='';finderEl('finder-part').value='';finderEl('finder-strict').checked=false;finderUpdateFields();
+      }
+      if(rerender)renderProducts();
+    }
+    function finderBadge(p){
+      const e=finderMatches.get(p.id);if(!e)return '';
+      const source=e.source==='title'?'Tên sản phẩm ghi dòng xe':e.source==='application'?'Mô tả ứng dụng ghi dòng xe':'Thẻ catalog nhắc dòng xe';
+      if(e.yearStatus==='exact')return '<span class="tn-fit-mark year">'+source+' · Ghi năm '+escapeHTML(state.fitment.year)+'</span>';
+      if(e.yearStatus==='unknown')return '<span class="tn-fit-mark unknown">'+source+' · Chưa rõ đời xe</span>';
+      return '<span class="tn-fit-mark">'+source+'</span>';
+    }
+    function finderResultSummary(list){
+      const panel=finderEl('finder-results'),s=state.fitment;if(!panel)return;
+      const sortLabel=finderEl('sort-select').querySelector('option[value="popular"]');if(sortLabel)sortLabel.textContent=s?'Ưu tiên thông tin ứng dụng':'Bán chạy nhất';
+      panel.classList.toggle('hidden',!s);
+      if(!s){panel.innerHTML='';return;}
+      const countExact=list.filter(p=>finderMatches.get(p.id)?.yearStatus==='exact').length;
+      const countUnknown=list.filter(p=>finderMatches.get(p.id)?.yearStatus==='unknown').length;
+      panel.innerHTML='<div class="flex flex-wrap items-center justify-between gap-2"><strong class="text-sm font-extrabold">'+escapeHTML(s.maker+' '+s.model+(s.year?' · '+s.year:'')+(s.part?' · '+(finderPartLabels[s.part]||s.part):''))+' · '+list.length+' sản phẩm</strong><div class="tn-finder-result-actions"><button type="button" onclick="scrollVehicleFinder()">Đổi xe</button><button type="button" onclick="finderClearSelection(true,true)">Xóa lọc theo xe</button></div></div>'+
+        (s.year?'<p>'+countExact+' sản phẩm có ghi năm '+escapeHTML(s.year)+(s.strict?' · Chỉ xem sản phẩm có ghi đúng năm.':' · '+countUnknown+' sản phẩm chưa xác minh đời xe.')+'</p>':'')+
+        '<p>'+(list.length?'Kết quả dựa trên thông tin được ghi trong catalog, không phải cam kết lắp vừa mọi phiên bản. Đối chiếu mã gốc, đời xe và thông số trước khi mua.':'Chưa tìm thấy sản phẩm theo lựa chọn này. Thử chọn tất cả đời xe, bỏ giới hạn năm hoặc tìm theo mã phụ tùng.')+'</p>';
+    }
+    function scrollVehicleFinder(){finderEl('vehicle-finder').scrollIntoView({behavior:'smooth',block:'start'});finderEl('finder-maker').focus({preventScroll:true});}
+    function initVehicleFinder(){
+      finderEl('finder-maker').innerHTML=finderOption('','Chọn hãng xe')+Object.keys(finderModels).map(m=>finderOption(m,m)).join('');
+      finderEl('finder-year').innerHTML=finderOption('','Không rõ / tất cả')+Array.from({length:37},(_,i)=>2026-i).map(y=>finderOption(String(y),String(y))).join('');
+      finderEl('finder-part').innerHTML=finderOption('','Tất cả phụ tùng')+Object.entries(finderPartLabels).filter(([k])=>PRODUCTS.some(p=>p.group===k)).map(([k,v])=>finderOption(k,v)).join('');
+      ['finder-maker','finder-year','finder-part'].forEach(id=>finderEl(id).addEventListener('change',finderUpdateFields));
+      finderEl('finder-model').addEventListener('change',()=>{finderEl('finder-submit').disabled=!finderEl('finder-model').value;});
+      finderEl('finder-reset').addEventListener('click',()=>finderClearSelection(true,true));
+      finderEl('vehicle-finder-form').addEventListener('submit',e=>{e.preventDefault();finderApplySelection({maker:finderEl('finder-maker').value,model:finderEl('finder-model').value,year:finderEl('finder-year').value,part:finderEl('finder-part').value,strict:finderEl('finder-strict').checked});});
+      finderUpdateFields();
+    }
+
     // Initial Render
+    initVehicleFinder();
     renderBrandStrip();
     render28Categories();
     renderProducts();
