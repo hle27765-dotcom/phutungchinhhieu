@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THIÊN NHẪN - PHUTUNGCHINHHIEU.VN | Phụ Tùng Xe Máy Chính Hãng</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            royal: {
+              DEFAULT: '#0038FF',
+              deep: '#0000EE',
+              hover: '#002AD1',
+              soft: '#EEF2FF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Subtle technical blueprint grid for hero showcase */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 56, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 56, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .dark .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Clean thin scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+  </style>
+
+  <!-- Persist Theme Before Paint (Default: Sáng & Xanh) -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('tn-theme-mode');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-white dark:bg-[#0B0E14] text-slate-900 dark:text-slate-100 antialiased selection:bg-[#0038FF] selection:text-white">
+
+  <!-- =========================================================
+       1. HEADER (Official Logo, Nav Links, Search, Theme, Cart)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0B0E14]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+      <!-- Official Thiên Nhẫn Logo (SVG) -->
+      <a href="#" onclick="showHomePage(event)" class="shrink-0 flex items-center focus:outline-none" aria-label="THIÊN NHẪN - PHUTUNGCHINHHIEU.VN">
+        <img
+          src="Logo.svg"
+          alt="Logo Thiên Nhẫn - phutungchinhhieu.vn"
+          class="h-10 sm:h-11 w-auto object-contain dark:hidden"
+        >
+        <img
+          src="Logo-dark.svg"
+          alt="Logo Thiên Nhẫn - phutungchinhhieu.vn"
+          class="hidden h-10 sm:h-11 w-auto object-contain dark:block"
+        >
+      </a>
+
+      <!-- Clean Primary Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-[14px] font-semibold text-slate-700 dark:text-slate-200">
+        <a href="#san-pham" onclick="showHomePage(); selectCategoryItem('Lốp Xe BRIDGESTONE')" class="hover:text-[#0038FF] dark:hover:text-blue-400 transition-colors">Lốp Xe</a>
+        <a href="#san-pham" onclick="showHomePage(); selectCategoryItem('Dây Curoa BANDO')" class="hover:text-[#0038FF] dark:hover:text-blue-400 transition-colors">Truyền Động</a>
+        <a href="#san-pham" onclick="showHomePage(); selectCategoryItem('Phuộc YSS')" class="hover:text-[#0038FF] dark:hover:text-blue-400 transition-colors">Phuộc YSS</a>
+        <a href="#van-phong" onclick="showHomePage()" class="hover:text-[#0038FF] dark:hover:text-blue-400 transition-colors">Văn Phòng</a>
+        <a href="#tram-ban-le" onclick="showHomePage()" class="hover:text-[#0038FF] dark:hover:text-blue-400 transition-colors">Hệ Thống Trạm</a>
+      </nav>
+
+      <!-- Right Controls: Search Pill, Theme Switcher, Cart -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div class="hidden md:flex items-center relative w-48 xl:w-60">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Tìm lốp, dây curoa, phuộc YSS..."
+            class="w-full h-10 pl-9 pr-3.5 rounded-full bg-[#f4f6f9] dark:bg-[#181c24] border border-transparent focus:border-[#0038FF] focus:bg-white dark:focus:bg-[#11151d] text-xs font-medium text-slate-900 dark:text-white placeholder-slate-500 outline-none transition-all"
+          >
+        </div>
+
+        <!-- Theme Switcher Pill (Sáng & Xanh / Tối & Xanh) -->
+        <button
+          id="theme-toggle"
+          type="button"
+          class="h-10 px-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#181c24] hover:border-[#0038FF] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+          aria-label="Chuyển đổi giao diện Sáng & Xanh / Tối & Xanh"
+        >
+          <span class="inline-flex dark:hidden items-center gap-1.5 text-slate-800">
+            <span class="w-2 h-2 rounded-full bg-[#0038FF]"></span>
+            <span class="hidden sm:inline">Sáng</span>
+          </span>
+          <span class="hidden dark:inline-flex items-center gap-1.5 text-blue-300">
+            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+            <span class="hidden sm:inline">Tối</span>
+          </span>
+        </button>
+
+        <!-- Cart Button -->
+        <button
+          id="cart-open-btn"
+          type="button"
+          class="relative h-10 w-10 rounded-full bg-[#f4f6f9] dark:bg-[#181c24] hover:bg-[#0038FF] hover:text-white dark:hover:bg-[#0038FF] flex items-center justify-center transition-colors"
+          aria-label="Mở giỏ hàng"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 min-w-[19px] h-[19px] px-1 rounded-full bg-[#0038FF] text-white font-mono text-[10px] font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#0B0E14]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-Width Blue Navigation Bar -->
+    <nav class="w-full bg-[#0000FF] text-white relative z-30">
+      <div class="max-w-[1440px] mx-auto px-2 sm:px-6 lg:px-8 flex items-center overflow-x-auto lg:overflow-visible">
+        <a href="#" onclick="showHomePage(event)" class="shrink-0 px-4 sm:px-5 py-3 text-[13px] sm:text-sm font-medium bg-[#1E73BE] text-white hover:bg-[#155a96] transition-colors whitespace-nowrap">
+          Trang Chủ
+        </a>
+        <a href="#gioi-thieu" onclick="showHomePage()" class="shrink-0 px-4 sm:px-5 py-3 text-[13px] sm:text-sm font-medium hover:bg-[#1E73BE] transition-colors whitespace-nowrap">
+          Giới Thiệu
+        </a>
+
+        <!-- Dropdown: Chính Sách Hoạt Động -->
+        <div class="relative group shrink-0">
+          <button type="button" class="px-4 sm:px-5 py-3 text-[13px] sm:text-sm font-medium hover:bg-[#1E73BE] flex items-center gap-1.5 transition-colors whitespace-nowrap">
+            <span>Chính Sách Hoạt Động</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full w-60 bg-[#F7F7F7] dark:bg-[#141821] text-slate-900 dark:text-slate-100 shadow-xl border border-slate-200 dark:border-slate-700 z-50">
+            <button type="button" onclick="openPolicyPage('quy-dinh-chung')" class="w-full text-left px-4 py-3 text-sm border-b border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">Quy Định Chung</button>
+            <button type="button" onclick="openPolicyPage('bao-mat-thong-tin')" class="w-full text-left px-4 py-3 text-sm border-b border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">Bảo Mật Thông Tin</button>
+            <button type="button" onclick="openPolicyPage('hinh-thuc-thanh-toan')" class="w-full text-left px-4 py-3 text-sm border-b border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">Hình Thức Thanh Toán</button>
+            <button type="button" onclick="openPolicyPage('giao-nhan-van-chuyen')" class="w-full text-left px-4 py-3 text-sm border-b border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">Giao Nhận Vận Chuyển</button>
+            <button type="button" onclick="openPolicyPage('bao-hanh-bao-tri')" class="w-full text-left px-4 py-3 text-sm hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">Bảo Hành Bảo Trì</button>
+          </div>
+        </div>
+
+        <a href="#san-pham" onclick="showHomePage()" class="shrink-0 px-4 sm:px-5 py-3 text-[13px] sm:text-sm font-medium hover:bg-[#1E73BE] transition-colors whitespace-nowrap">
+          Sản Phẩm
+        </a>
+        <a href="#san-pham" onclick="showHomePage()" class="shrink-0 px-4 sm:px-5 py-3 text-[13px] sm:text-sm font-medium hover:bg-[#1E73BE] transition-colors whitespace-nowrap">
+          Khuyến Mãi
+        </a>
+
+        <!-- Dropdown: Tin Tức -->
+        <div class="relative group shrink-0">
+          <button type="button" class="px-4 sm:px-5 py-3 text-[13px] sm:text-sm font-medium hover:bg-[#1E73BE] flex items-center gap-1.5 transition-colors whitespace-nowrap">
+            <span>Tin Tức</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full w-52 bg-[#F7F7F7] dark:bg-[#141821] text-slate-900 dark:text-slate-100 shadow-xl border border-slate-200 dark:border-slate-700 z-50">
+            <a href="#san-pham" onclick="showHomePage()" class="block px-4 py-3 text-sm border-b border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800">Tin Khuyến Mãi</a>
+            <a href="#san-pham" onclick="showHomePage()" class="block px-4 py-3 text-sm hover:bg-slate-200/70 dark:hover:bg-slate-800">Kiến Thức Xe Máy</a>
+          </div>
+        </div>
+
+        <a href="#van-phong" onclick="showHomePage()" class="shrink-0 px-4 sm:px-5 py-3 text-[13px] sm:text-sm font-medium hover:bg-[#1E73BE] transition-colors whitespace-nowrap">
+          Video
+        </a>
+
+        <!-- Dropdown: Liên Hệ -->
+        <div class="relative group shrink-0">
+          <button type="button" class="px-4 sm:px-5 py-3 text-[13px] sm:text-sm font-medium hover:bg-[#1E73BE] flex items-center gap-1.5 transition-colors whitespace-nowrap">
+            <span>Liên Hệ</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden group-hover:block absolute right-0 top-full w-48 bg-[#F7F7F7] dark:bg-[#141821] text-slate-900 dark:text-slate-100 shadow-xl border border-slate-200 dark:border-slate-700 z-50">
+            <a href="#van-phong" onclick="showHomePage()" class="block px-4 py-3 text-sm border-b border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-800">Văn Phòng</a>
+            <a href="#tram-ban-le" onclick="showHomePage()" class="block px-4 py-3 text-sm hover:bg-slate-200/70 dark:hover:bg-slate-800">Trạm Bán Lẻ</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN HOME VIEW WRAPPER -->
+  <main id="home-view">
+    <!-- =========================================================
+         2. SPLIT AUTOMOTIVE EDITORIAL HERO SECTION
+         ========================================================= -->
+    <section id="gioi-thieu" class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0B0E14]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] dark:bg-blue-950/60 text-[#0038FF] dark:text-blue-400 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-[#0038FF]"></span>
+            Phụ Tùng Xe Máy Chính Hãng
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            Phụ Tùng Chính Hiệu — Luôn Sẵn Sàng Cung Cấp Sản Phẩm &amp; Dịch Vụ Tốt Nhất.
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+            Phân phối chính hãng Bridgestone, Bando, D.I.D, YSS, FCC, NTN, KKTL, Siam, MOJO, OSRAM và DriveForce cùng hệ thống trạm dịch vụ và bảo hành chuyên nghiệp trên toàn quốc.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#san-pham" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-[#0038FF] hover:bg-[#002AD1] text-white text-sm font-bold transition-colors">
+              Khám Phá Sản Phẩm
+            </a>
+            <a href="#tram-ban-le" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-slate-300 dark:border-slate-700 hover:border-[#0038FF] text-slate-900 dark:text-white text-sm font-bold transition-colors">
+              Xem Hệ Thống Trạm
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="blueprint-grid rounded-3xl border border-slate-200 dark:border-slate-800 bg-[#f8fafc] dark:bg-[#11151d] p-8 flex flex-col items-center justify-center text-center space-y-4">
+            <div class="font-mono text-xs font-bold uppercase tracking-widest text-[#0038FF] dark:text-blue-400">Hơn 11 thương hiệu hàng đầu</div>
+            <div class="text-4xl font-extrabold font-mono text-slate-900 dark:text-white">100% Chính Hãng</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs">Cam kết đúng nguồn gốc, tem bảo hành điện tử và tư vấn kỹ thuật tận tâm từ đội ngũ Thiên Nhẫn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. HORIZONTAL BRAND LOGO STRIP
+         ========================================================= -->
+    <section class="py-5 bg-[#f4f6f9] dark:bg-[#11151d] border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="brand-logo-strip" class="flex items-center gap-3 overflow-x-auto pb-1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PRODUCT CATALOG & FILTER SIDEBAR
+         ========================================================= -->
+    <section id="san-pham" class="py-12 bg-white dark:bg-[#0B0E14]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden relative mb-6">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input
+            id="mobile-search-input"
+            type="text"
+            placeholder="Tìm lốp, dây curoa, phuộc YSS..."
+            class="w-full h-11 pl-10 pr-4 rounded-full bg-[#f4f6f9] dark:bg-[#181c24] border border-transparent focus:border-[#0038FF] text-sm text-slate-900 dark:text-white placeholder-slate-500 outline-none"
+          >
+        </div>
+
+        <!-- Toolbar: Title, Count, Active Filter Pill, Toggle Filters, Sort -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200/80 dark:border-slate-800/80">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              Sản Phẩm (<span id="product-count" class="font-mono">0</span>)
+            </h2>
+            <div id="active-filter-pill" class="hidden inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] dark:bg-blue-950/60 text-[#0038FF] dark:text-blue-300 text-xs font-bold">
+              <span id="active-filter-text"></span>
+              <button type="button" onclick="resetAllFilters()" class="hover:text-rose-600" aria-label="Xóa bộ lọc">✕</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button
+              id="toggle-sidebar-btn"
+              type="button"
+              class="h-10 px-4 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#181c24] hover:border-[#0038FF] text-xs font-bold flex items-center gap-2 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+              </svg>
+              <span id="toggle-sidebar-label">Ẩn Bộ Lọc</span>
+            </button>
+
+            <select
+              id="sort-select"
+              class="h-10 px-4 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#181c24] text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-[#0038FF]"
+            >
+              <option value="popular">Phổ biến nhất</option>
+              <option value="price-asc">Giá: Thấp đến cao</option>
+              <option value="price-desc">Giá: Cao đến thấp</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Sidebar + Grid Layout -->
+        <div class="flex flex-col lg:flex-row gap-8 pt-8">
+
+          <!-- Left Filter Sidebar -->
+          <aside id="filter-sidebar" class="w-full lg:w-72 shrink-0 space-y-6">
+
+            <!-- Vehicle Fitment Filter -->
+            <div class="p-4 rounded-2xl bg-[#f4f6f9] dark:bg-[#141821] border border-slate-200/70 dark:border-slate-800">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Dòng Xe</h3>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-vehicle="Tất cả" class="veh-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#0038FF] text-white transition-colors">Tất cả</button>
+                <button type="button" data-vehicle="Honda" class="veh-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors">Honda</button>
+                <button type="button" data-vehicle="Yamaha" class="veh-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors">Yamaha</button>
+                <button type="button" data-vehicle="Suzuki" class="veh-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors">Suzuki</button>
+                <button type="button" data-vehicle="VinFast" class="veh-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors">VinFast</button>
+              </div>
+            </div>
+
+            <!-- Price Range Filter (Presets + Custom Input) -->
+            <div class="p-4 rounded-2xl bg-[#f4f6f9] dark:bg-[#141821] border border-slate-200/70 dark:border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">Khoảng Giá (VNĐ)</h3>
+                <button type="button" onclick="clearPriceFilter()" class="text-[11px] font-semibold text-[#0038FF] dark:text-blue-400 hover:underline">Xóa lọc</button>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-min="" data-max="" class="price-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#0038FF] text-white transition-colors">Tất cả</button>
+                <button type="button" data-min="" data-max="200000" class="price-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors">&lt; 200K</button>
+                <button type="button" data-min="200000" data-max="500000" class="price-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors">200K – 500K</button>
+                <button type="button" data-min="500000" data-max="1500000" class="price-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors">500K – 1.5Tr</button>
+                <button type="button" data-min="1500000" data-max="" class="price-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors">&gt; 1.5Tr</button>
+              </div>
+
+              <div class="pt-1 border-t border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">Tự nhập khoảng giá (VNĐ)</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="min-price-input" type="number" min="0" step="10000" placeholder="Từ VNĐ" class="h-9 px-2.5 rounded-lg bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-xs font-mono outline-none focus:border-[#0038FF]">
+                  <input id="max-price-input" type="number" min="0" step="10000" placeholder="Đến VNĐ" class="h-9 px-2.5 rounded-lg bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-xs font-mono outline-none focus:border-[#0038FF]">
+                </div>
+                <button type="button" onclick="applyCustomPriceRange()" class="w-full h-9 rounded-lg bg-[#0038FF] hover:bg-[#002AD1] text-white text-xs font-bold transition-colors">
+                  Áp dụng
+                </button>
+              </div>
+            </div>
+
+            <!-- Categories & Brands List -->
+            <div class="rounded-2xl border-2 border-[#0038FF] bg-white dark:bg-[#141821] overflow-hidden">
+              <div class="px-4 py-3 bg-[#0038FF] text-white flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider">SẢN PHẨM</span>
+                <button type="button" onclick="selectCategoryItem('Tất cả')" class="text-[11px] font-semibold underline hover:text-blue-200">Tất cả</button>
+              </div>
+              <div id="all-28-categories" class="divide-y divide-slate-100 dark:divide-slate-800 max-h-[520px] overflow-y-auto"></div>
+            </div>
+          </aside>
+
+          <!-- Right Product Grid -->
+          <div class="flex-1 min-w-0">
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+
+            <div id="empty-state" class="hidden py-20 text-center space-y-3 rounded-3xl bg-[#f4f6f9] dark:bg-[#141821]">
+              <p class="text-base font-bold text-slate-900 dark:text-white">Không tìm thấy sản phẩm phù hợp</p>
+              <p class="text-sm text-slate-500">Thử thay đổi từ khóa, thương hiệu hoặc khoảng giá.</p>
+              <button type="button" onclick="resetAllFilters()" class="mt-2 px-5 py-2.5 rounded-full bg-[#0038FF] text-white text-xs font-bold hover:bg-[#002AD1] transition-colors">
+                Đặt lại bộ lọc
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. LIÊN HỆ: VĂN PHÒNG & TRẠM BÁN LẺ
+         ========================================================= -->
+    <section id="van-phong" class="py-14 bg-white dark:bg-[#0B0E14] border-t border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+        <!-- Văn Phòng -->
+        <div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Home &gt; Liên Hệ &gt; <span class="text-slate-800 dark:text-slate-200 font-medium">Văn Phòng</span></div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-6">Văn Phòng</h2>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-[#f8fafc] dark:bg-[#141821] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 space-y-8">
+              <div class="space-y-2.5 text-sm">
+                <h3 class="font-extrabold text-slate-900 dark:text-white uppercase">1/ VĂN PHÒNG ĐẠI DIỆN HỒ CHÍ MINH</h3>
+                <p class="text-slate-600 dark:text-slate-300">📍 34/27 Lữ Gia, P. 15, Q. 11, TP.HCM</p>
+                <p class="text-slate-500 dark:text-slate-400 text-xs">MST : 0303016168 - ĐKLĐ : 08/08/2003 - Tại Phòng Đăng Ký Kinh Doanh, Sở Kế Hoạch Và Đầu Tư TP. HCM</p>
+                <p class="text-slate-700 dark:text-slate-200 font-mono">📞 028 3962 0805</p>
+                <p class="text-slate-700 dark:text-slate-200 font-mono">📠 028 3962 0804</p>
+                <p class="text-slate-600 dark:text-slate-300">🕒 Thứ Hai - Thứ Bảy | 8:00 - 17:00</p>
+                <p class="text-[#0038FF] dark:text-blue-400">✉️ admin@phutungchinhhieu.com</p>
+                <p class="text-[#0038FF] dark:text-blue-400">🌐 https://phutungchinhhieu.vn/</p>
+              </div>
+
+              <div class="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-2.5 text-sm">
+                <h3 class="font-extrabold text-slate-900 dark:text-white uppercase">2/ VĂN PHÒNG HÀ NỘI</h3>
+                <p class="text-slate-600 dark:text-slate-300">📍 41A2, Ngõ 106, Hoàng Quốc Việt, Cầu Giấy, Hà Nội</p>
+                <p class="text-slate-700 dark:text-slate-200 font-mono">📞 024 3748 0393</p>
+                <p class="text-slate-700 dark:text-slate-200 font-mono">📠 024 3748 0393</p>
+                <p class="text-slate-600 dark:text-slate-300">🕒 Thứ Hai - Thứ Bảy | 8:00 - 17:00</p>
+                <p class="text-[#0038FF] dark:text-blue-400">✉️ admin@phutungchinhhieu.com</p>
+                <p class="text-[#0038FF] dark:text-blue-400">🌐 https://phutungchinhhieu.vn/</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+              <div class="h-64 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#f4f6f9] dark:bg-[#141821] relative">
+                <iframe title="Bản đồ Văn Phòng Hồ Chí Minh" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=34%2F27+L%E1%BB%AF+Gia,+Ph%C6%B0%E1%BB%9Dng+15,+Qu%E1%BA%ADn+11,+TP.HCM&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+              </div>
+              <div class="h-64 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#f4f6f9] dark:bg-[#141821] relative">
+                <iframe title="Bản đồ Văn Phòng Hà Nội" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=41A2+Ng%C3%B5+106+Ho%C3%A0ng+Qu%E1%BB%91c+Vi%E1%BB%87t,+C%E1%BA%A7u+Gi%E1%BA%A5y,+H%C3%A0+N%E1%BB%99i&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trạm Bán Lẻ -->
+        <div id="tram-ban-le" class="pt-6 border-t border-slate-200 dark:border-slate-800">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-6">Trạm Bán Lẻ</h2>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-[#f8fafc] dark:bg-[#141821] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 space-y-8">
+              <div class="space-y-2.5 text-sm">
+                <h3 class="font-extrabold text-slate-900 dark:text-white uppercase">1/ PHÒNG TRƯNG BÀY - BÁN LẺ - LẮP RÁP - SỬA CHỮA - BẢO HÀNH HOÀNG VĂN THỤ</h3>
+                <p class="text-slate-600 dark:text-slate-300">📍 551 Hoàng Văn Thụ, Phường 4, Quận Tân Bình, Hồ Chí Minh</p>
+                <p class="text-slate-700 dark:text-slate-200 font-mono">📞 028 3811 3161</p>
+                <p class="text-slate-600 dark:text-slate-300">🕒 8:30 - 17:30 | Thứ Hai - Chủ Nhật</p>
+              </div>
+
+              <div class="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-2.5 text-sm">
+                <h3 class="font-extrabold text-slate-900 dark:text-white uppercase">3/ TRẠM DỊCH VỤ SỬA CHỮA &amp; BẢO DƯỠNG XE MÁY HOÀNG HOA THÁM</h3>
+                <p class="text-slate-600 dark:text-slate-300">📍 450 Hoàng Hoa Thám, Phường Bưởi, Quận Tây Hồ, Hà Nội</p>
+                <p class="text-slate-700 dark:text-slate-200 font-mono">📞 024 6670 0101</p>
+                <p class="text-slate-600 dark:text-slate-300">🕒 8:30 - 17:30 | Thứ Hai - Chủ Nhật</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+              <div class="h-64 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#f4f6f9] dark:bg-[#141821]">
+                <iframe title="Bản đồ Trạm Hoàng Văn Thụ" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=551+Ho%C3%A0ng+V%C4%83n+Th%E1%BB%A5,+Ph%C6%B0%E1%BB%9Dng+4,+T%C3%A2n+B%C3%ACnh,+TP.HCM&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+              </div>
+              <div class="h-64 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#f4f6f9] dark:bg-[#141821]">
+                <iframe title="Bản đồ Trạm Hoàng Hoa Thám" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=450+Ho%C3%A0ng+Hoa+Th%C3%A1m,+B%C6%B0%E1%BB%9Fi,+T%C3%A2y+H%E1%BB%93,+H%C3%A0+N%E1%BB%99i&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       DEDICATED IN-APP POLICY PAGE VIEW (Chính Sách Hoạt Động)
+       ========================================================= -->
+  <section id="policy-page-view" class="hidden min-h-[65vh] bg-[#f4f6f9] dark:bg-[#0B0E14] py-10 sm:py-14 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Breadcrumb + Back Button -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <nav class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
+          <button type="button" onclick="showHomePage()" class="hover:text-[#0038FF] dark:hover:text-blue-400 font-medium transition-colors">Home</button>
+          <span>&gt;</span>
+          <span>Chính Sách Hoạt Động</span>
+          <span>&gt;</span>
+          <span id="policy-breadcrumb-current" class="text-slate-900 dark:text-white font-semibold">Quy Định Chung</span>
+        </nav>
+
+        <button type="button" onclick="showHomePage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#141821] border border-slate-200 dark:border-slate-700 hover:border-[#0038FF] text-xs font-bold text-slate-800 dark:text-slate-200 transition-colors">
+          ← Quay lại Trang Chủ
+        </button>
+      </div>
+
+      <!-- Layout: Sidebar Menu + Main Content Card -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <aside class="lg:col-span-3 bg-white dark:bg-[#141821] border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 bg-[#0038FF] text-white text-xs font-extrabold uppercase tracking-wider">
+            Chính Sách Hoạt Động
+          </div>
+          <div id="policy-sidebar-nav" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+        </aside>
+
+        <article class="lg:col-span-9 bg-white dark:bg-[#141821] border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#0038FF]"></span>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#0038FF] dark:text-blue-400">Thông Tin Chính Thức</span>
+          </div>
+          <h1 id="policy-page-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-6 pb-5 border-b border-slate-200/80 dark:border-slate-800">
+            Quy Định Chung
+          </h1>
+          <div id="policy-page-body" class="space-y-6 text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-300"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. FOOTER
+       ========================================================= -->
+  <footer class="bg-white dark:bg-[#0B0E14] text-slate-600 dark:text-slate-400 pt-12 pb-8">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between gap-8 pb-8 border-b border-slate-200 dark:border-slate-800">
+        <div class="space-y-3 max-w-sm">
+          <!-- Footer Light Mode Logo -->
+          <span class="block dark:hidden">
+            <img
+              src="Logo.svg"
+              alt="Logo Thiên Nhẫn - phutungchinhhieu.vn"
+              class="h-9 w-auto object-contain rounded-sm"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            >
+            <span class="hidden inline-flex items-center">
+              <svg class="h-9 w-auto" viewBox="0 0 280 54" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="THIÊN NHẪN - PHUTUNGCHINHHIEU.VN">
+                <rect width="280" height="54" rx="4" fill="#FFFFFF"/>
+                <ellipse cx="42" cy="27" rx="34" ry="20" stroke="#0038FF" stroke-width="4.5"/>
+                <path d="M14 17L68 37" stroke="#0038FF" stroke-width="5" stroke-linecap="round"/>
+                <path d="M42 9V27" stroke="#0038FF" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="42" cy="36" r="4.2" fill="#0038FF"/>
+                <text x="86" y="27" fill="#0038FF" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="800" letter-spacing="0.5">THIÊN NHẪN</text>
+                <line x1="86" y1="33" x2="270" y2="33" stroke="#0038FF" stroke-width="1.6"/>
+                <text x="86" y="45" fill="#0038FF" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="700" letter-spacing="0.9">PHUTUNGCHINHHIEU.VN</text>
+              </svg>
+            </span>
+          </span>
+
+          <!-- Footer Dark Mode Logo -->
+          <span class="hidden dark:block">
+            <img
+              src="Logo-dark.svg"
+              alt="Logo Thiên Nhẫn - phutungchinhhieu.vn"
+              class="h-9 w-auto object-contain rounded-sm"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            >
+            <span class="hidden inline-flex items-center">
+              <svg class="h-9 w-auto" viewBox="0 0 280 54" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="THIÊN NHẪN - PHUTUNGCHINHHIEU.VN">
+                <rect width="280" height="54" rx="4" fill="#0B0E14"/>
+                <ellipse cx="42" cy="27" rx="34" ry="20" stroke="#3B82F6" stroke-width="4.5"/>
+  <!-- 6. FOOTER -->
+  <footer class="bg-white dark:bg-[#0B0E14] text-slate-600 dark:text-slate-400 pt-12 pb-8">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between gap-8 pb-8 border-b border-slate-200 dark:border-slate-800">
+        <div class="space-y-3 max-w-sm">
+          <img
+            src="Logo.svg"
+            alt="Logo Thiên Nhẫn - phutungchinhhieu.vn"
+            class="h-9 w-auto object-contain dark:hidden"
+          >
+          <img
+            src="Logo-dark.svg"
+            alt="Logo Thiên Nhẫn - phutungchinhhieu.vn"
+            class="hidden h-9 w-auto object-contain dark:block"
+          >
+          <p class="text-sm">Phụ tùng xe máy chính hiệu &amp; hệ thống trạm dịch vụ, bảo hành chính hãng tại TP. Hồ Chí Minh và Hà Nội.</p>
+        </div>
+        <div class="text-sm space-y-1.5">
+          <p><strong>Hotline hỗ trợ:</strong> <span class="font-mono font-bold text-[#0038FF] dark:text-blue-400">1900 636 899</span></p>
+          <p><strong>Giờ làm việc:</strong> 8:00 – 18:30 (Thứ 2 – Chủ Nhật)</p>
+          <p><strong>Email:</strong> admin@phutungchinhhieu.com</p>
+        </div>
+      </div>
+      <div class="pt-6 text-xs flex flex-col sm:flex-row justify-between gap-2">
+        <p>© 2026 Công ty TNHH TMDV Thiên Nhẫn – phutungchinhhieu.vn</p>
+        <p>Chính hãng • Minh bạch • Tận tâm</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       7. SLIDE-OUT SHOPPING CART DRAWER
+       ========================================================= -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[2px]"></div>
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white dark:bg-[#0B0E14] border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="h-16 px-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="font-bold text-base text-slate-900 dark:text-white">
+        Giỏ hàng (<span id="cart-drawer-count" class="font-mono">0</span>)
+      </div>
+      <button id="cart-close-btn" type="button" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="Đóng">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div class="p-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-sm text-slate-600 dark:text-slate-400">Tạm tính</span>
+        <span id="cart-subtotal" class="font-mono text-lg font-extrabold text-slate-900 dark:text-white">0₫</span>
+      </div>
+      <button
+        type="button"
+        onclick="mockCheckout()"
+        class="w-full py-3.5 rounded-full bg-[#0038FF] hover:bg-[#002AD1] text-white text-sm font-bold transition-colors"
+      >
+        Xác nhận đặt hàng (Mô phỏng)
+      </button>
+      <p id="checkout-confirm" class="hidden text-xs text-center font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 py-2.5 px-3 rounded-xl">
+        Đặt hàng mô phỏng thành công! Thiên Nhẫn sẽ liên hệ xác nhận trong ít phút.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-[#0038FF] text-white text-xs font-bold shadow-lg">
+    Đã thêm vào giỏ hàng
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: Brand Logos, Categories, Custom Price Filter,
+       Product Catalog, Cart Drawer, Policy Pages
+       ========================================================= -->
+  <script>
+    // 1. Theme Switcher
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('tn-theme-mode', isDark ? 'dark' : 'light');
+    });
+
+    // 1b. In-App Policy Pages Data & Navigation (No external links)
+    const POLICY_PAGES = {
+      'quy-dinh-chung': {
+        title: 'Quy Định Chung',
+        html: `
+          <div class="p-4 rounded-2xl bg-[#EEF2FF] dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/60 font-semibold text-slate-900 dark:text-blue-200">
+            Bao gồm các điều kiện hạn chế, tiêu chuẩn dịch vụ, quy trình, quy định....
+          </div>
+          <ul class="space-y-4 list-disc pl-5 marker:text-[#0038FF]">
+            <li><strong>https://phutungchinhhieu.vn/</strong> thuộc quyền sở hữu của <strong>Công Ty TNHH TMDV Thiên Nhẫn</strong>.</li>
+            <li><strong>https://phutungchinhhieu.vn/</strong> cho phép người dùng tham khảo, tìm hiểu các sản phẩm phụ tùng xe máy chính hãng được nhập khẩu trực tiếp từ Japan, Thailand,..</li>
+            <li>Các điều khoản và điều kiện trong quy định này sẽ điều khiển việc sử dụng các dịch vụ do công ty cung cấp và có sẵn trên trang website <strong>https://phutungchinhhieu.vn/</strong>.</li>
+            <li><strong>Quy định chung:</strong> Trang web điện tử có tên miền giao dịch là <strong>https://phutungchinhhieu.vn/</strong>. Công ty có thể sửa đổi quy chế tùy từng thời điểm vì các lý do liên quan đến pháp luật hay quy định để đảm bảo trang web hoạt động đúng cách, thuận tiện và tốt nhất cho khách hàng.</li>
+            <li>Hàng hóa, sản phẩm của <strong>https://phutungchinhhieu.vn/</strong> đáp ứng đầy đủ các quy định của pháp luật có liên quan, không thuộc các trường hợp cấm kinh doanh, cấm quảng cáo theo quy định của pháp luật.</li>
+            <li><strong>Quy trình giao dịch:</strong> <strong>https://phutungchinhhieu.vn/</strong> được xây dựng nhằm hỗ trợ tối đa khách hàng có nhu cầu về các sản phẩm chính hãng. Khi có nhu cầu đặt hàng khách hàng thực hiện các bước sau đây: Tìm kiếm trên web <strong>https://phutungchinhhieu.vn/</strong> tham khảo sản phẩm do trang web cung cấp. Sau khi khách hàng có sự lựa chọn phù hợp liên hệ qua số Hotline <strong class="font-mono text-[#0038FF] dark:text-blue-400">0943333427</strong> (Zalo) hoặc FanPage <strong>https://www.facebook.com/phutungchinhhieu/</strong> sẽ có nhân viên tư vấn cho bạn về sản phẩm của công ty hoặc khách hàng có thể đến các cửa hàng bán lẻ hoặc các cửa hàng dịch vụ là đối tác của <strong>phutungchinhhieu.vn</strong> để mua sản phẩm.</li>
+          </ul>
+        `
+      },
+      'bao-mat-thong-tin': {
+        title: 'Bảo Mật Thông Tin',
+        html: `
+          <p class="p-4 rounded-2xl bg-[#EEF2FF] dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/60 text-slate-800 dark:text-blue-100">
+            <strong>Công Ty TNHH TMDV THIÊN NHẪN</strong> cam kết bảo mật những thông tin mang tính riêng tư của khách hàng. Quý khách vui lòng đọc bản “Chính sách bảo mật” dưới đây để hiểu hơn những cam kết mà chúng tôi thực hiện, nhằm tôn trọng và bảo vệ quyền lợi của người truy cập:
+          </p>
+          <div class="space-y-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">A. Mục đích và phạm vi thu thập thông tin:</h2>
+            <p>Các thông tin thu nhập thông qua website: <strong>https://phutungchinhhieu.vn/</strong> sẽ giúp chúng tôi:</p>
+            <ul class="list-disc pl-5 space-y-1.5 marker:text-[#0038FF]">
+              <li>Giải đáp thắc mắc khách hàng.</li>
+              <li>Hỗ trợ khách hàng khi mua sản phẩm.</li>
+              <li>Cung cấp cho khách hàng thêm thông tin mới nhất trên website: https://phutungchinhhieu.vn/</li>
+              <li>Hỗ trợ thực hiện các giao dịch, tư vấn., quý khách có thể sẽ được yêu cầu đăng ký mới thông tin cá nhân (Email, Họ Tên, Số ĐT liên lạc...) mọi thông tin khai báo phải là chính xác và hợp pháp.</li>
+              <li>Chúng tôi cũng có thể sử dụng những thông tin này để liên hệ trực tiếp với khách hàng dưới hình thức như: gửi thư ngỏ, đơn đặt hàng, thư cảm ơn, thông tin khuyến mãi, và thông tin về kỹ thuật...)</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">B. Phạm vi sử dụng thông tin:</h2>
+            <ul class="list-disc pl-5 space-y-1.5 marker:text-[#0038FF]">
+              <li>Công ty TNHH TMDV Thiên Nhẫn thu nhập và sử dụng thông tin cá nhân khách hàng với mục đích phù hợp và hoàn toàn tuân theo nội dung của “Chính Sách Bảo Mật” này.</li>
+              <li>Khi cần thiết chúng tôi có thể sử dụng thông tin cá nhân khách hàng để liên hệ trực tiếp dưới các hình thức như: gửi thư ngỏ, đơn đặt hàng, thư cảm ơn, thông tin về kỹ thuật và bảo mật, quý khách có thể nhận được thư định kỳ cung cấp thông tin sản phẩm, dịch vụ mới, thông tin về các sự kiện sắp tới của công ty.</li>
+            </ul>
+          </div>
+          <div class="space-y-1">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">C. Thời gian lưu trữ thông tin:</h2>
+            <p>Thông tin cá nhân của khách hàng được lưu trữ trực tuyến tại hệ thống máy chủ của Mắt Bão.</p>
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">D. Địa chỉ của đơn vị thu thập và quản lý thông tin cá nhân:</h2>
+            <div class="p-4 rounded-2xl bg-[#f8fafc] dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 space-y-1 text-sm">
+              <p class="font-bold text-slate-900 dark:text-white">CÔNG TY TNHH TMDV THIÊN NHẪN</p>
+              <p>Địa chỉ: 34/27 Lữ Gia, P.15, Q.11, HCM</p>
+              <p>Hotline: <strong class="font-mono text-[#0038FF] dark:text-blue-400">094 3333 427</strong></p>
+              <p>Web: https://phutungchinhhieu.vn/</p>
+              <p>Email: admin@phutungchinhhieu.vn</p>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">E. Phương tiện và công cụ để người dùng tiếp cận và chỉnh sửa dữ liệu cá nhân của mình:</h2>
+            <ul class="list-disc pl-5 space-y-1.5 marker:text-[#0038FF]">
+              <li><strong>https://phutungchinhhieu.vn/</strong> không thu nhập thông tin khách hàng qua trang web, thông tin khách hàng được thực hiện thu thập khi khách hàng đến các cửa hàng bán lẻ hay các cửa hàng đối tác về trưng bày – bán lẻ – lắp ráp – bảo hành – bảo dưỡng của https://phutungchinhhieu.vn/</li>
+              <li>Khách hàng có thể liên hệ số hotline <strong>094 3333 427</strong> hoặc liên hệ Fanpage <strong>https://www.facebook.com/phutungchinhhieu/</strong> để chỉnh sửa thông tin của mình.</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">F. Cam kết bảo mật thông tin cá nhân khách hàng Bổ sung đầy đủ thông tin về chủ sở hữu website:</h2>
+            <ul class="list-disc pl-5 space-y-1.5 marker:text-[#0038FF]">
+              <li>Tại https://phutungchinhhieu.vn/ việc bảo vệ thông tin cá nhân của khách hàng là rất quan trọng, khách hàng được đảm bảo rằng thông tin cung cấp cho chúng tôi sẽ được bảo mật. https://phutungchinhhieu.vn/ cam kết không chia sẻ, bán hoặc cho thuê thông tin cá nhân của khách hàng cho bất kỳ người nào khác.</li>
+              <li>https://phutungchinhhieu.vn/ cam kết chỉ sử dụng các thông tin của khách hàng vào trường hợp sau: Nâng cao chất lượng dịch vụ dành cho khách hàng. Giải quyết, tư vấn về kỹ thuật cho khách hàng.</li>
+              <li>https://phutungchinhhieu.vn/ hiểu rằng quyền lợi của khách hàng trong việc bảo mật thông tin cá nhân cũng chính là trách nhiệm của chúng tôi nên trong bất kỳ mọi trường hợp thắc mắc, góp ý liên quan đến chính sách bảo mật vui lòng liên hệ qua số Hotline: <strong>094 3333 427</strong>.</li>
+            </ul>
+          </div>
+        `
+      },
+      'hinh-thuc-thanh-toan': {
+        title: 'Hình Thức Thanh Toán',
+        html: `
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="p-6 rounded-2xl bg-[#f8fafc] dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="font-mono text-xs font-extrabold uppercase tracking-wider text-[#0038FF] dark:text-blue-400">Phương thức 01</div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Thanh toán bằng tiền mặt</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Khi khách hàng mua hàng tại các <strong>điểm bán lẻ</strong> phụ tùng xe máy hoặc các <strong>trạm dịch vụ</strong> là đối tác của <strong>phutungchinhhieu.vn</strong>.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#f8fafc] dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="font-mono text-xs font-extrabold uppercase tracking-wider text-[#0038FF] dark:text-blue-400">Phương thức 02</div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Thanh toán bằng hình thức chuyển khoản</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Chuyển khoản trực tiếp đến <strong>tài khoản của công ty Thiên Nhẫn</strong>.</p>
+            </div>
+          </div>
+        `
+      },
+      'giao-nhan-van-chuyen': {
+        title: 'Giao Nhận Vận Chuyển',
+        html: `
+          <div class="space-y-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">1. Đối tượng áp dụng:</h2>
+            <p>Tất cả khách mua hàng tại <strong>phutungchinhhieu.com</strong>.</p>
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">2. Khu vực áp dụng và chi phí:</h2>
+            <p><strong>phutungchinhhieu.vn</strong> nhận vận chuyển hàng hóa trên toàn quốc. <em class="text-slate-500">Khách hàng chịu phí giao hàng</em>.</p>
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">3. Thời gian giao hàng:</h2>
+            <ul class="list-disc pl-5 space-y-1.5 marker:text-[#0038FF]">
+              <li>Đơn hàng trong nội thành Hà Nội, TP.HCM: vận chuyển trong vòng 24h hoặc theo yêu cầu của khách hàng.</li>
+              <li>Các tỉnh thành khác: vận chuyển trong vòng 1-3 ngày.</li>
+              <li>Trước khi vận chuyển, bộ phận giao nhận sẽ liên lạc với Quý khách hàng để hẹn thời gian, địa điểm cụ thể.</li>
+              <li>Thời gian giao hàng: từ 8h00 đến 18h tất cả các ngày trong tuần.</li>
+              <li><strong>phutungchinhhieu.vn</strong> có thể giao hàng chậm trễ do những điều kiện bất khả kháng như thời tiết xấu, điều kiện giao thông không thuận lợi, xe hỏng hóc trên đường giao hàng, trục trặc trong quá trình xuất hàng... Mong Quý khách hàng thông cảm!</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">4. Cước phí giao nhận:</h2>
+            <ul class="list-disc pl-5 space-y-1.5 marker:text-[#0038FF]">
+              <li>Cước phí chuyển: được tính dựa trên Trọng lượng hàng hoặc Trọng lượng qui đổi từ Kích thước (đối với hàng cồng kềnh), chi phí đóng kiện, cự ly nơi giao hàng.</li>
+              <li>Nếu đơn hàng của quí khách cần phải chuyển đi bằng những chuyến hàng khác nhau hoặc phải chuyển đi nhiều lần, cước phí chuyển toàn bộ đơn hàng của quí khách sẽ được tính một (01) lần tại thời điểm chuyển hàng đầu tiên.</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">5. Trách nhiệm với hàng hóa vận chuyển:</h2>
+            <ul class="list-disc pl-5 space-y-1.5 marker:text-[#0038FF]">
+              <li>Nếu dịch vụ vận chuyển do <strong>phutungchinhhieu.vn</strong> chỉ định, chúng tôi sẽ chịu trách nhiệm với hàng hóa và các rủi ro như mất mát hoặc hư hại của hàng hóa trong suốt quá trình vận chuyển hàng từ <strong>phutungchinhhieu.vn</strong> đến địa điểm do quí khách yêu cầu.</li>
+              <li>Quý khách có trách nhiệm kiểm tra hàng hóa khi nhận hàng. Khi phát hiện hàng hóa bị hư hại, trầy xước, bể vỡ, móp méo, hoặc sai hàng hóa, Quý khách vui lòng kí xác nhận tình trạng hàng hóa với Nhân viên giao nhận và thông báo ngay cho Bộ phận Chăm sóc Khách hàng của <strong>phutungchinhhieu.vn</strong>.</li>
+              <li>Sau khi Quý khách đã ký nhận hàng mà không ghi chú hoặc có ý kiến về hàng hóa, <strong>phutungchinhhieu.vn</strong> không có trách nhiệm với những yêu cầu đổi trả vì hư hỏng, trầy xước, bể vỡ, móp méo, sai hàng hóa,... từ Quý khách sau này.</li>
+              <li>Nếu dịch vụ vận chuyển do Quý khách chỉ định và lựa chọn thì Quý khách sẽ chịu trách nhiệm với hàng hóa và các rủi ro như mất mát hoặc hư hại của hàng hóa trong suốt quá trình vận chuyển hàng từ <strong>phutungchinhhieu.vn</strong> đến Quý khách. Khách hàng sẽ chịu trách nhiệm cước phí và tổn thất liên quan.</li>
+            </ul>
+          </div>
+        `
+      },
+      'bao-hanh-bao-tri': {
+        title: 'Bảo Hành Bảo Trì',
+        html: `
+          <div class="space-y-2">
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Sử dụng Phụ Tùng Chính Hiệu</h2>
+            <p>Để đảm bảo sự an toàn tối đa khi sử dụng xe, chúng tôi khuyên quý khách chỉ nên sử dụng Phụ Tùng Chính Hiệu được cung cấp bởi Công Ty TNHH TMDV Thiên Nhẫn thông qua các Cửa hàng do Công Ty TNHH TMDV Thiên Nhẫn ủy nhiệm.</p>
+            <p>Để biết thêm chi tiết, xin quý khách vui lòng liên lạc với Cửa hàng do Công Ty TNHH TMDV Thiên Nhẫn ủy nhiệm nơi gần nhất.</p>
+          </div>
+          <div class="space-y-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Quyền lợi, nghĩa vụ khách hàng</h2>
+            <p>Để sử dụng xe an toàn và thoải mái, việc kiểm tra và bảo dưỡng xe là hết sức cần thiết. Vì vậy, hãy chú ý những điểm sau đây. Trong trường hợp không chú ý các điểm này, chúng tôi từ chối bảo hành cho quý khách:</p>
+            <ul class="list-disc pl-5 space-y-1.5 marker:text-[#0038FF]">
+              <li>Sử dụng xe theo đúng phương pháp đã hướng dẫn.</li>
+              <li>Tiến hành “kiểm tra trước khi vận hành” theo đúng hướng dẫn.</li>
+              <li>Tiến hành kiểm tra định kỳ theo hướng dẫn của nhà sản xuất.</li>
+              <li>Thay thế các bộ phận định kỳ, các chất lỏng, dầu mỡ theo đúng sách hướng dẫn sử dụng đã quy định.</li>
+              <li>Phụ Tùng Chính Hiệu cam kết mang đến cho khách hàng những sản phẩm chính hãng của nhà sản xuất như: Bando, YSS, DID, FCC, KKTL,..</li>
+            </ul>
+          </div>
+        `
+      }
+    };
+
+    function renderPolicySidebar(activeKey) {
+      const nav = document.getElementById('policy-sidebar-nav');
+      if (!nav) return;
+      nav.innerHTML = Object.entries(POLICY_PAGES).map(([key, page]) => {
+        const isActive = key === activeKey;
+        return `
+          <button
+            type="button"
+            onclick="openPolicyPage('${key}')"
+            class="w-full px-5 py-3.5 text-left text-sm flex items-center justify-between transition-colors ${isActive ? 'bg-[#EEF2FF] dark:bg-blue-950/60 text-[#0038FF] dark:text-blue-300 font-bold border-l-4 border-[#0038FF]' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#181c24] font-medium'}"
+          >
+            <span>${page.title}</span>
+            <svg class="w-4 h-4 shrink-0 ${isActive ? 'text-[#0038FF]' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openPolicyPage(key) {
+      const page = POLICY_PAGES[key];
+      if (!page) return;
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('policy-page-view').classList.remove('hidden');
+      document.getElementById('policy-breadcrumb-current').textContent = page.title;
+      document.getElementById('policy-page-title').textContent = page.title;
+      document.getElementById('policy-page-body').innerHTML = page.html;
+      renderPolicySidebar(key);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showHomePage(e) {
+      if (e) e.preventDefault();
+      document.getElementById('policy-page-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      if (e) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 2. Inline SVG Brand Logos (11 Kept Brands) - Authentic Transparent Wordmarks
+    const BRAND_LOGOS = {
+      BANDO: `<svg class="h-4 w-auto" viewBox="0 0 92 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="BANDO">
+        <text x="2" y="16" fill="#111827" class="dark:fill-white" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" letter-spacing="0.8">BANDO</text>
+        <rect x="2" y="18.5" width="76" height="2.4" fill="#DC2626"/>
+      </svg>`,
+      FCC: `<svg class="h-4 w-auto" viewBox="0 0 60 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FCC">
+        <text x="2" y="17" fill="#0038FF" class="dark:fill-blue-400" font-family="Arial Black, Arial, sans-serif" font-size="17" font-weight="900" font-style="italic" letter-spacing="0.8">FCC</text>
+      </svg>`,
+      DID: `<svg class="h-4 w-auto" viewBox="0 0 90 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="D.I.D">
+        <text x="2" y="19" fill="#EE1C25" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="900" letter-spacing="0.8">D.I.D</text>
+        <circle cx="78" cy="7" r="4.2" stroke="#EE1C25" stroke-width="1.2"/>
+        <text x="78" y="9.3" text-anchor="middle" fill="#EE1C25" font-family="Arial, sans-serif" font-size="6.2" font-weight="700">R</text>
+      </svg>`,
+      NTN: `<svg class="h-4 w-auto" viewBox="0 0 62 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NTN">
+        <text x="2" y="17" fill="#0284C7" class="dark:fill-sky-400" font-family="Arial Black, Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="1.2">NTN</text>
+      </svg>`,
+      KKTL: `<svg class="h-4 w-auto" viewBox="0 0 68 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="KKTL">
+        <text x="2" y="17" fill="#1D4ED8" class="dark:fill-blue-400" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" font-style="italic" letter-spacing="0.8">KKTL</text>
+        <path d="M2 19.5H62" stroke="#DC2626" stroke-width="2"/>
+      </svg>`,
+      YSS: `<svg class="h-4 w-auto" viewBox="0 0 62 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="YSS">
+        <text x="2" y="17" fill="#E11D48" font-family="Arial Black, Arial, sans-serif" font-size="17" font-weight="900" font-style="italic" letter-spacing="0.8">YSS</text>
+        <path d="M2 19.5H52" stroke="#E11D48" stroke-width="1.8"/>
+      </svg>`,
+      SIAM: `<svg class="h-4 w-auto" viewBox="0 0 68 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SIAM">
+        <text x="2" y="17" fill="#047857" class="dark:fill-emerald-400" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" letter-spacing="1">SIAM</text>
+      </svg>`,
+      MOJO: `<svg class="h-4 w-auto" viewBox="0 0 70 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MOJO">
+        <text x="2" y="17" fill="#0038FF" class="dark:fill-blue-400" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" letter-spacing="0.8">MOJO</text>
+      </svg>`,
+      OSRAM: `<svg class="h-4 w-auto" viewBox="0 0 88 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="OSRAM">
+        <text x="2" y="17" fill="#F04E23" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="0.6">OSRAM</text>
+      </svg>`,
+      BRIDGESTONE: `<svg class="h-4 w-auto" viewBox="0 0 132 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="BRIDGESTONE">
+        <path d="M2 4H10L7.5 17H2V4Z" fill="#DC2626"/>
+        <text x="15" y="16.5" fill="#111827" class="dark:fill-white" font-family="Arial Black, Arial, sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.6">BRIDGESTONE</text>
+      </svg>`,
+      DRIVEFORCE: `<svg class="h-4 w-auto" viewBox="0 0 138 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DriveFORCE">
+        <text x="2" y="17" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" font-style="italic" letter-spacing="0.4">
+          <tspan fill="#DC002E">Drive</tspan><tspan fill="#1E3A6D" class="dark:fill-blue-300">FORCE</tspan>
+        </text>
+      </svg>`
+    };
+
+    // 3. Categories List (11 Kept Brands)
+    const CATEGORIES_28 = [
+      { label: 'Ắc Nồi MOJO', logo: 'MOJO', hasArrow: false },
+      { label: 'Bạc Đạn Xe Máy NTN', logo: 'NTN', hasArrow: true },
+      { label: 'Bi Nồi BANDO', logo: 'BANDO', hasArrow: true },
+      { label: 'Bóng Đèn OSRAM', logo: 'OSRAM', hasArrow: true },
+      { label: 'Còi Xe OSRAM', logo: 'OSRAM', hasArrow: true },
+      { label: 'Dây Curoa BANDO', logo: 'BANDO', hasArrow: true },
+      { label: 'Hộp Sên KKTL', logo: 'KKTL', hasArrow: false },
+      { label: 'Lốp Xe BRIDGESTONE', logo: 'BRIDGESTONE', hasArrow: true },
+      { label: 'Nhông Sên Dĩa DID', logo: 'DID', hasArrow: true },
+      { label: 'Nồi Xe Ga FCC', logo: 'FCC', hasArrow: true },
+      { label: 'Nồi Xe Số FCC', logo: 'FCC', hasArrow: true },
+      { label: 'Phụ Tùng DRIVEFORCE', logo: 'DRIVEFORCE', hasArrow: false },
+      { label: 'Phụ Tùng SIAM', logo: 'SIAM', hasArrow: false },
+      { label: 'Phuộc YSS', logo: 'YSS', hasArrow: true },
+      { label: 'Phuộc YSS Big Bike', logo: 'YSS', hasArrow: true },
+      { label: 'Sên Cam DID', logo: 'DID', hasArrow: true },
+      { label: 'Trợ Lực Tay Lái YSS', logo: 'YSS', hasArrow: false },
+      { label: 'Vành DID - Căm DID', logo: 'DID', hasArrow: true },
+      { label: 'Vành KKTL - Pô KKTL', logo: 'KKTL', hasArrow: true }
+    ];
+
+    // 4. Inline SVG Product Illustrations
+    function renderProductSVG(type) {
+      const stroke = '#0038FF';
+      switch (type) {
+        case 'tire':
+          return `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="46" stroke="#1e293b" class="dark:stroke-slate-300" stroke-width="14"/><circle cx="60" cy="60" r="24" stroke="${stroke}" stroke-width="4" stroke-dasharray="10 6"/><circle cx="60" cy="60" r="8" fill="${stroke}"/></svg>`;
+        case 'shock':
+          return `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none"><rect x="46" y="12" width="28" height="14" rx="4" fill="#1e293b" class="dark:fill-slate-300"/><path d="M40 34h40l-40 12h40l-40 12h40l-40 12h40l-40 12h40" stroke="${stroke}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="48" y="92" width="24" height="16" rx="4" fill="#1e293b" class="dark:fill-slate-300"/></svg>`;
+        case 'belt':
+          return `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none"><ellipse cx="60" cy="60" rx="44" ry="26" stroke="#1e293b" class="dark:stroke-slate-300" stroke-width="10"/><ellipse cx="60" cy="60" rx="44" ry="26" stroke="${stroke}" stroke-width="3" stroke-dasharray="8 6"/><circle cx="32" cy="60" r="9" fill="${stroke}"/><circle cx="88" cy="60" r="11" fill="#1e293b" class="dark:fill-slate-300"/></svg>`;
+        case 'bulb':
+          return `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none"><path d="M60 18a26 26 0 00-18 44.5c4 4 6 8.5 6 13.5h24c0-5 2-9.5 6-13.5A26 26 0 0060 18z" fill="#EEF2FF" stroke="${stroke}" stroke-width="4"/><rect x="48" y="80" width="24" height="18" rx="4" fill="#1e293b" class="dark:fill-slate-300"/><path d="M60 32v20M50 42h20" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/></svg>`;
+        case 'filter':
+          return `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none"><rect x="24" y="28" width="72" height="64" rx="12" fill="#EEF2FF" stroke="#1e293b" class="dark:stroke-slate-300" stroke-width="4"/><path d="M36 42h48M36 54h48M36 66h48M36 78h48" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/></svg>`;
+        default: // bearing
+          return `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="42" stroke="#1e293b" class="dark:stroke-slate-300" stroke-width="8"/><circle cx="60" cy="60" r="18" stroke="${stroke}" stroke-width="7"/><circle cx="60" cy="29" r="5" fill="${stroke}"/><circle cx="60" cy="91" r="5" fill="${stroke}"/><circle cx="29" cy="60" r="5" fill="${stroke}"/><circle cx="91" cy="60" r="5" fill="${stroke}"/></svg>`;
+      }
+    }
+
+    // 5. Filtered Product Catalog (Kept Brands Only)
+    const PRODUCTS = [
+      { id: 'ntn-6201', name: 'Bạc Đạn Bánh Trước NTN 6201RS (Nhật Bản)', category: 'Bạc Đạn Xe Máy NTN', logo: 'NTN', vehicles: ['Honda', 'Yamaha', 'Suzuki'], price: 65000, icon: 'bearing', popular: 86 },
+      { id: 'mojo-pin', name: 'Ắc Nồi Trước MOJO Thép CNC SH / Vario / AB', category: 'Ắc Nồi MOJO', logo: 'MOJO', vehicles: ['Honda'], price: 165000, icon: 'bearing', popular: 82 },
+      { id: 'osram-h4', name: 'Bóng Đèn Pha LED OSRAM H4 Siêu Sáng', category: 'Bóng Đèn OSRAM', logo: 'OSRAM', vehicles: ['Honda', 'Yamaha', 'Suzuki'], price: 290000, icon: 'bulb', popular: 91 },
+      { id: 'osram-horn', name: 'Còi Sên OSRAM Siêu Thanh 12V (Cặp)', category: 'Còi Xe OSRAM', logo: 'OSRAM', vehicles: ['Honda', 'Yamaha', 'Suzuki'], price: 320000, icon: 'bearing', popular: 83 },
+      { id: 'bando-roller', name: 'Bộ Bi Nồi BANDO Thái Lan 18g Cho SH / PCX', category: 'Bi Nồi BANDO', logo: 'BANDO', vehicles: ['Honda'], price: 175000, icon: 'bearing', popular: 87 },
+      { id: 'bando-belt', name: 'Dây Curoa BANDO Chính Hãng Air Blade / Vario 125', category: 'Dây Curoa BANDO', logo: 'BANDO', vehicles: ['Honda'], price: 285000, icon: 'belt', popular: 95 },
+      { id: 'kktl-case', name: 'Hộp Sên KKTL Thép Dày Sơn Tĩnh Điện Wave / Dream', category: 'Hộp Sên KKTL', logo: 'KKTL', vehicles: ['Honda'], price: 210000, icon: 'belt', popular: 80 },
+      { id: 'bs-tire', name: 'Lốp Xe BRIDGESTONE Battlax SC 100/80-14', category: 'Lốp Xe BRIDGESTONE', logo: 'BRIDGESTONE', vehicles: ['Honda', 'Yamaha'], price: 1180000, icon: 'tire', popular: 94 },
+      { id: 'did-428', name: 'Bộ Nhông Sên Dĩa D.I.D 428HDS Vàng Exciter / Winner', category: 'Nhông Sên Dĩa DID', logo: 'DID', vehicles: ['Honda', 'Yamaha', 'Suzuki'], price: 460000, icon: 'belt', popular: 96 },
+      { id: 'did-cam', name: 'Sên Cam D.I.D 90L Chính Hãng Nhật Bản', category: 'Sên Cam DID', logo: 'DID', vehicles: ['Honda', 'Yamaha'], price: 155000, icon: 'belt', popular: 81 },
+      { id: 'fcc-ga', name: 'Bộ Nồi Sau Xe Ga FCC Chính Hãng SH / Lead 125', category: 'Nồi Xe Ga FCC', logo: 'FCC', vehicles: ['Honda'], price: 890000, icon: 'bearing', popular: 93 },
+      { id: 'fcc-so', name: 'Bộ Bố Nồi Xe Số FCC Wave RSX / Future 125', category: 'Nồi Xe Số FCC', logo: 'FCC', vehicles: ['Honda'], price: 520000, icon: 'bearing', popular: 88 },
+      { id: 'siam-parts', name: 'Bộ Lọc & Phụ Tùng SIAM Thái Lan Tiêu Chuẩn', category: 'Phụ Tùng SIAM', logo: 'SIAM', vehicles: ['Honda', 'Yamaha', 'Suzuki'], price: 260000, icon: 'filter', popular: 85 },
+      { id: 'driveforce-kit', name: 'Bộ Truyền Động & Dây Curoa DRIVEFORCE Cao Cấp', category: 'Phụ Tùng DRIVEFORCE', logo: 'DRIVEFORCE', vehicles: ['Honda', 'Yamaha'], price: 490000, icon: 'belt', popular: 87 },
+      { id: 'yss-gseries', name: 'Phuộc Sau YSS G-Series Bình Dầu Honda SH / AB', category: 'Phuộc YSS', logo: 'YSS', vehicles: ['Honda', 'Yamaha'], price: 2450000, icon: 'shock', popular: 97 },
+      { id: 'yss-bigbike', name: 'Phuộc YSS Big Bike G-Racing Cao Cấp (Full Set)', category: 'Phuộc YSS Big Bike', logo: 'YSS', vehicles: ['Honda', 'Yamaha', 'Suzuki'], price: 4500000, icon: 'shock', popular: 95 },
+      { id: 'yss-damper', name: 'Trợ Lực Tay Lái YSS Titanium 75mm (Kèm Pat)', category: 'Trợ Lực Tay Lái YSS', logo: 'YSS', vehicles: ['Honda', 'Yamaha'], price: 3250000, icon: 'shock', popular: 89 },
+      { id: 'did-rim', name: 'Cặp Vành Nhôm D.I.D + Căm D.I.D Mạ Crom 1.4-1.6', category: 'Vành DID - Căm DID', logo: 'DID', vehicles: ['Honda', 'Yamaha'], price: 1650000, icon: 'tire', popular: 86 },
+      { id: 'kktl-rim', name: 'Vành KKTL + Pô KKTL Thép Inox Wave / Sirius', category: 'Vành KKTL - Pô KKTL', logo: 'KKTL', vehicles: ['Honda', 'Yamaha'], price: 1380000, icon: 'tire', popular: 84 }
+    ];
+
+    const state = {
+      category: 'Tất cả',
+      vehicle: 'Tất cả',
+      minPrice: null,
+      maxPrice: null,
+      sort: 'popular',
+      search: '',
+      cart: []
+    };
+
+    const fmtVND = (n) => n.toLocaleString('vi-VN') + '₫';
+
+    // 6. Render Horizontal Brand Logo Strip
+    function renderBrandStrip() {
+      const strip = document.getElementById('brand-logo-strip');
+      const featured = ['BANDO', 'FCC', 'DID', 'NTN', 'KKTL', 'YSS', 'SIAM', 'MOJO', 'OSRAM', 'BRIDGESTONE', 'DRIVEFORCE'];
+      strip.innerHTML = featured.map(key => {
+        const matchCat = CATEGORIES_28.find(c => c.logo === key);
+        const label = matchCat ? matchCat.label : 'Tất cả';
+        return `
+          <button
+            type="button"
+            onclick="selectCategoryItem('${label}')"
+            class="shrink-0 h-10 px-3 rounded-xl bg-white dark:bg-[#141821] border border-slate-200 dark:border-slate-800 hover:border-[#0038FF] transition-colors flex items-center justify-center"
+            title="Xem ${label}"
+          >
+            ${BRAND_LOGOS[key]}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 7. Render Categories in Sidebar
+    function render28Categories() {
+      const container = document.getElementById('all-28-categories');
+      container.innerHTML = CATEGORIES_28.map(item => {
+        const isActive = state.category === item.label;
+        return `
+          <button
+            type="button"
+            onclick="selectCategoryItem('${item.label}')"
+            class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left transition-colors ${isActive ? 'bg-[#EEF2FF] dark:bg-blue-950/60 text-[#0038FF] dark:text-blue-300 font-bold' : 'hover:bg-slate-50 dark:hover:bg-[#181c24] text-slate-700 dark:text-slate-200 font-medium'}"
+          >
+            <span class="flex items-center gap-2.5 min-w-0">
+              ${BRAND_LOGOS[item.logo] || ''}
+              <span class="text-xs truncate">${item.label}</span>
+            </span>
+            ${item.hasArrow ? `<svg class="w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[#0038FF]' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategoryItem(label) {
+      state.category = label;
+      render28Categories();
+      renderProducts();
+      const gridEl = document.getElementById('san-pham');
+      if (gridEl && window.scrollY < 200) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 8. Price Range Logic (Presets + Custom Input)
+    document.querySelectorAll('.price-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const min = btn.dataset.min ? parseInt(btn.dataset.min, 10) : null;
+        const max = btn.dataset.max ? parseInt(btn.dataset.max, 10) : null;
+        state.minPrice = min;
+        state.maxPrice = max;
+        document.getElementById('min-price-input').value = min !== null ? min : '';
+        document.getElementById('max-price-input').value = max !== null ? max : '';
+
+        document.querySelectorAll('.price-preset-btn').forEach(b => {
+          b.className = b === btn
+            ? 'price-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#0038FF] text-white transition-colors'
+            : 'price-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors';
+        });
+        renderProducts();
+      });
+    });
+
+    function applyCustomPriceRange() {
+      const minVal = document.getElementById('min-price-input').value.trim();
+      const maxVal = document.getElementById('max-price-input').value.trim();
+      state.minPrice = minVal !== '' ? parseInt(minVal, 10) : null;
+      state.maxPrice = maxVal !== '' ? parseInt(maxVal, 10) : null;
+
+      document.querySelectorAll('.price-preset-btn').forEach(b => {
+        b.className = 'price-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors';
+      });
+      renderProducts();
+      showToast('Đã áp dụng khoảng giá tùy chỉnh');
+    }
+
+    function clearPriceFilter() {
+      state.minPrice = null;
+      state.maxPrice = null;
+      document.getElementById('min-price-input').value = '';
+      document.getElementById('max-price-input').value = '';
+      const allBtn = document.querySelector('.price-preset-btn[data-min=""][data-max=""]');
+      if (allBtn) allBtn.click();
+    }
+
+    // 9. Vehicle Fitment Pills
+    document.querySelectorAll('.veh-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.vehicle = btn.dataset.vehicle;
+        document.querySelectorAll('.veh-btn').forEach(b => {
+          b.className = b === btn
+            ? 'veh-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#0038FF] text-white transition-colors'
+            : 'veh-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#0038FF] transition-colors';
+        });
+        renderProducts();
+      });
+    });
+
+    // 10. Render Product Grid & Active Filter Pill
+    function renderProducts() {
+      let list = PRODUCTS.filter(p => {
+        if (state.category !== 'Tất cả' && p.category !== state.category) return false;
+        if (state.vehicle !== 'Tất cả' && !p.vehicles.includes(state.vehicle)) return false;
+        if (state.minPrice !== null && p.price < state.minPrice) return false;
+        if (state.maxPrice !== null && p.price > state.maxPrice) return false;
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          const hay = `${p.name} ${p.category} ${p.logo} ${p.vehicles.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => b.popular - a.popular);
+
+      document.getElementById('product-count').textContent = list.length;
+
+      const pill = document.getElementById('active-filter-pill');
+      const pillText = document.getElementById('active-filter-text');
+      const tags = [];
+      if (state.category !== 'Tất cả') tags.push(state.category);
+      if (state.vehicle !== 'Tất cả') tags.push(state.vehicle);
+      if (state.minPrice !== null || state.maxPrice !== null) {
+        const minStr = state.minPrice !== null ? fmtVND(state.minPrice) : '0₫';
+        const maxStr = state.maxPrice !== null ? fmtVND(state.maxPrice) : '∞';
+        tags.push(`${minStr} – ${maxStr}`);
+      }
+      if (tags.length > 0) {
+        pillText.textContent = tags.join(' • ');
+        pill.classList.remove('hidden');
+      } else {
+        pill.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-state');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(p => `
+        <article class="group flex flex-col">
+          <div class="relative aspect-[4/3] rounded-2xl bg-[#f4f6f9] dark:bg-[#181c24] flex items-center justify-center p-6 overflow-hidden">
+            <div class="absolute top-3 left-3">${BRAND_LOGOS[p.logo] || ''}</div>
+            <div class="group-hover:scale-105 transition-transform duration-300">
+              ${renderProductSVG(p.icon)}
+            </div>
+            <button
+              type="button"
+              onclick="addToCart('${p.id}')"
+              class="absolute bottom-3 right-3 px-3.5 py-2 rounded-full bg-white dark:bg-[#0B0E14] text-slate-900 dark:text-white hover:bg-[#0038FF] hover:text-white dark:hover:bg-[#0038FF] text-xs font-bold shadow-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
+            >
+              + Thêm vào giỏ
+            </button>
+          </div>
+          <div class="pt-3.5 space-y-1">
+            <div class="text-[11px] font-semibold text-[#0038FF] dark:text-blue-400">${p.vehicles.join(' • ')}</div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${p.name}</h3>
+            <div class="font-mono text-sm font-extrabold text-slate-800 dark:text-slate-200 pt-0.5">${fmtVND(p.price)}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 11. Search, Sort, Toggle Sidebar, Reset
+    const handleSearch = (v) => { state.search = v.trim(); renderProducts(); };
+    document.getElementById('search-input').addEventListener('input', (e) => handleSearch(e.target.value));
+    document.getElementById('mobile-search-input').addEventListener('input', (e) => handleSearch(e.target.value));
+    document.getElementById('sort-select').addEventListener('change', (e) => { state.sort = e.target.value; renderProducts(); });
+
+    let sidebarOpen = true;
+    document.getElementById('toggle-sidebar-btn').addEventListener('click', () => {
+      sidebarOpen = !sidebarOpen;
+      document.getElementById('filter-sidebar').classList.toggle('hidden', !sidebarOpen);
+      document.getElementById('toggle-sidebar-label').textContent = sidebarOpen ? 'Ẩn Bộ Lọc' : 'Hiện Bộ Lọc';
+    });
+
+    function resetAllFilters() {
+      state.category = 'Tất cả';
+      state.vehicle = 'Tất cả';
+      state.minPrice = null;
+      state.maxPrice = null;
+      state.search = '';
+      state.sort = 'popular';
+      document.getElementById('search-input').value = '';
+      document.getElementById('mobile-search-input').value = '';
+      document.getElementById('min-price-input').value = '';
+      document.getElementById('max-price-input').value = '';
+      document.getElementById('sort-select').value = 'popular';
+      document.querySelector('.veh-btn[data-vehicle="Tất cả"]').click();
+      const allPriceBtn = document.querySelector('.price-preset-btn[data-min=""][data-max=""]');
+      if (allPriceBtn) allPriceBtn.click();
+      render28Categories();
+      renderProducts();
+    }
+
+    // 12. Cart Drawer
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    function openCart() {
+      cartBackdrop.classList.remove('hidden');
+      cartDrawer.classList.remove('translate-x-full');
+      document.getElementById('checkout-confirm').classList.add('hidden');
+    }
+    function closeCart() {
+      cartDrawer.classList.add('translate-x-full');
+      cartBackdrop.classList.add('hidden');
+    }
+    document.getElementById('cart-open-btn').addEventListener('click', openCart);
+    document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__tnToast);
+      window.__tnToast = setTimeout(() => t.classList.add('hidden'), 1800);
+    }
+
+    function addToCart(id) {
+      const p = PRODUCTS.find(i => i.id === id);
+      if (!p) return;
+      const existing = state.cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ ...p, qty: 1 });
+      renderCart();
+      showToast(`Đã thêm "${p.name}" vào giỏ`);
+    }
+
+    function changeQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    function removeItem(id) {
+      state.cart = state.cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cart-badge').textContent = count;
+      document.getElementById('cart-drawer-count').textContent = count;
+      document.getElementById('cart-subtotal').textContent = fmtVND(total);
+
+      const container = document.getElementById('cart-items');
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="py-16 text-center text-sm text-slate-500">Giỏ hàng của bạn đang trống.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map(item => `
+        <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div class="min-w-0">
+            <div class="mb-1">${BRAND_LOGOS[item.logo] || ''}</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-white leading-snug">${item.name}</div>
+            <div class="font-mono text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">${fmtVND(item.price)}</div>
+            <button type="button" onclick="removeItem('${item.id}')" class="text-[11px] text-rose-500 hover:underline mt-1">Xóa</button>
+          </div>
+          <div class="flex items-center border border-slate-200 dark:border-slate-700 rounded-full shrink-0">
+            <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 text-xs font-bold hover:text-[#0038FF]">-</button>
+            <span class="w-6 text-center font-mono text-xs font-bold">${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 text-xs font-bold hover:text-[#0038FF]">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function mockCheckout() {
+      if (state.cart.length === 0) return;
+      document.getElementById('checkout-confirm').classList.remove('hidden');
+    }
+
+    // Initial Render
+    renderBrandStrip();
+    render28Categories();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
