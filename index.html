@@ -851,10 +851,10 @@
       <div id="tn-chat-suggestions" aria-label="Gợi ý trả lời nhanh"></div>
       <form id="tn-chat-form">
         <label class="tn-chat-visually-hidden" for="tn-chat-input">Nhập câu hỏi</label>
-        <input id="tn-chat-input" maxlength="300" autocomplete="off" placeholder="Ví dụ: dây curoa Vision K44…" type="text">
+        <input id="tn-chat-input" maxlength="300" autocomplete="off" placeholder="Nhập câu hỏi của bạn…" type="text">
         <button id="tn-chat-send" type="submit" aria-label="Gửi câu hỏi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button>
       </form>
-      <footer class="tn-chat-footer">Tra cứu tự động · Xác nhận đúng đời xe trước khi mua.</footer>
+      <footer class="tn-chat-footer">Tra cứu tự động · Chỉ sử dụng dữ liệu catalog.</footer>
     </section>
   </div>
 
@@ -1895,10 +1895,10 @@
     const chatWord=(text,word)=>new RegExp('(?:^|[^a-z0-9])'+chatEscapeRe(word)+'(?=$|[^a-z0-9])','i').test(text);
     const chatHas=(text,words)=>words.some(w=>chatWord(text,w));
     const chatParts=[
-      {name:'Nhông sên dĩa',aliases:['nhong sen dia','nhong xich dia','nhong sen','sen nhong dia','sen nhonh dia','nhong sen dia','sen xich','nhong','dia xich','sen did','chain kit','chain','sen'],cat:/nhong sen dia/},
+      {name:'Nhông sên dĩa',aliases:['nhong sen dia','nhonh sen dia','sen dia','nhong xich dia','nhong dia','chain sprocket','sprocket','nhong sen','sen nhong dia','sen nhonh dia','nhong sen dia','sen xich','nhong','dia xich','sen did','chain kit','chain','sen'],cat:/nhong sen dia/},
       {name:'Sên cam',aliases:['sen cam','xich cam','timing chain'],cat:/sen cam/},
       {name:'Bạc đạn',aliases:['bac dan','vong bi','bearing'],cat:/bac dan/},
-      {name:'Dây curoa',aliases:['day curoa','day cu roa','curoa','cu roa','day dai','drive belt','belt'],cat:/day curoa/},
+      {name:'Dây curoa',aliases:['day curoa','day cu roa','curoa','cu roa','day dai','drive belt','drivebelt','belt'],cat:/day curoa/},
       {name:'Bi nồi',aliases:['bi noi','con lan','roller weight','roller'],cat:/bi noi/},
       {name:'Ắc nồi',aliases:['ac noi','ong ac noi'],cat:/ac noi/},
       {name:'Nồi xe / ly hợp',aliases:['noi xe','noi ga','noi so','ly hop','la bo','bo ba cang','bo noi','chuong noi','clutch','noi'],cat:/noi xe|noi tang toc/},
@@ -1915,7 +1915,7 @@
       {name:'Nhớt / nước mát',aliases:['nhot','dau may','nuoc mat','coolant','engine oil'],cat:/nhot|nuoc mat/}
     ];
     const chatBikes=[
-      ['Vision','vision','vision110'],['Air Blade','air blade','airblade','ab','ab110','ab125','ab150','ab160'],['Lead','lead','lead110','lead125'],['SH Mode','sh mode','shmode'],['SH','sh','shvn','sh y','sh nhap','sh125','sh150','sh160','sh300','sh350'],['PCX','pcx'],['Vario','vario'],['Click','click'],['Scoopy','scoopy'],['Wave','wave','wave rs','wave rsx','rsx'],['Dream','dream'],['Future','future','future neo','future fi'],['Blade','blade'],['Winner X','winner x','winnerx'],['Winner','winner','winner150'],['Sonic','sonic'],['Cub','cub','super cub'],['MSX','msx'],['PG1','pg1','pg 1'],['Exciter','exciter','exiter','exciter135','exciter150','exciter155','exciter 135','exciter 150','exciter 155'],['Sirius','sirius'],['Jupiter','jupiter'],['Janus','janus'],['Grande','grande'],['FreeGo','freego','free go'],['NVX','nvx','aerox'],['Nouvo','nouvo'],['FZ','fz','fz150i'],['R15','r15'],['Raider','raider'],['Satria','satria'],['Viva','viva'],['Axelo','axelo'],['Smash','smash'],['GSX','gsx'],['Vespa','vespa'],['Liberty','liberty'],['Piaggio','piaggio'],['Attila','attila'],['Spacy','spacy'],['Dylan','dylan'],['Rebel','rebel'],['CBR','cbr','cbr150r','cbr250r','cbr500r'],['CB650R','cb650r'],['Ninja','ninja'],['Z900','z900'],['MT-15','mt-15','mt15'],['MT-03','mt-03','mt03'],['BMW','bmw'],['KTM','ktm'],['Triumph','triumph'],['Ducati','ducati'],['Harley-Davidson','harley-davidson','harley']
+      ['Vision','vision','vision110'],['Air Blade','air blade','airblade','ab','ab110','ab125','ab150','ab160'],['Lead','lead','lead110','lead125'],['SH Mode','sh mode','shmode'],['SH','sh','shvn','sh y','sh nhap','sh125','sh150','sh160','sh300','sh350'],['PCX','pcx'],['Vario','vario'],['Click','click'],['Scoopy','scoopy'],['Wave RS China','wave rs china','wave rs trung quoc','wave rscn','wave rs cn','rscn'],['Wave RSX','wave rsx','wave rs x','rsx'],['Wave RS','wave rs','wavers'],['Wave Alpha','wave alpha','wave a','wavealpha'],['Wave','wave'],['Dream','dream'],['Future','future','future neo','future fi'],['Blade','blade'],['Winner X','winner x','winnerx'],['Winner','winner','winner150'],['Sonic','sonic'],['Cub','cub','super cub'],['MSX','msx'],['PG1','pg1','pg 1'],['Exciter','exciter','exiter','exciter135','exciter150','exciter155','exciter 135','exciter 150','exciter 155'],['Sirius','sirius'],['Jupiter','jupiter'],['Janus','janus'],['Grande','grande'],['FreeGo','freego','free go'],['NVX','nvx','aerox'],['Nouvo','nouvo'],['FZ','fz','fz150i'],['R15','r15'],['Raider','raider'],['Satria','satria'],['Viva','viva'],['Axelo','axelo'],['Smash','smash'],['GSX','gsx'],['Vespa','vespa'],['Liberty','liberty'],['Piaggio','piaggio'],['Attila','attila'],['Spacy','spacy'],['Dylan','dylan'],['Rebel','rebel'],['CBR','cbr','cbr150r','cbr250r','cbr500r'],['CB650R','cb650r'],['Ninja','ninja'],['Z900','z900'],['MT-15','mt-15','mt15'],['MT-03','mt-03','mt03'],['BMW','bmw'],['KTM','ktm'],['Triumph','triumph'],['Duke','duke'],['ADV 150','adv 150','adv150'],['ADV 160','adv 160','adv160'],['NMAX','nmax'],['Mio','mio'],['Taurus','taurus'],['Hayate','hayate'],['Primavera','primavera'],['Sprint','sprint'],['Versys','versys'],['Bonneville','bonneville'],['Royal Enfield','royal enfield','royal enfileld'],['Interceptor','interceptor'],['Elizabeth','elizabeth'],['YZF','yzf'],['Ducati','ducati'],['Harley-Davidson','harley-davidson','harley']
     ];
     const chatMakers=[['Honda','honda'],['Yamaha','yamaha'],['Suzuki','suzuki'],['SYM','sym'],['Kawasaki','kawasaki'],['VinFast','vinfast','vin fast']];
     const chatLocations=[
@@ -1927,7 +1927,7 @@
       {name:'Gắp',aliases:['gap','cang sau'],part:'Bạc đạn'}
     ];
     const chatBrandNames=[...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))];
-    const chatNewContext=()=>({part:null,vehicle:null,maker:null,brand:null,location:null,code:null,year:null,generation:null,displacement:null,budget:null,stockOnly:false,sort:null,confirmedModel:false});
+    const chatNewContext=()=>({part:null,vehicle:null,maker:null,brand:null,location:null,code:null,year:null,generation:null,displacement:null,budget:null,stockOnly:false,sort:null,keyword:null,literalIds:null,chainKind:null,confirmedModel:false});
     let chatContext=chatNewContext(),chatIndex=null,chatLastResults=[],chatResultOffset=0,chatStarted=false;
     const chatStartChips=['Tìm theo dòng xe','Tìm theo mã phụ tùng','Kiểm tra giá và tồn kho','Sản phẩm bán chạy','Đánh giá cao','Tư vấn viên'];
     const chatPartChips=['Nhông sên dĩa','Bạc đạn','Dây curoa','Bi nồi','Bóng đèn','Lốp xe','Phuộc','Nồi xe / ly hợp'];
@@ -1952,9 +1952,9 @@
       const tokens=t.match(/[a-z0-9][a-z0-9#./-]*/g)||[];
       for(const raw of tokens){
         const token=raw.replace(/[.,/]+$/,'');
-        if(/^(19|20)\d{2}$/.test(token)||/^\d+(k|tr|cc|cm|mm|w|v|g|d)$/.test(token)||/^(?:pg1|r15|mt-?\d+|z900|cb\d+[a-z]*|cbr\d+[a-z]*|f[zx]\d+[a-z]*|hs1|h4|h7|h1|h11|h8|h9|t10)$/.test(token)&&chatFindBike(token))continue;
-        if(/^(?:k[a-z0-9]{2}|ko[a-z0-9])$/.test(token))continue;
-        if(/^(?:\d{4,}|\d{3,}[a-z][a-z0-9#./-]*|[a-z]{1,6}[-]?\d{2,}[a-z0-9#./-]*|\d{2,}\/\d{2,}[a-z0-9#.-]*|h[14789]|hs1|h11|t10|h[0-9]{4})$/.test(token)) return token;
+        if(chatFindBike(token)||/^(19|20)\d{2}$/.test(token)||/^\d+(k|tr|cc|cm|mm|w|v|g|d)$/.test(token)||/^(?:pg1|r15|mt-?\d+|z900|cb\d+[a-z]*|cbr\d+[a-z]*|f[zx]\d+[a-z]*|hs1|h4|h7|h1|h11|h8|h9|t10)$/.test(token)&&chatFindBike(token))continue;
+        if(/^(?:k[a-z0-9]{2}|ko[a-z0-9])$/.test(token)||/^(?:v|doi)20\d{2}$/.test(token))continue;
+        if(/^(?:\d{4,}|\d{3,}[a-z][a-z0-9#./-]*|[a-z]{1,6}[-]?\d{1,}[a-z0-9#./-]*|\d{2,}\/\d{2,}[a-z0-9#.-]*|h[14789]|hs1|h11|t10|h[0-9]{4})$/.test(token)) return token;
       }
       return null;
     }
@@ -1985,6 +1985,7 @@
     }
     function chatVehicleMatch(t,v){
       if(!v)return true;
+      if(v[0]==='Wave RS')return chatHas(t,v.slice(1))&&!chatHas(t,['wave rs china','wave rs trung quoc','wave rscn','wave rs cn']);
       if(v[0]==='SH')return chatHas(t,v.slice(1))&&!chatHas(t,['sh mode','shmode']);
       if(v[0]==='Winner')return chatHas(t,v.slice(1)); // Winner family; variant is separately checked.
       return chatHas(t,v.slice(1));
@@ -1993,9 +1994,18 @@
       const found=[];
       for(const row of chatBuildIndex()){
         const p=row.p, titleTags=row.title+' '+row.tags, primary=titleTags+' '+row.cat;
+        if(c.literalIds&&!c.literalIds.has(p.id))continue;
         if(c.brand&&p.brand!==c.brand)continue;
         if(c.part&&!c.part.cat.test(row.cat))continue;
+        // A request for a full nhông-sên-dĩa set is not a request for a loose chain or sprocket.
+        if(c.chainKind==='kit'&&!/\bnhong\s+(?:sen|xich)\s+dia\b/.test(row.title))continue;
+        if(c.chainKind==='loose'&&/\bnhong\s+(?:sen|xich)\s+dia\b/.test(row.title))continue;
+        // Old catalog tags can include the generic RS name for the separate Chinese variant.
+        // Never return that product in an RS-only search.
+        if(c.vehicle?.[0]==='Wave RS'&&chatHas(row.title,['wave rs china','wave rs trung quoc','wave rscn','wave rs cn']))continue;
+        if(c.vehicle?.[0]==='Wave RSX'&&chatHas(row.title,['wave rs china','wave rscn','wave rs cn']))continue;
         if(c.code&&!chatCodeMatch(titleTags,c.code))continue;
+        if(c.keyword&&!chatHas(titleTags,c.keyword.terms))continue;
         if(c.stockOnly&&!p.inStock)continue;
         if(c.budget!==null&&(p.price===null||p.price<=0||p.price>c.budget))continue;
         let score=0, evidence=c.code?'Mã xuất hiện trong tên / thẻ sản phẩm':'Khớp danh mục hoặc thương hiệu';
@@ -2005,7 +2015,7 @@
         if(c.vehicle){
           if(chatVehicleMatch(row.title,c.vehicle)){score+=35;evidence='Dòng xe có trong tên sản phẩm';}
           else if(chatVehicleMatch(row.tags,c.vehicle)){score+=24;evidence='Dòng xe có trong thẻ catalog';}
-          else if(relevantLines.length){score+=13;evidence='Dòng xe được nhắc trong mô tả';}
+          else if(relevantLines.length&&!['Wave RS','Wave RSX','Wave RS China','Wave Alpha'].includes(c.vehicle[0])){score+=13;evidence='Dòng xe được nhắc trong mô tả';}
           else continue;
         }else if(c.maker){
           if(!chatHas(primary,c.maker.slice(1))&&!relevantLines.length)continue;
@@ -2036,9 +2046,9 @@
       });
     }
     function chatContextLabel(c){
-      return [c.part?.name,c.brand,c.vehicle?.[0]||c.maker?.[0],c.location?.name,c.code?.toUpperCase(),c.generation?.toUpperCase(),c.year,c.displacement?c.displacement+'cc':null,c.budget!==null?'tối đa '+fmtVND(c.budget):null,c.stockOnly?'còn hàng':null].filter(Boolean).join(' · ');
+      return [c.part?.name,c.brand,c.vehicle?.[0]||c.maker?.[0],c.location?.name,c.keyword?.label,c.code?.toUpperCase(),c.generation?.toUpperCase(),c.year,c.displacement?c.displacement+'cc':null,c.budget!==null?'tối đa '+fmtVND(c.budget):null,c.stockOnly?'còn hàng':null].filter(Boolean).join(' · ');
     }
-    function chatAnswer(input){
+    function chatCatalogAnswer(input){
       const t=chatNormalize(input),c=chatContext;
       const reply=(text,chips=[],results=[],contact=false)=>({text,chips,results,contact});
       if(chatHas(t,['tu van vien','lien he','hotline','so dien thoai','zalo','nhan vien','nguoi that']))return reply('Bạn có thể gọi hoặc nhắn Zalo cho Thiên Nhẫn qua 094 3333 427. Nhân viên sẽ giúp đối chiếu mã phụ tùng, đời xe và tình trạng hàng.',['Tìm sản phẩm khác'],[],true);
@@ -2046,6 +2056,8 @@
         chatContext=chatNewContext();chatLastResults=[];return reply('Bạn muốn tìm phụ tùng nào? Hãy chọn một cách tra cứu hoặc nhập tên/mã sản phẩm.',chatStartChips);
       }
       if(t==='tim theo dong xe'){chatContext=chatNewContext();return reply('Bạn đang đi xe gì? Bạn có thể chọn dòng xe hoặc nhập tên xe và đời xe.',chatBikeChips);}
+      if(t==='loc theo doi xe')return reply('Nhập năm sản xuất hoặc mã dòng xe '+(c.vehicle?.[0]||'của bạn')+' để thu hẹp kết quả (ví dụ 2020 hoặc K44).',['Xem không lọc đời xe','Tư vấn viên']);
+      if(t==='xem phu tung le'&&c.part?.name==='Nhông sên dĩa'){c.chainKind='loose';}
       if(t==='nhap dong xe khac')return reply('Hãy nhập tên và đời xe, ví dụ “Honda Vision 2020” hoặc “Yamaha Exciter 150”.');
       if(t==='tim theo ma phu tung'||t==='kiem tra gia va ton kho'){chatContext=chatNewContext();return reply('Nhập mã hoặc tên phụ tùng để tra cứu giá và tồn kho, ví dụ “NTN 6201” hoặc “DID PG1”.',['NTN 6201','DID PG1','OSRAM HS1']);}
       if(t==='xem them ket qua'){
@@ -2070,6 +2082,17 @@
       const capacityPattern=/(?:\b|(?<=sh|ab|vision|lead|exciter|winner|vario|click|pcx))(50|100|110|115|125|135|150|155|160|175|200|250|300|350|400|500|600|650|700|750|800|900|1000|1100)(?:\s*cc)?\b/;
       const displacement=t.match(capacityPattern)?.[1]||null;
       const budget=budgetMatch?Math.round(Number(/^(?:\d{1,3}[.,])+\d{3}$/.test(budgetMatch[1])?budgetMatch[1].replace(/[.,]/g,''):budgetMatch[1].replace(',','.'))*(/^(k|nghin|ngan)$/.test(budgetMatch[2])?1000:/^(trieu|tr|m)$/.test(budgetMatch[2])?1000000:1)):null;
+      const modifiers=[
+        {label:'LED',terms:['led'],q:['led']},{label:'Halogen',terms:['halogen'],q:['halogen']},
+        {label:'Sên vàng',terms:['sen vang','vang'],q:['sen vang','mau vang','gold chain']},
+        {label:'Sên đen',terms:['sen den','den'],q:['sen den','mau den','black chain']},
+        {label:'Racing Line',terms:['racing line'],q:['racing line']},{label:'Quick Line',terms:['quick line'],q:['quick line']},
+        {label:'Phuộc sau',terms:['phuoc sau','rear'],q:['phuoc sau','rear shock']},
+        {label:'Phuộc trước',terms:['phuoc truoc','front'],q:['phuoc truoc','front shock']}
+      ];
+      const modifier=modifiers.find(m=>chatHas(t,m.q))||null;
+      const explicitKit=chatHas(t,['nhong sen dia','nhong xich dia','sen nhong dia','nhong sen','sen dia','chain kit','bo nhong sen','bo sen dia']);
+      const looseChain=chatHas(t,['nhong sen dia le','phu tung le','nhong sen dia rieng','nhong le','sen le','dia le']);
       const hasLoc=chatHas(t,['bac dan','vong bi','bearing'])||c.part?.name==='Bạc đạn';
       let loc=hasLoc?chatLocations.find(x=>chatHas(t,x.aliases)):null;
       if(loc){part=chatParts.find(x=>x.name==='Bạc đạn');}
@@ -2083,12 +2106,16 @@
         return reply('Để kiểm tra tương thích, cần tên xe, đời xe và vị trí lắp hoặc mã phụ tùng gốc. Bạn đi xe gì?',chatBikeChips);
       }
       // New explicit vehicle / part replaces obsolete constraints; short follow-up replies inherit context.
+      if(part&&bike&&!chatHas(t,['cai nay','san pham nay','loai nay','them','re hon','cung loai','con loai nao']))Object.assign(c,chatNewContext());
       const newBike=bike&&c.vehicle&&bike[0]!==c.vehicle[0],newPart=part&&c.part&&part.name!==c.part.name;
-      if(newBike){c.code=null;c.year=null;c.generation=null;c.displacement=null;c.confirmedModel=false;c.maker=null;}
+      if(newBike){c.literalIds=null;c.code=null;c.year=null;c.generation=null;c.displacement=null;c.confirmedModel=false;c.maker=null;}
       if(bike&&displacement&&c.displacement&&displacement!==c.displacement){c.year=null;c.generation=null;c.confirmedModel=false;}
-      if(newPart){c.code=null;c.location=null;c.brand=null;c.budget=null;c.sort=null;}
+      if(newPart){c.literalIds=null;c.code=null;c.location=null;c.brand=null;c.chainKind=null;c.budget=null;c.sort=null;c.keyword=null;}
       if(brand&&c.brand&&brand!==c.brand)c.code=null;
-      if(code&&code!==c.code&&!part&&!bike){c.part=null;c.vehicle=null;c.maker=null;c.location=null;c.year=null;c.generation=null;c.displacement=null;if(!brand)c.brand=null;}
+      if(code&&code!==c.code&&!part&&!bike){c.literalIds=null;c.keyword=null;c.budget=null;c.sort=null;c.part=null;c.vehicle=null;c.maker=null;c.location=null;c.year=null;c.generation=null;c.displacement=null;if(!brand)c.brand=null;}
+      if((brand||bike||part||code)&&c.literalIds)c.literalIds=null;
+      if(modifier)c.keyword=modifier;
+      if(part?.name==='Nhông sên dĩa'&&explicitKit)c.chainKind=looseChain?'loose':'kit';
       if(bike)c.vehicle=bike;if(maker)c.maker=maker;if(part)c.part=part;if(brand)c.brand=brand;if(loc)c.location=loc;if(code)c.code=code;
       if(year){c.year=year;c.confirmedModel=true;}if(generation){c.generation=generation;c.confirmedModel=true;}
       if(displacement&&!code&&!budgetMatch&&(bike||c.vehicle))c.displacement=displacement;
@@ -2097,7 +2124,7 @@
       if(popular)c.sort='popular';if(reviews)c.sort='reviews';if(cheap)c.sort='price';
       if(removeYear){c.year=null;c.generation=null;c.confirmedModel=true;}
       if(noLoc)c.location=null;
-      const hasNew=part||bike||maker||brand||code||year||generation||budget!==null||popular||reviews||cheap||stockOnly||clearStock||loc||removeYear||noLoc;
+      const hasNew=part||bike||maker||brand||code||year||generation||budget!==null||popular||reviews||cheap||stockOnly||clearStock||loc||modifier||removeYear||noLoc||t==='xem phu tung le';
       // Unrecognized new vehicle must not lead to generic products falsely labeled as compatible.
       if(!bike&&!maker&&/\b(?:cho xe|xe cua toi|xe cua minh)\s+[a-z0-9]/.test(t)&&!code){
         return reply('Mình chưa nhận diện được chính xác dòng xe trong câu hỏi. Bạn nhập tên mẫu xe, đời xe hoặc mã phụ tùng gốc nhé. Mình không muốn gợi ý sai phụ tùng.',chatBikeChips.concat(['Tư vấn viên']));
@@ -2107,11 +2134,7 @@
       if(c.part?.name==='Bạc đạn'&&c.vehicle&&!c.location&&!c.code&&!noLoc&&!removeYear&&!stockOnly&&!cheap){
         return reply('Bạc đạn trên '+c.vehicle[0]+' có nhiều vị trí lắp. Bạn cần bạc đạn vị trí nào? Nếu biết mã bạc đạn, bạn có thể nhập mã trực tiếp.',chatLocChips);
       }
-      if(!c.part&&!c.vehicle&&!c.code&&!c.brand&&!c.maker&&!c.sort)return reply('Bạn muốn tra cứu sản phẩm nào? Nhập tên, mã hoặc thương hiệu để mình tìm.',chatStartChips);
-      if(c.vehicle&&c.part&&!c.year&&!c.generation&&!c.confirmedModel&&!c.code&&!noLoc&&!stockOnly&&!cheap){
-        c.confirmedModel=true;
-        return reply('Bạn cho mình biết đời xe hoặc mã dòng xe '+c.vehicle[0]+' nhé (ví dụ năm sản xuất hoặc mã trên phụ tùng). Nếu không rõ, mình có thể hiển thị các sản phẩm được catalog nhắc đến, nhưng chưa xác nhận lắp vừa.',['Xem không lọc đời xe','Tư vấn viên']);
-      }
+      if(!c.part&&!c.vehicle&&!c.code&&!c.brand&&!c.maker&&!c.sort&&!c.literalIds)return reply('Bạn muốn tra cứu sản phẩm nào? Nhập tên, mã hoặc thương hiệu để mình tìm.',chatStartChips);
       const results=chatFilter(c);
       chatLastResults=results;chatResultOffset=Math.min(4,results.length);
       const label=chatContextLabel(c);
@@ -2122,9 +2145,211 @@
       const conditional=c.vehicle||c.maker||c.code||c.year||c.generation||c.location;
       let msg=(c.sort==='popular'?'Sản phẩm theo thứ tự bán chạy':c.sort==='reviews'?'Sản phẩm theo đánh giá':c.sort==='price'?'Sản phẩm theo giá tăng dần':'Tìm thấy '+results.length+' sản phẩm trong catalog')+(label?' cho '+label:'')+'.';
       if(results.length>4)msg+=' Hiển thị '+chatResultOffset+' kết quả đầu.';
-      if(conditional)msg+=' Đây là kết quả tra cứu, không phải xác nhận lắp vừa. Hãy đối chiếu mã gốc và đời xe trước khi mua.';
-      return reply(msg,chatResultChips(results.length>4),results.slice(0,4));
+      if(conditional)msg+=' Đây là kết quả theo catalog, chưa xác nhận lắp vừa mọi phiên bản. Bạn có thể nhập đời xe để thu hẹp kết quả.';
+      const follow=chatResultChips(results.length>4);
+      if(c.vehicle&&!c.year&&!c.generation)follow.unshift('Lọc theo đời xe');
+      if(c.chainKind==='kit')follow.unshift('Xem phụ tùng lẻ');
+      return reply(msg,follow,results.slice(0,4));
     }
+    // Free-form question layer. Local intent recognition + retrieval; no external AI/API.
+    let chatVisibleResults=[],chatSelectedId=null,chatQuestionPending=null;
+    function chatNaturalText(value){
+      return chatNormalize(value).replace(/\b(?:bao nhiu|bao nhieu tien|bnh|bn tien)\b/g,'bao nhieu')
+        .replace(/\b(?:hong|hok|khum|ko|khongg)\b/g,'khong')
+        .replace(/\b(?:con hang k|het hang k|co hang k)\b/g,'con hang khong')
+        .replace(/\b(?:day cu roa|cu-roa|curoa)\b/g,'curoa')
+        .replace(/\b(?:nhong xen dia|nhon sen dia|nhonh sen dia|nhong sen dia|sen nhonh dia|nhong xen dia)\b/g,'nhong sen dia')
+        .replace(/\b(?:bong dn|bong den xe)\b/g,'bong den')
+        .replace(/\b(?:origin|made in|country of origin)\b/g,'xuat xu')
+        .replace(/\b(?:dimensions|dimension|measurements|size of)\b/g,'kich thuoc')
+        .replace(/\b(?:specifications|specs|specification)\b/g,'thong so')
+        .replace(/\b(?:how much|cost of|price of|pricing)\b/g,'gia bao nhieu')
+        .replace(/\b(?:in stock|available|availability|out of stock)\b/g,'con hang')
+        .replace(/\b(?:shipping|delivery|ship to)\b/g,'giao hang')
+        .replace(/\b(?:compare|difference between|versus)\b/g,'so sanh')
+        .replace(/\b(?:does it fit|compatible with|fits)\b/g,'lap vua')
+        .replace(/\b(?:warranty|guarantee)\b/g,'bao hanh');
+    }
+    const chatFactKinds=[
+      ['origin',['xuat xu','san xuat o dau','nuoc nao','hang nuoc nao','made o dau']],
+      ['dimensions',['kich thuoc','duong kinh','rong bao nhieu','dai bao nhieu','day bao nhieu','may ly','bao nhieu mm','thong so kich thuoc']],
+      ['specs',['thong so','dac diem','chat lieu','cong suat','dien ap','quy cach','bao bi','do sang','bao nhieu watt','bao nhieu lumen','ma oem','ma goc','cau tao','mo ta','thong tin chi tiet','info']],
+      ['fitment',['lap vua','lap duoc','dung duoc','xai duoc','tuong thich','co hop','phu hop','dung cho xe nao','cho dong xe nao','xe nao dung','lap cho xe nao','ung dung','thay the']],
+      ['warranty',['bao hanh','doi tra','doi hang','tra hang']],
+      ['reviews',['bao nhieu danh gia','may sao','co danh gia','review','rating','chat luong danh gia']],
+      ['stock',['con hang','co hang','het hang','ton kho','hang san','co san']],
+      ['price',['gia bao nhieu','gia ban','gia la bao nhieu','gia tien','bao gia','bao nhieu tien','bao nhieu','gia cua','price']]
+    ];
+    function chatFactKind(t){
+      if(chatHas(t,['gia thap nhat','re nhat','danh gia cao','chi con hang','tat ca tinh trang','san pham ban chay','ban chay nhat','duoi','toi da','ngan sach','khong qua']))return null;
+      if(t==='kiem tra gia va ton kho')return null;
+      if(chatHas(t,['gia','price'])&&chatHas(t,['con hang','ton kho','co hang']))return 'priceStock';
+      for(const [kind,terms] of chatFactKinds)if(chatHas(t,terms))return kind;
+      return null;
+    }
+    function chatIsProductQuery(t){
+      return !!(chatFindPart(t)||chatFindBike(t)||chatFindCode(t)||chatBrandNames.some(b=>chatWord(t,chatNormalize(b))));
+    }
+    function chatPlainDescription(p){
+      // A text-only projection of the source description. No generated specs or HTML.
+      const raw=String(p.description||'').replace(/<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)>/gi,'')
+        .replace(/<\/?(?:br|p|div|li|tr|h[1-6]|ul|ol|table)\b[^>]*>/gi,'\n')
+        .replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;|&#xA0;/gi,' ').replace(/&amp;/gi,'&')
+        .replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,'<').replace(/&gt;/gi,'>')
+        .replace(/&#(\d+);/g,(all,n)=>{const i=Number(n);return i>0&&i<65536?String.fromCharCode(i):' ';});
+      return raw.split(/\n|[✓•]/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>2&&x.length<=550);
+    }
+    function chatExtractFacts(p,kind){
+      const labels={
+        origin:/^(?:xuat xu|noi san xuat|nuoc san xuat|san xuat tai|made in)(?:\s|:|$)/,
+        dimensions:/^(?:kich thuoc|quy cach|duong kinh|chieu dai|chieu rong|do day)(?:\s|:|$)/,
+        specs:/^(?:kich thuoc|quy cach|xuat xu|noi san xuat|ma san pham|ma phu tung|ma oem|oem|bao bi|cong suat|dien ap|nhiet do mau|quang thong|loai nap|loai chan|loai den|kieu dang|chat lieu|thong so|thong tin ky thuat|so rang|so mat sen|chieu dai|so ly)(?:\s|:|$)/,
+        fitment:/^(?:ung dung|su dung cho|dung cho|phu hop|tuong thich|cac dong xe|dong xe|lap cho|vi tri lap|vi tri su dung|vong bi truc cam|vong bi noi|vong bi lap)(?:\s|:|$)/,
+        warranty:/^(?:bao hanh|thoi gian bao hanh|che do bao hanh|dieu kien bao hanh)(?:\s|:|$)/
+      };
+      const rule=labels[kind];if(!rule)return [];
+      const lines=chatPlainDescription(p).map(line=>line.replace(/^[-–—*\s]+/,'')).filter(line=>rule.test(chatNormalize(line)));
+      return [...new Set(lines)].slice(0,kind==='specs'?5:kind==='fitment'?3:2);
+    }
+    function chatProductFact(p,kind){
+      const quoted=chatExtractFacts(p,kind),name=p.name;
+      if(kind==='price'||kind==='priceStock'){
+        let text=p.price>0?name+' có giá niêm yết '+fmtVND(p.price)+'.':name+' chưa có giá xác định trong catalog; vui lòng liên hệ để báo giá.';
+        if(kind==='priceStock')text+='\n'+chatStockLabel(p)+'. '+stockStatusText();
+        return text;
+      }
+      if(kind==='stock')return name+': '+chatStockLabel(p)+'. '+stockStatusText();
+      if(kind==='reviews')return p.reviewCount>0?name+' có '+p.reviewCount+' đánh giá, điểm '+p.rating+'/5 theo catalog.':name+' chưa có đánh giá được ghi nhận trong catalog.';
+      const labels={origin:'xuất xứ',dimensions:'kích thước',specs:'thông số',fitment:'ứng dụng / vị trí lắp',warranty:'bảo hành / đổi trả'};
+      if(!quoted.length)return name+'\nCatalog hiện chưa ghi rõ '+labels[kind]+'. Mình không thể xác nhận thông tin này. Bạn có thể mở trang chi tiết hoặc hỏi tư vấn viên.';
+      return name+'\nTheo mô tả sản phẩm:\n• '+quoted.join('\n• ')+(kind==='fitment'?'\nCần đối chiếu đời xe và mã phụ tùng gốc; nội dung này không xác nhận lắp vừa mọi phiên bản.':'');
+    }
+    function chatFactReply(p,kind){
+      return {text:chatProductFact(p,kind),results:[{p,evidence:'Thông tin từ catalog'}],chips:['Giá bao nhiêu?','Còn hàng không?','Thông số kỹ thuật','Xuất xứ ở đâu?','Tìm sản phẩm khác','Tư vấn viên'].filter(x=>chatFactKind(chatNaturalText(x))!==kind),contact:false};
+    }
+    function chatOrdinal(t){
+      const m=t.match(/(?:san pham|cai|loai|mon|hang|ket qua|mau|so|item|product)(?:\s+thu)?\s*(?:so\s*)?([1-4])\b/);
+      if(m)return Number(m[1])-1;
+      const word=t.match(/(?:thu|cai|loai|san pham|ket qua)\s+(?:thu\s+)?(nhat|dau tien|hai|ba|tu|bon)\b/)?.[1];
+      if(word)return {nhat:0,'dau tien':0,hai:1,ba:2,tu:3,bon:3}[word];
+      if(chatHas(t,['cai cuoi','san pham cuoi','ket qua cuoi']))return chatVisibleResults.length-1;
+      return null;
+    }
+    function chatChoiceReply(kind,results){
+      chatQuestionPending=kind;
+      const list=results.slice(0,4);
+      return {text:'Mình tìm thấy nhiều sản phẩm. Trong các kết quả bên dưới, bạn muốn hỏi về sản phẩm nào? Chọn hoặc nhập “sản phẩm số 2”, “cái đầu tiên”…',results:list,chips:list.map((_,i)=>'Sản phẩm số '+(i+1)).concat(['Tìm sản phẩm khác','Tư vấn viên']),contact:false};
+    }
+    function chatFAQ(t){
+      const reply=(text,chips=['Tìm sản phẩm khác','Tư vấn viên'],contact=false)=>({text,chips,results:[],contact});
+      if(chatHas(t,['giao hang','van chuyen','ship','gui hang','freeship','phi ship','cuoc phi','cod','nhan hang','bao lau toi'])&&!chatHas(t,['con hang','het hang']))return reply('Theo chính sách giao nhận trên website, Thiên Nhẫn giao hàng toàn quốc. Nội thành Hà Nội và TP.HCM dự kiến trong 24 giờ; tỉnh thành khác 1–3 ngày. Phí vận chuyển tùy trọng lượng và địa chỉ. Hãy liên hệ để xác nhận phí, thời gian và hình thức thu hộ cho đơn của bạn.',['Tư vấn viên','Tìm sản phẩm khác'],true);
+      if(chatHas(t,['thanh toan','chuyen khoan','tien mat','payment','tra tien']))return reply('Website nêu các hình thức thanh toán bằng tiền mặt hoặc chuyển khoản. Liên hệ Thiên Nhẫn để được xác nhận phương thức và thông tin thanh toán chính xác trước khi chuyển tiền.',['Tư vấn viên','Tìm sản phẩm khác'],true);
+      if(chatHas(t,['dia chi','cua hang o dau','shop o dau','tram ban le','tru so','mua truc tiep','gio mo cua','gio lam viec','mo cua','dong cua','o dau gan','dia diem'])&&!chatHas(t,['san xuat','xuat xu'])){
+        const hn=chatHas(t,['ha noi','hn','tay ho']),hcm=chatHas(t,['ho chi minh','hcm','sai gon','tan binh']);
+        const branches=[!hn?'TP.HCM: 551 Hoàng Văn Thụ, Tân Bình · 028 3811 3161':null,!hcm?'Hà Nội: 450 Hoàng Hoa Thám, Tây Hồ · 024 6670 0101':null].filter(Boolean);
+        return reply('Trạm bán lẻ / dịch vụ theo thông tin trên website:\n'+branches.join('\n')+'\nGiờ niêm yết: 8:30–17:30, thứ Hai–Chủ nhật. Bạn nên gọi xác nhận trước khi đến.',['Tư vấn viên','Tìm sản phẩm khác'],true);
+      }
+      if(chatHas(t,['dat hang the nao','mua hang the nao','cach mua','cach dat hang','how to order','lam sao de mua','dat mua nhu the nao']))return reply('Bạn có thể chọn sản phẩm, mở trang chi tiết và thêm vào giỏ hàng. Khi đã chọn xong, liên hệ hotline/Zalo 094 3333 427 để xác nhận giá, tồn kho và giao nhận.',['Tìm theo dòng xe','Tìm theo mã phụ tùng','Tư vấn viên'],true);
+      if(chatHas(t,['thien nhan la ai','gioi thieu thien nhan','thien nhan la cong ty gi','cong ty thanh lap','cong ty tu bao gio']))return reply('Thiên Nhẫn hoạt động trong lĩnh vực phụ tùng xe máy từ năm 1999, phân phối phụ tùng chính hãng. Website hiện có '+PRODUCTS.length+' sản phẩm để tra cứu.',['Tìm theo dòng xe','Tìm theo mã phụ tùng','Sản phẩm bán chạy']);
+      if(chatHas(t,['ban buon','dai ly','gia si','gia buon','hop tac','phan phoi cho cua hang']))return reply('Thiên Nhẫn hỗ trợ cửa hàng và đại lý. Mình không có bảng giá sỉ hay điều kiện riêng trong catalog công khai. Hãy liên hệ nhân viên để được tư vấn chính xác.',['Tư vấn viên','Tìm sản phẩm khác'],true);
+      return null;
+    }
+    // Retrieve by distinctive words in the product title for queries that do not match
+    // a predefined category or code. All non-filler words must match; never guess a model.
+    function chatLiteralResults(t){
+      const ignored=new Set('cho minh toi em anh chi ban shop ad tu van voi xin chao oi xin hoi vui long co hang con khong ko nao gi tim xem mua muon can loai san pham phu tung chinh hieu chinh hang gia bao nhieu tien cua ve please i need want a the for my find show is are have do you me and or can which what price stock product parts'.split(' '));
+      const words=[...new Set(t.match(/[a-z0-9][a-z0-9#./-]*/g)||[])].filter(w=>!ignored.has(w)&&w.length>=2);
+      if(!words.length||words.length>10)return [];
+      const rows=chatBuildIndex().filter(r=>words.every(w=>chatWord(r.title+' '+r.tags,w)));
+      return rows.map(r=>({p:r.p,score:words.filter(w=>chatWord(r.title,w)).length*4,evidence:'Tên / thẻ sản phẩm khớp từ khóa'})).sort((a,b)=>b.score-a.score||compareSales(a.p,b.p));
+    }
+    function chatCompareCodes(t){
+      if(!chatHas(t,['so sanh','khac nhau','khac gi','khac biet','vs','hay hon','tot hon']))return null;
+      // Compare two explicitly provided codes only. Do not infer interchangeability.
+      const sides=t.replace(/\b(?:so sanh|khac nhau|khac gi|khac biet|hay hon|tot hon)\b/g,' ').split(/\s+(?:va|voi|vs\.?|hay|and)\s+|\s+\/\s+/);
+      if(sides.length!==2)return null;
+      const codes=sides.map(chatFindCode);
+      if(codes.some(x=>!x)||codes[0]===codes[1])return null;
+      const brand=chatBrandNames.find(b=>chatWord(t,chatNormalize(b)));
+      const sets=codes.map((code,i)=>{const sideBrand=chatBrandNames.find(b=>chatWord(sides[i],chatNormalize(b)))||brand;return chatBuildIndex().filter(r=>(!sideBrand||r.p.brand===sideBrand)&&chatCodeMatch(r.title+' '+r.tags,code));});
+      if(sets.some(r=>!r.length))return {text:'Chưa tìm thấy đủ cả hai mã '+codes.map(c=>c.toUpperCase()).join(' và ')+' trong catalog. Vui lòng kiểm tra mã đầy đủ hoặc hỏi tư vấn viên.',results:[],chips:['Tìm theo mã phụ tùng','Tư vấn viên'],contact:true};
+      if(sets.some(r=>r.length!==1)){
+        const results=sets.flatMap(rows=>rows.slice(0,2).map(r=>({p:r.p,evidence:'Mã tìm được trong catalog'})));
+        return {text:'Có nhiều biến thể mang mã này. Mình hiển thị các mã tìm được; vui lòng nhập đầy đủ mã có hậu tố để so sánh chính xác.',results,chips:['Tìm theo mã phụ tùng','Tư vấn viên'],contact:false};
+      }
+      const items=sets.map(r=>r[0].p);
+      const text=items.map((p,i)=> (i+1)+'. '+p.name+'\nGiá: '+(p.price>0?fmtVND(p.price):'Liên hệ')+'\n'+(chatExtractFacts(p,'specs').slice(0,3).join('\n')||'Catalog chưa ghi thông số chi tiết.')).join('\n\n');
+      return {text:'So sánh thông tin ghi trong catalog:\n\n'+text+'\n\nKhông suy ra hai mã thay thế được cho nhau. Hãy đối chiếu ứng dụng và đời xe.',results:items.map(p=>({p,evidence:'So sánh thông tin catalog'})),chips:['Tư vấn viên','Tìm sản phẩm khác'],contact:false};
+    }
+    function chatAnswer(input){
+      const t=chatNaturalText(input),c=chatContext,kind=chatFactKind(t);
+      const remember=r=>{
+        if(r.results?.length){chatVisibleResults=r.results.slice();if(r.results.length===1)chatSelectedId=r.results[0].p.id;else chatSelectedId=null;}
+        return r;
+      };
+      const reset=chatHas(t,['tim san pham khac','tim moi','bat dau lai','cuoc tro chuyen moi'])||['tim theo dong xe','tim theo ma phu tung','kiem tra gia va ton kho'].includes(t);
+      if(reset){chatVisibleResults=[];chatSelectedId=null;chatQuestionPending=null;return chatCatalogAnswer(t);}
+      // Questions about the store or purchase process can be answered independently of the active product.
+      const faq=chatFAQ(t);if(faq)return faq;
+      if(chatHas(t,['xe bi rung','xe bi giat','xe bi keu','xe bi tat may','may keu','xe rung','xe khong no','cach sua','huong dan lap','tu thay','thay nhu the nao'])&&!chatHas(t,['gia','con hang'])){
+        return {text:'Mình có thể tra cứu phụ tùng, nhưng không thể xác định nguyên nhân hư hỏng hoặc hướng dẫn sửa chữa an toàn chỉ từ mô tả. Bạn nên để kỹ thuật viên kiểm tra xe. Nếu biết loại phụ tùng hoặc mã đang dùng, mình sẽ tìm sản phẩm tương ứng.',chips:['Tìm theo dòng xe','Tìm theo mã phụ tùng','Tư vấn viên'],results:[],contact:true};
+      }
+      const compare=chatCompareCodes(t);if(compare)return remember(compare);
+      if(chatHas(t,['re hon','gia tot hon','it tien hon','cheaper'])&&chatSelectedId&&!chatIsProductQuery(t)){
+        const selected=PRODUCT_BY_ID.get(chatSelectedId);
+        if(selected&&selected.price>0){
+          const rows=chatBuildIndex().filter(r=>r.p.id!==selected.id&&r.p.category===selected.category&&r.p.price>0&&r.p.price<selected.price&&(!chatContext.vehicle||chatVehicleMatch(r.title+' '+r.tags,chatContext.vehicle)));
+          const results=rows.map(r=>({p:r.p,evidence:'Cùng danh mục, giá thấp hơn'})).sort((a,b)=>b.p.inStock-a.p.inStock||a.p.price-b.p.price);
+          chatContext=chatNewContext();chatContext.literalIds=new Set(results.map(x=>x.p.id));chatLastResults=results;chatResultOffset=Math.min(4,results.length);
+          return remember({text:results.length?'Mình tìm thấy '+results.length+' sản phẩm cùng danh mục, giá thấp hơn '+fmtVND(selected.price)+'. Chưa xác nhận có thể thay thế sản phẩm đang xem; bạn cần kiểm tra mã và đời xe.':'Chưa tìm thấy sản phẩm cùng danh mục có giá thấp hơn trong catalog.',results:results.slice(0,4),chips:chatResultChips(results.length>4),contact:!results.length});
+        }
+      }
+      const ordinal=chatOrdinal(t);
+      if(ordinal!==null){
+        const p=chatVisibleResults[ordinal]?.p;
+        if(!p)return {text:'Chưa có sản phẩm số '+(ordinal+1)+' trong các kết quả đang hiển thị. Bạn có thể nhập mã sản phẩm hoặc tìm lại.',chips:chatStartChips,results:[],contact:false};
+        const k=kind||chatQuestionPending||'specs';chatQuestionPending=null;chatSelectedId=p.id;
+        return remember(chatFactReply(p,k));
+      }
+      const explicit=chatIsProductQuery(t),current=state.detail?PRODUCT_BY_ID.get(state.detail):null;
+      const refers=chatHas(t,['san pham nay','cai nay','sp nay','loai nay','cai do','san pham do','no','this one','it']);
+      if(kind&&(!explicit||(refers&&!chatFindBike(t)&&!chatFindCode(t)))){
+        const p=(refers&&current)?current:(!explicit&&chatSelectedId?PRODUCT_BY_ID.get(chatSelectedId):null)||(!explicit?current:null);
+        if(p&&!(kind==='fitment'&&chatFindBike(t))){
+          chatQuestionPending=null;return remember(chatFactReply(p,kind));
+        }
+        if(!explicit&&chatVisibleResults.length>1)return remember(chatChoiceReply(kind,chatVisibleResults));
+        if(!explicit&&kind==='warranty')return {text:'Chính sách bảo hành và đổi trả phụ thuộc sản phẩm, tình trạng và điều kiện lắp đặt. Mình chưa có mã hàng cụ thể để kiểm tra; hãy gửi mã hoặc hỏi nhân viên Thiên Nhẫn.',chips:['Tìm theo mã phụ tùng','Tư vấn viên'],results:[],contact:true};
+      }
+      // Common typing mistakes: ask for confirmation instead of silently changing a model.
+      const typos={vison:'Vision',visoin:'Vision',vison110:'Vision 110',exciterer:'Exciter',exicter:'Exciter',excietr:'Exciter',winer:'Winner',winnerx:'Winner X',sirus:'Sirius',airblabe:'Air Blade',brigstone:'Bridgestone',brigestone:'Bridgestone'};
+      for(const [bad,good] of Object.entries(typos)){
+        if(chatWord(t,bad)&&!chatWord(t,chatNormalize(good))){
+          const fixed=t.replace(new RegExp('\\b'+bad+'\\b','g'),good);
+          return {text:'Có phải bạn muốn hỏi về '+good+' không? Chọn câu đã sửa hoặc nhập lại để tránh tra nhầm sản phẩm.',chips:[fixed,'Tìm sản phẩm khác','Tư vấn viên'],results:[],contact:false};
+        }
+      }
+      const original=chatCatalogAnswer(t);
+      if(kind&&original.results.length===1&&chatLastResults.length===1){chatQuestionPending=null;return remember(chatFactReply(original.results[0].p,kind));}
+      if(kind&&original.results.length>1){return remember(chatChoiceReply(kind,original.results));}
+      // Preserve a pending question if a customer is answering a model/part clarification.
+      if(kind&&!original.results.length&&explicit)chatQuestionPending=kind;
+      else if(!kind&&chatQuestionPending&&original.results.length===1&&chatLastResults.length===1){
+        const k=chatQuestionPending;chatQuestionPending=null;return remember(chatFactReply(original.results[0].p,k));
+      }else if(!kind&&chatQuestionPending&&original.results.length>1)return remember(chatChoiceReply(chatQuestionPending,original.results));
+      // A genuine free-form search, even without brand or category aliases.
+      if(!explicit&&!kind&&!original.results.length&&!original.contact&&!chatHas(t,['cho xe','xe cua','lap cho','phu hop','tuong thich','xin chao','cam on','tim san pham khac','xem them ket qua','gia thap nhat','danh gia cao','ban chay','chi con hang','tat ca tinh trang','xem khong loc doi xe','khong ro vi tri'])){
+        const matches=chatLiteralResults(t);
+        if(matches.length){
+          chatContext=chatNewContext();chatContext.literalIds=new Set(matches.map(x=>x.p.id));chatQuestionPending=null;chatLastResults=matches;chatResultOffset=Math.min(matches.length,4);
+          return remember({text:'Mình tìm thấy '+matches.length+' kết quả theo từ khóa trong tên sản phẩm. Chọn sản phẩm để xem giá, tồn kho và thông tin chi tiết.',results:matches.slice(0,4),chips:chatResultChips(matches.length>4),contact:false});
+        }
+      }
+      if(original.results.length&&explicit)chatQuestionPending=null;
+      if(!original.results.length&&explicit){chatVisibleResults=[];chatSelectedId=null;}
+      return remember(original);
+    }
+
     function chatStockLabel(p){return stockSource==='published'?(p.inStock?(p.backorder?'Có thể đặt trước':'Còn hàng'):'Hết hàng'):(p.inStock?'Còn hàng (tham khảo)':'Hết hàng (tham khảo)');}
     function refreshChatStock(){
       for(const el of document.querySelectorAll('[data-tn-chat-stock]')){
@@ -2147,7 +2372,7 @@
           button.setAttribute('aria-label','Xem sản phẩm '+p.name);
           // Catalog photo renderer escapes URL and alt and falls back to an illustration.
           button.innerHTML='<span class="tn-chat-img">'+renderImage(p,p.thumbnail||p.image,'w-full h-full object-contain')+'</span><span class="tn-chat-product-info"><span class="tn-chat-product-name">'+escapeHTML(p.name)+'</span><span class="tn-chat-product-price">'+escapeHTML(p.price>0?fmtVND(p.price):'Liên hệ')+'</span><span class="tn-chat-stock" data-tn-chat-stock="'+escapeHTML(p.id)+'" data-state="'+(p.inStock?'yes':'no')+'">'+escapeHTML(chatStockLabel(p))+'</span><span class="tn-chat-product-note">'+escapeHTML(result.evidence)+(p.reviewCount>0?' · ★ '+escapeHTML(String(p.rating))+' ('+escapeHTML(String(p.reviewCount))+' đánh giá)':'')+'</span></span><span class="tn-chat-chevron" aria-hidden="true">›</span>';
-          button.addEventListener('click',()=>{chatToggle(false);openProduct(p.id);});products.append(button);
+          button.addEventListener('click',()=>{chatSelectedId=p.id;chatQuestionPending=null;chatToggle(false);openProduct(p.id);});products.append(button);
         }
         wrap.append(products);const source=document.createElement('div');source.className='tn-chat-source';source.textContent=stockStatusText();wrap.append(source);
       }
@@ -2157,9 +2382,9 @@
       requestAnimationFrame(()=>{log.scrollTop=Math.max(0,wrap.offsetTop-12);});
     }
     function chatReset(){
-      chatStarted=true;chatContext=chatNewContext();chatLastResults=[];chatResultOffset=0;
+      chatStarted=true;chatContext=chatNewContext();chatLastResults=[];chatResultOffset=0;chatVisibleResults=[];chatSelectedId=null;chatQuestionPending=null;
       document.getElementById('tn-chat-log').replaceChildren();
-      chatAddMessage('Xin chào! Mình là trợ lý tra cứu của Thiên Nhẫn. Bạn đang tìm phụ tùng nào? Mình có thể tìm trong '+PRODUCTS.length.toLocaleString('vi-VN')+' sản phẩm theo tên xe, mã phụ tùng, thương hiệu, giá và tình trạng hàng.');
+      chatAddMessage('Xin chào! Mình là trợ lý tra cứu của Thiên Nhẫn. Bạn đang tìm phụ tùng nào? Bạn có thể hỏi tự do, ví dụ “NTN 6201 có giá bao nhiêu?”, “Dây curoa Vision K44 còn hàng không?” hoặc “Có giao hàng về tỉnh không?”. Mình tra cứu trong '+PRODUCTS.length.toLocaleString('vi-VN')+' sản phẩm.');
       chatSetChips(chatStartChips);
     }
     function chatSend(value){
