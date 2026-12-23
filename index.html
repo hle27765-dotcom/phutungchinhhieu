@@ -194,7 +194,7 @@
     #tn-chat-root button:focus-visible,#tn-chat-root input:focus-visible,#tn-chat-root a:focus-visible{outline:3px solid #739aff;outline-offset:3px}
     #tn-chat-launch{display:flex;align-items:center;gap:10px;background:#0038ff;color:white;padding:14px 19px;border:0;border-radius:999px;font-size:14px!important;font-weight:750!important;box-shadow:0 7px 28px #0038ff35;transition:transform .18s,background .18s}
     #tn-chat-launch:hover{transform:translateY(-2px);background:#002acb}
-    #tn-chat-panel{width:390px;height:min(650px,calc(100dvh - 48px));display:flex;flex-direction:column;background:var(--tc-bg);border-radius:21px;border:1px solid var(--tc-line);overflow:hidden;box-shadow:0 18px 55px #091d463d;animation:tn-chat-in .2s ease-out}
+    #tn-chat-panel{width:390px;height:min(650px,calc(100vh - 48px));height:min(650px,calc(100dvh - 48px));display:flex;flex-direction:column;background:var(--tc-bg);border-radius:21px;border:1px solid var(--tc-line);overflow:hidden;box-shadow:0 18px 55px #091d463d;animation:tn-chat-in .2s ease-out}
     @keyframes tn-chat-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
     .tn-chat-header{display:flex;align-items:center;gap:11px;padding:15px;background:linear-gradient(120deg,#0038ff,#172d8d);color:white;flex-shrink:0}
     .tn-chat-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#ffffff20;color:white;flex-shrink:0}
@@ -227,7 +227,7 @@
     #tn-chat-send:hover{background:#0029c7}
     .tn-chat-footer{font-size:10px;color:var(--tc-muted);text-align:center;padding:6px 10px 12px;background:var(--tc-bg);margin:0;flex-shrink:0}
     .tn-chat-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-    @media(max-width:480px){#tn-chat-root{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#tn-chat-panel{width:calc(100vw - 24px);height:min(660px,calc(100dvh - 24px));border-radius:16px}#tn-chat-launch{padding:12px 14px;font-size:12px!important}.tn-chat-footer{padding-bottom:8px}}
+    @media(max-width:480px){#tn-chat-root{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#tn-chat-panel{width:calc(100vw - 24px);height:min(660px,calc(100vh - 24px));height:min(660px,calc(100dvh - 24px));border-radius:16px}#tn-chat-launch{padding:12px 14px;font-size:12px!important}.tn-chat-footer{padding-bottom:8px}}
     @media(prefers-reduced-motion:reduce){#tn-chat-launch,.tn-chat-product{transition:none}#tn-chat-panel{animation:none}}
 
   </style>
@@ -1915,7 +1915,7 @@
       {name:'Nhớt / nước mát',aliases:['nhot','dau may','nuoc mat','coolant','engine oil'],cat:/nhot|nuoc mat/}
     ];
     const chatBikes=[
-      ['Vision','vision','vision110'],['Air Blade','air blade','airblade','ab','ab110','ab125','ab150','ab160'],['Lead','lead','lead110','lead125'],['SH Mode','sh mode','shmode'],['SH','sh','shvn','sh y','sh nhap','sh125','sh150','sh160','sh300','sh350'],['PCX','pcx'],['Vario','vario'],['Click','click'],['Scoopy','scoopy'],['Wave RS China','wave rs china','wave rs trung quoc','wave rscn','wave rs cn','rscn'],['Wave RSX','wave rsx','wave rs x','rsx'],['Wave RS','wave rs','wavers'],['Wave Alpha','wave alpha','wave a','wavealpha'],['Wave','wave'],['Dream','dream'],['Future','future','future neo','future fi'],['Blade','blade'],['Winner X','winner x','winnerx'],['Winner','winner','winner150'],['Sonic','sonic'],['Cub','cub','super cub'],['MSX','msx'],['PG1','pg1','pg 1'],['Exciter','exciter','exiter','exciter135','exciter150','exciter155','exciter 135','exciter 150','exciter 155'],['Sirius','sirius'],['Jupiter','jupiter'],['Janus','janus'],['Grande','grande'],['FreeGo','freego','free go'],['NVX','nvx','aerox'],['Nouvo','nouvo'],['FZ','fz','fz150i'],['R15','r15'],['Raider','raider'],['Satria','satria'],['Viva','viva'],['Axelo','axelo'],['Smash','smash'],['GSX','gsx'],['Vespa','vespa'],['Liberty','liberty'],['Piaggio','piaggio'],['Attila','attila'],['Spacy','spacy'],['Dylan','dylan'],['Rebel','rebel'],['CBR','cbr','cbr150r','cbr250r','cbr500r'],['CB650R','cb650r'],['Ninja','ninja'],['Z900','z900'],['MT-15','mt-15','mt15'],['MT-03','mt-03','mt03'],['BMW','bmw'],['KTM','ktm'],['Triumph','triumph'],['Duke','duke'],['ADV 150','adv 150','adv150'],['ADV 160','adv 160','adv160'],['NMAX','nmax'],['Mio','mio'],['Taurus','taurus'],['Hayate','hayate'],['Primavera','primavera'],['Sprint','sprint'],['Versys','versys'],['Bonneville','bonneville'],['Royal Enfield','royal enfield','royal enfileld'],['Interceptor','interceptor'],['Elizabeth','elizabeth'],['YZF','yzf'],['Ducati','ducati'],['Harley-Davidson','harley-davidson','harley']
+      ['Vision','vision','vision110'],['Air Blade','air blade','airblade','ab','ab110','ab125','ab150','ab160'],['Lead','lead','lead110','lead125'],['SH Mode','sh mode','shmode'],['SH','sh','shvn','sh y','sh nhap','sh125','sh150','sh160','sh300','sh350'],['PCX','pcx'],['Vario','vario'],['Click','click'],['Scoopy','scoopy'],['Wave RS China','wave rs china','wave rs trung quoc','wave rscn','wave rs cn','rscn'],['Wave RSX','wave rsx','wave rs x','rsx'],['Wave RS','wave rs','wavers'],['Wave Alpha','wave alpha','wave a','wavealpha'],['Wave','wave'],['Dream','dream'],['Future','future','future neo','future fi'],['Blade','blade','blade110','blade 110'],['Winner X','winner x','winnerx'],['Winner','winner','winner150'],['Sonic','sonic'],['Cub','cub','super cub'],['MSX','msx'],['PG1','pg1','pg 1'],['Exciter','exciter','exiter','exciter135','exciter150','exciter155','exciter 135','exciter 150','exciter 155'],['Sirius','sirius'],['Jupiter','jupiter'],['Janus','janus'],['Grande','grande'],['FreeGo','freego','free go'],['NVX','nvx','aerox'],['Nouvo','nouvo'],['FZ','fz','fz150i'],['R15','r15'],['Raider','raider'],['Satria','satria'],['Viva','viva'],['Axelo','axelo'],['Smash','smash'],['GSX','gsx'],['Vespa','vespa'],['Liberty','liberty'],['Piaggio','piaggio'],['Attila','attila'],['Spacy','spacy'],['Dylan','dylan'],['Rebel','rebel'],['CBR','cbr','cbr150r','cbr250r','cbr500r'],['CB650R','cb650r'],['Ninja','ninja'],['Z900','z900'],['MT-15','mt-15','mt15'],['MT-03','mt-03','mt03'],['BMW','bmw'],['KTM','ktm'],['Triumph','triumph'],['Duke','duke'],['ADV 150','adv 150','adv150'],['ADV 160','adv 160','adv160'],['NMAX','nmax'],['Mio','mio'],['Taurus','taurus'],['Hayate','hayate'],['Primavera','primavera'],['Sprint','sprint'],['Versys','versys'],['Bonneville','bonneville'],['Royal Enfield','royal enfield','royal enfileld'],['Interceptor','interceptor'],['Elizabeth','elizabeth'],['YZF','yzf'],['Ducati','ducati'],['Harley-Davidson','harley-davidson','harley']
     ];
     const chatMakers=[['Honda','honda'],['Yamaha','yamaha'],['Suzuki','suzuki'],['SYM','sym'],['Kawasaki','kawasaki'],['VinFast','vinfast','vin fast']];
     const chatLocations=[
@@ -1929,7 +1929,7 @@
     const chatBrandNames=[...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))];
     const chatNewContext=()=>({part:null,vehicle:null,maker:null,brand:null,location:null,code:null,year:null,generation:null,displacement:null,budget:null,stockOnly:false,sort:null,keyword:null,literalIds:null,chainKind:null,confirmedModel:false});
     let chatContext=chatNewContext(),chatIndex=null,chatLastResults=[],chatResultOffset=0,chatStarted=false;
-    const chatStartChips=['Tìm theo dòng xe','Tìm theo mã phụ tùng','Kiểm tra giá và tồn kho','Sản phẩm bán chạy','Đánh giá cao','Tư vấn viên'];
+    const chatStartChips=['Tìm theo dòng xe','Tìm theo mã phụ tùng','Nhông sên dĩa là gì?','Bạc đạn dùng để làm gì?','Kiểm tra giá và tồn kho','Sản phẩm bán chạy','Tư vấn viên'];
     const chatPartChips=['Nhông sên dĩa','Bạc đạn','Dây curoa','Bi nồi','Bóng đèn','Lốp xe','Phuộc','Nồi xe / ly hợp'];
     const chatBikeChips=['Honda Vision','Honda Air Blade','Honda Lead','Honda SH','Yamaha Exciter','Yamaha PG1','Honda Winner','Nhập dòng xe khác'];
     const chatLocChips=['Bạc đạn láp','Bạc đạn dên','Bạc đạn cam','Bạc đạn bánh xe','Bạc đạn puly','Không rõ vị trí'];
@@ -1985,6 +1985,7 @@
     }
     function chatVehicleMatch(t,v){
       if(!v)return true;
+      if(v[0]==='Blade')return chatHas(t.replace(/\bair\s*blade(?:\s*\d+)?\b/g,' '),v.slice(1));
       if(v[0]==='Wave RS')return chatHas(t,v.slice(1))&&!chatHas(t,['wave rs china','wave rs trung quoc','wave rscn','wave rs cn']);
       if(v[0]==='SH')return chatHas(t,v.slice(1))&&!chatHas(t,['sh mode','shmode']);
       if(v[0]==='Winner')return chatHas(t,v.slice(1)); // Winner family; variant is separately checked.
@@ -2079,7 +2080,7 @@
       const code=chatFindCode(budgetMatch?t.replace(budgetMatch[0],' '):t);
       const year=t.match(/\b(?:19|20)\d{2}\b/)?.[0]||null;
       const generation=t.match(/\b(?:k[a-z0-9]{2}|ko[a-z0-9])\b/)?.[0]||null;
-      const capacityPattern=/(?:\b|(?<=sh|ab|vision|lead|exciter|winner|vario|click|pcx))(50|100|110|115|125|135|150|155|160|175|200|250|300|350|400|500|600|650|700|750|800|900|1000|1100)(?:\s*cc)?\b/;
+      const capacityPattern=/(?:\b|sh|ab|vision|lead|exciter|winner|vario|click|pcx)(50|100|110|115|125|135|150|155|160|175|200|250|300|350|400|500|600|650|700|750|800|900|1000|1100)(?:\s*cc)?\b/;
       const displacement=t.match(capacityPattern)?.[1]||null;
       const budget=budgetMatch?Math.round(Number(/^(?:\d{1,3}[.,])+\d{3}$/.test(budgetMatch[1])?budgetMatch[1].replace(/[.,]/g,''):budgetMatch[1].replace(',','.'))*(/^(k|nghin|ngan)$/.test(budgetMatch[2])?1000:/^(trieu|tr|m)$/.test(budgetMatch[2])?1000000:1)):null;
       const modifiers=[
@@ -2139,8 +2140,11 @@
       chatLastResults=results;chatResultOffset=Math.min(4,results.length);
       const label=chatContextLabel(c);
       if(!results.length){
+        const alternative=chatFindRelatedCatalog(c);if(alternative)return alternative;
         const chips=[];if(c.year||c.generation)chips.push('Xem không lọc đời xe');if(c.stockOnly)chips.push('Tất cả tình trạng');chips.push('Tìm sản phẩm khác','Tư vấn viên');
-        return reply('Mình chưa tìm thấy sản phẩm có thông tin khớp đầy đủ'+(label?' với '+label:'')+'. Điều này không có nghĩa là Thiên Nhẫn không có hàng; catalog có thể chưa ghi rõ ứng dụng. Bạn gửi mã phụ tùng gốc hoặc liên hệ tư vấn để tránh chọn sai.',chips,[],true);
+        const k=chatKnowledge.find(x=>x.part===c.part?.name);
+        if(c.vehicle&&!c.year&&!c.generation)chips.unshift('Lọc theo đời xe');
+        return reply('Chưa có kết quả khớp đầy đủ'+(label?' với '+label:'')+'. '+(k?k.choose+' ':'')+'Bạn có thể gửi thêm mã phụ tùng gốc hoặc đời xe. Catalog có thể chưa ghi đủ ứng dụng.',chips,[],true);
       }
       const conditional=c.vehicle||c.maker||c.code||c.year||c.generation||c.location;
       let msg=(c.sort==='popular'?'Sản phẩm theo thứ tự bán chạy':c.sort==='reviews'?'Sản phẩm theo đánh giá':c.sort==='price'?'Sản phẩm theo giá tăng dần':'Tìm thấy '+results.length+' sản phẩm trong catalog')+(label?' cho '+label:'')+'.';
@@ -2158,7 +2162,7 @@
         .replace(/\b(?:hong|hok|khum|ko|khongg)\b/g,'khong')
         .replace(/\b(?:con hang k|het hang k|co hang k)\b/g,'con hang khong')
         .replace(/\b(?:day cu roa|cu-roa|curoa)\b/g,'curoa')
-        .replace(/\b(?:nhong xen dia|nhon sen dia|nhonh sen dia|nhong sen dia|sen nhonh dia|nhong xen dia)\b/g,'nhong sen dia')
+        .replace(/\b(?:nhong xen dia|nhon sen dia|nhonh sen dia|nhong sen dia|sen nhonh dia|sen nhong dia|nhong sen dia)\b/g,'nhong sen dia')
         .replace(/\b(?:bong dn|bong den xe)\b/g,'bong den')
         .replace(/\b(?:origin|made in|country of origin)\b/g,'xuat xu')
         .replace(/\b(?:dimensions|dimension|measurements|size of)\b/g,'kich thuoc')
@@ -2281,14 +2285,168 @@
       const text=items.map((p,i)=> (i+1)+'. '+p.name+'\nGiá: '+(p.price>0?fmtVND(p.price):'Liên hệ')+'\n'+(chatExtractFacts(p,'specs').slice(0,3).join('\n')||'Catalog chưa ghi thông số chi tiết.')).join('\n\n');
       return {text:'So sánh thông tin ghi trong catalog:\n\n'+text+'\n\nKhông suy ra hai mã thay thế được cho nhau. Hãy đối chiếu ứng dụng và đời xe.',results:items.map(p=>({p,evidence:'So sánh thông tin catalog'})),chips:['Tư vấn viên','Tìm sản phẩm khác'],contact:false};
     }
+    // Lightweight offline knowledge and guidance. The definitions are deliberately
+    // separated from catalog claims: general concepts do not establish fitment.
+    // Technical background: D.I.D. roller chain/sprocket catalog; Bando VS Belt and
+    // weight roller product pages; NTN rolling-bearing handbook; Niterra spark plug
+    // documentation; Bridgestone motorcycle tire safety/maintenance manual.
+    const chatKnowledge=[
+      {part:'Nhông sên dĩa',aliases:['nhong sen dia','sen nhong dia','nhong xich dia','nhong sen','sen dia','bo truyen dong xich','chain kit','chain and sprocket'],
+       label:'Nhông sên dĩa',meaning:'Nhông sên dĩa là bộ truyền động trên các xe dùng xích. Nó truyền lực từ động cơ (qua hộp số) đến bánh sau.\n\n• Nhông trước: nhận lực từ trục ra hộp số.\n• Sên (xích): truyền lực giữa hai bánh răng.\n• Dĩa sau: truyền lực đến bánh sau.\n\nBa bộ phận cần có quy cách tương thích với nhau.',
+       choose:'Để chọn đúng bộ, cần kiểm tra dòng xe, đời xe, loại sên và số răng nhông/dĩa theo thông số gốc. Màu sên hoặc giá cao hơn không tự động có nghĩa là phù hợp hơn.'},
+      {part:'Nhông sên dĩa',aliases:['nhong truoc','nhong','sprocket'],label:'Nhông trước',meaning:'Nhông trước là bánh răng trên trục ra của hộp số, ăn khớp với sên để truyền động đến dĩa sau. Số răng và quy cách phải phù hợp với bộ truyền động.',choose:'Cần đối chiếu mã nhông, số răng và dòng xe; không nên chọn chỉ theo hình ảnh.'},
+      {part:'Nhông sên dĩa',aliases:['sen xe','sen xe may','sen xich','xich xe may','sen','chain'],label:'Sên (xích)',meaning:'Sên là chuỗi các mắt xích liên kết với nhau. Trên xe dùng nhông sên dĩa, sên truyền lực từ nhông trước sang dĩa sau.',choose:'Cần đối chiếu cỡ sên, số mắt, loại sên và nhông/dĩa của xe trước khi mua.'},
+      {part:'Nhông sên dĩa',aliases:['dia sau','dia xich','rear sprocket'],label:'Dĩa sau',meaning:'Dĩa sau là bánh răng gắn ở cụm bánh sau của xe dùng xích. Sên kéo dĩa để làm bánh sau quay.',choose:'Cần kiểm tra số răng, cỡ sên, kiểu lắp và đúng dòng xe.'},
+      {part:'Sên cam',aliases:['sen cam','xich cam','timing chain','cam chain'],label:'Sên cam',meaning:'Sên cam truyền chuyển động giữa trục khuỷu và trục cam để đồng bộ hoạt động của cơ cấu phối khí. Nó khác với sên truyền lực đến bánh sau.',choose:'Đây là chi tiết trong động cơ. Cần đúng mã động cơ và quy cách sên cam; nên để kỹ thuật viên xác nhận.'},
+      {part:'Bạc đạn',aliases:['bac dan','vong bi','bearing'],label:'Bạc đạn (vòng bi)',meaning:'Bạc đạn là chi tiết đỡ và định vị trục, giúp các bộ phận chuyển động quay với ma sát thấp hơn. Xe máy có bạc đạn ở nhiều vị trí như bánh xe, trục cam, dên và bộ truyền động.',choose:'Cần vị trí lắp, mã đầy đủ (kể cả hậu tố), kích thước và yêu cầu kỹ thuật. Hai vòng bi cùng kích thước chưa chắc thay thế được nhau.'},
+      {part:'Dây curoa',aliases:['day curoa','day cu roa','curoa','day dai','drive belt','belt'],label:'Dây curoa',meaning:'Dây curoa của xe tay ga là dây đai truyền lực giữa hai puly trong bộ truyền động biến thiên vô cấp (CVT), giúp thay đổi tỉ số truyền khi xe vận hành.',choose:'Cần đối chiếu mẫu xe, đời xe, mã dây và quy cách của bộ CVT. Không chọn dây chỉ dựa vào dung tích động cơ.'},
+      {part:'Bi nồi',aliases:['bi noi','con lan','roller weight','weight roller'],label:'Bi nồi',meaning:'Bi nồi là các con lăn bên trong puly trước của bộ CVT. Chúng tham gia điều khiển sự thay đổi tỉ số truyền khi tốc độ động cơ thay đổi.',choose:'Kiểm tra kích thước, trọng lượng bi và quy cách gốc của xe. Bi nặng hơn hoặc nhẹ hơn không phải lúc nào cũng tốt hơn.'},
+      {part:'Ắc nồi',aliases:['ac noi','ong ac noi'],label:'Ắc nồi',meaning:'Ắc nồi (ống trượt) là chi tiết trong cụm puly của bộ truyền động xe tay ga. Nó giúp định vị và dẫn hướng chuyển động của các bộ phận liên quan.',choose:'Cần đúng kích thước và mã bộ nồi theo xe.'},
+      {part:'Nồi xe / ly hợp',aliases:['bo noi','noi xe','noi ga','noi so','ly hop','clutch','la bo'],label:'Bộ nồi / ly hợp',meaning:'Ly hợp có chức năng đóng, ngắt và truyền mô-men từ động cơ đến hệ truyền động. Xe số và xe tay ga có cấu tạo ly hợp khác nhau; trong cách gọi thông thường, “bộ nồi” có thể chỉ nhiều chi tiết của cụm truyền động.',choose:'Cần xác định xe số hay tay ga, đời xe và chi tiết cần thay (lá bố, chuông nồi, cụm ly hợp…).'},
+      {part:'Lốp xe',aliases:['lop xe','vo xe','lop','tire','tyre'],label:'Lốp xe',meaning:'Lốp là bộ phận tiếp xúc trực tiếp với mặt đường, chịu tải, tạo độ bám và hỗ trợ khả năng điều khiển xe.',choose:'Chọn đúng kích thước, loại kết cấu, vị trí bánh trước/sau và chỉ số tải, tốc độ theo yêu cầu của nhà sản xuất xe. Không tự suy ra hai cỡ lốp thay được cho nhau.'},
+      {part:'Lốp xe',aliases:['sam xe','ruot xe','sam','inner tube'],label:'Săm xe',meaning:'Săm là ống cao su giữ khí bên trong lốp loại có săm. Lốp không săm (tubeless) được thiết kế để giữ khí với vành phù hợp.',choose:'Cần xác nhận lốp và vành xe dùng loại có săm hay không săm, đúng kích thước và loại van.'},
+      {part:'Bóng đèn',aliases:['bong den','den pha','den led','headlight','bulb'],label:'Bóng đèn',meaning:'Bóng đèn trên xe phục vụ chiếu sáng hoặc tín hiệu. Đèn pha chiếu sáng phía trước, đèn hậu và xi-nhan giúp các phương tiện nhận biết xe.',choose:'Kiểm tra chân đèn, điện áp, công suất, vị trí lắp và kiểu hệ thống điện theo xe. Không chọn chỉ theo độ sáng quảng cáo.'},
+      {part:'Phuộc',aliases:['phuoc xe','phuoc','giam xoc','shock absorber','suspension'],label:'Phuộc / giảm xóc',meaning:'Phuộc là một phần của hệ thống treo. Lò xo và cơ cấu giảm chấn phối hợp hấp thụ dao động, giúp bánh xe tiếp xúc mặt đường ổn định hơn.',choose:'Cần xác định phuộc trước hay sau, dòng xe, chiều dài và kiểu chân lắp. Việc thay đổi kích thước hoặc hạ/nâng xe cần kỹ thuật viên kiểm tra.'},
+      {part:'Còi xe',aliases:['coi xe','ken xe','coi','horn'],label:'Còi xe',meaning:'Còi là thiết bị phát âm thanh để cảnh báo cho người tham gia giao thông.',choose:'Cần đúng điện áp, kiểu kết nối, vị trí lắp và quy định sử dụng.'},
+      {part:'Bugi',aliases:['bugi','bu gi','spark plug'],label:'Bugi',meaning:'Bugi tạo tia lửa điện để đốt cháy hỗn hợp nhiên liệu và không khí trong buồng đốt của động cơ xăng.',choose:'Cần đúng mã bugi, kích thước ren, chiều dài ren, cấp nhiệt và yêu cầu của động cơ.'},
+      {part:'Bố thắng',aliases:['bo thang','ma phanh','bo phanh','brake pad','brake shoe'],label:'Bố thắng / má phanh',meaning:'Bố thắng là vật liệu ma sát của hệ thống phanh, tạo lực hãm khi ép vào đĩa phanh hoặc tang trống.',choose:'Phải xác nhận loại phanh, vị trí trước/sau và mã phù hợp chính xác. Hãy để người có chuyên môn kiểm tra và lắp.'},
+      {part:'Lọc gió',aliases:['loc gio','air filter'],label:'Lọc gió',meaning:'Lọc gió giữ bụi và các tạp chất trong không khí trước khi không khí đi vào động cơ.',choose:'Cần đúng kiểu hộp lọc, kích thước và đời xe.'},
+      {part:'Vành / căm',aliases:['vanh xe','vanh','mam xe','mam','cam xe','nan hoa','rim'],label:'Vành / căm',meaning:'Vành là phần đỡ lốp của bánh xe. Với bánh căm, các nan hoa nối vành với moay-ơ.',choose:'Kiểm tra kích thước vành, kiểu lắp, lỗ căm và loại lốp theo xe.'},
+      {part:'Trợ lực tay lái',aliases:['tro luc tay lai','tro luc','steering damper'],label:'Trợ lực tay lái / giảm chấn lái',meaning:'Giảm chấn lái hạn chế dao động nhanh của cơ cấu lái. Nó không sửa được các lỗi cơ khí hoặc thay cho việc bảo dưỡng đúng cách.',choose:'Cần đúng vị trí và bộ gá, thông số tương thích của xe; nên được kỹ thuật viên xác nhận.'},
+      {part:'Hộp sên',aliases:['hop sen','hop xich','chain guard'],label:'Hộp sên',meaning:'Hộp sên là chi tiết che chắn khu vực bộ truyền động xích, giúp hạn chế tiếp xúc với sên và bụi bẩn.',choose:'Chọn đúng kiểu khung xe và các điểm bắt vít.'},
+      {part:'Nhớt / nước mát',aliases:['dau may','nhot','dau dong co','engine oil'],label:'Dầu nhớt động cơ',meaning:'Dầu nhớt bôi trơn các chi tiết động cơ, giúp giảm ma sát và hỗ trợ tản nhiệt.',choose:'Sử dụng cấp độ nhớt và tiêu chuẩn dầu do hãng xe quy định.'},
+      {part:'Nhớt / nước mát',aliases:['nuoc mat','coolant'],label:'Nước làm mát',meaning:'Nước làm mát mang nhiệt từ động cơ đến hệ thống tản nhiệt trên xe làm mát bằng dung dịch.',choose:'Dùng đúng loại và quy cách nhà sản xuất yêu cầu. Không tự pha trộn khi chưa xác nhận tương thích.'}
+    ];
+    let chatLearningTopic=null,chatAwaitingEducation=false;
+    function chatTopicFor(t){
+      const hits=chatKnowledge.flatMap(k=>k.aliases.map(a=>({k,a}))).sort((x,y)=>y.a.length-x.a.length);
+      const hit=hits.find(x=>chatWord(t,x.a));
+      return hit?.k||null;
+    }
+    function chatQuestionIsDefinition(t){
+      return chatHas(t,['la gi','nghia la gi','nghia gi','co nghia gi','la sao','la the nao','giai thich','cong dung','chuc nang','tac dung','dung de lam gi','de lam gi','dung lam gi','lam gi','hoat dong nhu the nao','what is','what are','what does','how does','purpose of']);
+    }
+    function chatAdvisorReply(text,chips=[],results=[],contact=false){return {text,chips,results,contact};}
+    function chatTeachTopic(topic,t){
+      const current=chatContext,part=chatParts.find(p=>p.name===topic.part),bike=chatFindBike(t);
+      // Keep the bike and its explicit year only when it belongs to the same ongoing topic.
+      const same=current.part?.name===topic.part;
+      chatContext=chatNewContext();chatContext.part=part;
+      if(same){chatContext.vehicle=current.vehicle;chatContext.maker=current.maker;chatContext.year=current.year;chatContext.generation=current.generation;chatContext.displacement=current.displacement;}
+      if(bike){chatContext.vehicle=bike;if(!same||current.vehicle?.[0]!==bike[0]){chatContext.year=null;chatContext.generation=null;chatContext.displacement=null;}}
+      if(topic.label==='Nhông sên dĩa')chatContext.chainKind='kit';
+      if(['Sên (xích)','Nhông trước','Dĩa sau'].includes(topic.label))chatContext.chainKind='loose';
+      chatLearningTopic=topic;chatAwaitingEducation=true;chatSelectedId=null;chatVisibleResults=[];chatLastResults=[];chatQuestionPending=null;
+      const end=chatContext.vehicle?'Bạn muốn mình tìm '+topic.label.toLowerCase()+' cho '+chatContext.vehicle[0]+' không?':'Bạn đang muốn tìm hiểu thêm hay chọn '+topic.label.toLowerCase()+' cho xe của mình?';
+      return chatAdvisorReply(topic.meaning+'\n\n'+end,chatContext.vehicle?['Tìm cho xe của mình','Cách chọn đúng phụ tùng','Tìm sản phẩm khác']:['Chọn dòng xe','Cách chọn đúng phụ tùng','Xem sản phẩm','Tìm sản phẩm khác']);
+    }
+    function chatTopicComparison(t){
+      if(!chatHas(t,['so sanh','khac nhau','khac gi','khac biet','khac voi','vs','difference between']))return null;
+      if(chatFindCode(t))return null;
+      const sides=t.replace(/\b(?:so sanh|khac nhau|khac gi|khac biet|difference between)\b/g,' ').split(/\s+(?:va|voi|vs\.?|and|khac)\s+/);
+      if(sides.length!==2)return null;
+      const a=chatTopicFor(sides[0]),b=chatTopicFor(sides[1]);
+      if(!a||!b||a.label===b.label)return null;
+      chatLearningTopic=null;chatAwaitingEducation=false;
+      return chatAdvisorReply('Hai loại này khác nhau ở chức năng:\n\n'+a.label+': '+a.meaning+'\n\n'+b.label+': '+b.meaning+'\n\nBạn muốn tìm loại nào cho xe của mình?', [a.label+' là gì?',b.label+' là gì?','Tìm theo dòng xe','Tư vấn viên']);
+    }
+    function chatEducationAnswer(t){
+      const topic=chatTopicFor(t),isDefinition=chatQuestionIsDefinition(t);
+      if(t==='cach chon dung phu tung'||chatHas(t,['cach chon','chon nhu the nao','chon sao cho dung','chon dung loai','chon the nao','lam sao de chon','how to choose'])){
+        const k=topic||chatLearningTopic||chatKnowledge.find(x=>x.part===chatContext.part?.name);
+        if(k){
+          if(topic&&chatContext.part?.name!==topic.part)chatTeachTopic(topic,t);
+          return chatAdvisorReply(k.choose+'\n\nBạn đang sử dụng xe gì?',chatContext.vehicle?['Tìm cho xe của mình','Lọc theo đời xe','Tư vấn viên']:chatBikeChips.concat(['Tư vấn viên']));
+        }
+      }
+      if(!isDefinition)return null;
+      // A concrete part number, e.g. "6201 là gì", gets actual catalog facts,
+      // rather than being treated as a general definition.
+      const code=chatFindCode(t);
+      if(code)return null;
+      if(topic)return chatTeachTopic(topic,t);
+      if(chatLearningTopic&&chatHas(t,['no','cai nay','loai nay','san pham nay','it','that']))return chatTeachTopic(chatLearningTopic,t);
+      if(!code){
+        const brand=chatBrandNames.find(b=>chatWord(t,chatNormalize(b)));
+        if(brand){
+          const products=PRODUCTS.filter(p=>p.brand===brand);
+          if(products.length){
+            const cats=[...new Set(products.map(p=>p.category))].slice(0,5);
+            chatContext=chatNewContext();chatContext.brand=brand;chatLearningTopic=null;chatSelectedId=null;chatVisibleResults=[];chatLastResults=[];
+            return chatAdvisorReply(brand+' là một thương hiệu có '+products.length+' mặt hàng trong danh mục Thiên Nhẫn. Các nhóm hàng được ghi nhận gồm: '+cats.join(', ')+'.\n\nBạn muốn tìm nhóm nào hoặc tra cứu theo xe?', ['Xem sản phẩm','Chọn dòng xe','Tìm theo mã phụ tùng','Tư vấn viên']);
+          }
+        }
+      }
+      return null;
+    }
+    function chatFindRelatedCatalog(c){
+      // Never silently substitute another vehicle. Only exact named model evidence;
+      // if the requested complete kit isn't listed, show the documented loose part.
+      if(!c.vehicle||!c.part||c.chainKind!=='kit'||c.code)return null;
+      const vehicle=c.vehicle[0];
+      let related=chatFilter({...c,chainKind:'loose',sort:null}).filter(r=>chatVehicleMatch(chatNormalize(r.p.name),c.vehicle));
+      let modelOnly=false;
+      if(!related.length&&(c.year||c.generation||c.displacement)){
+        related=chatFilter({...c,chainKind:'loose',year:null,generation:null,displacement:null,sort:null}).filter(r=>chatVehicleMatch(chatNormalize(r.p.name),c.vehicle));
+        modelOnly=related.length>0;
+      }
+      if(!related.length)return null;
+      const list=related.map(r=>({...r,evidence:modelOnly?'Chỉ nêu dòng xe; chưa xác nhận đời xe':'Phụ tùng rời · dòng xe được nêu trong tên'}));
+      chatLastResults=list;chatResultOffset=Math.min(list.length,4);
+      const onlyChain=list.every(r=>/^sen\b/.test(chatNormalize(r.p.name)));
+      const label=onlyChain?'sên rời':'phụ tùng rời';
+      const msg='Bạn cần bộ nhông sên dĩa cho '+vehicle+'. Mình chưa thấy bộ hoàn chỉnh có thông tin khớp trong catalog, nhưng có '+list.length+' sản phẩm '+label+' ghi rõ '+vehicle+' trong tên.'+
+        (modelOnly?' Mình chưa tìm thấy thông tin xác nhận đúng đời/mã xe bạn nhập. Đây chỉ là kết quả tham khảo theo dòng xe.':'')+
+        '\n\n'+(onlyChain?'Sên rời không gồm nhông trước và dĩa sau. ':'')+'Để chọn đúng cả bộ, bạn cho mình biết đời xe hoặc mã sên và số răng hiện tại nhé.';
+      const chips=['Lọc theo đời xe','Xem phụ tùng lẻ','Chỉ còn hàng','Tìm sản phẩm khác','Tư vấn viên'];
+      if(list.length>4)chips.splice(3,0,'Xem thêm kết quả');
+      return chatAdvisorReply(msg,chips,list.slice(0,4));
+    }
+    function chatRefineAdvice(t,r){
+      if(!r.results.length||!chatHas(t,['nen chon','nen mua','chon loai nao','loai nao tot','loai nao ben','tot nhat','dang mua','recommend','which one','which should','goi y']))return r;
+      // No claim about quality or fitment beyond the data. Offer objective differences.
+      if(r.results.some(x=>x.evidence?.includes('Phụ tùng rời')||x.evidence?.includes('Chỉ nêu dòng xe')))return r;
+      const known=(chatLastResults.length?chatLastResults:r.results).filter(x=>x.p.price>0&&x.p.inStock);
+      const prices=known.map(x=>x.p.price);
+      let line='Mình sẽ ưu tiên đúng dòng xe và quy cách gốc, sau đó mới so sánh giá, tồn kho hoặc đánh giá.';
+      if(prices.length>1)line+=' Các lựa chọn còn hàng theo catalog có giá từ '+fmtVND(Math.min(...prices))+' đến '+fmtVND(Math.max(...prices))+'.';
+      if(r.results.length>1)line+=' Bạn ưu tiên mức giá tiết kiệm, đánh giá cao hay muốn đối chiếu thông số hai sản phẩm?';
+      return {...r,text:r.text+'\n\n'+line,chips:r.results.length>1?['Giá thấp nhất','Chỉ còn hàng','So sánh sản phẩm 1 và 2',...r.chips.filter(x=>!['Giá thấp nhất','Chỉ còn hàng'].includes(x))]:r.chips};
+    }
+    function chatCompareVisible(t){
+      if(!chatHas(t,['so sanh','khac nhau','khac gi','khac biet','vs']))return null;
+      const m=t.match(/(?:san pham|cai|loai|ket qua|so)?\s*([1-4])\s*(?:va|voi|vs\.?|and)\s*(?:san pham|cai|loai|ket qua|so)?\s*([1-4])(?:\b|$)/);
+      if(!m)return null;
+      const a=chatVisibleResults[Number(m[1])-1]?.p,b=chatVisibleResults[Number(m[2])-1]?.p;
+      if(!a||!b||a.id===b.id)return chatAdvisorReply('Mình cần hai kết quả khác nhau đang hiển thị. Ví dụ: “So sánh sản phẩm 1 và 2”.',['Tìm sản phẩm khác','Tư vấn viên']);
+      const describe=p=>p.name+'\nGiá: '+(p.price>0?fmtVND(p.price):'Liên hệ')+' · '+chatStockLabel(p)+'\n'+(chatExtractFacts(p,'specs').slice(0,3).join('\n')||'Chưa ghi thông số chi tiết trong catalog.');
+      return chatAdvisorReply('Dưới đây là những khác biệt mình đọc được trong catalog:\n\n1. '+describe(a)+'\n\n2. '+describe(b)+'\n\nChưa đủ căn cứ để khẳng định sản phẩm nào bền hơn hoặc lắp thay thế cho nhau.', ['Giá thấp nhất','Tìm sản phẩm khác','Tư vấn viên'],[{p:a,evidence:'Thông tin từ catalog'},{p:b,evidence:'Thông tin từ catalog'}]);
+    }
+
     function chatAnswer(input){
-      const t=chatNaturalText(input),c=chatContext,kind=chatFactKind(t);
+      const t=chatNaturalText(input),c=chatContext,kind=chatFactKind(t)||(chatQuestionIsDefinition(t)&&chatFindCode(t)?'specs':null);
       const remember=r=>{
         if(r.results?.length){chatVisibleResults=r.results.slice();if(r.results.length===1)chatSelectedId=r.results[0].p.id;else chatSelectedId=null;}
         return r;
       };
       const reset=chatHas(t,['tim san pham khac','tim moi','bat dau lai','cuoc tro chuyen moi'])||['tim theo dong xe','tim theo ma phu tung','kiem tra gia va ton kho'].includes(t);
-      if(reset){chatVisibleResults=[];chatSelectedId=null;chatQuestionPending=null;return chatCatalogAnswer(t);}
+      if(reset){chatVisibleResults=[];chatSelectedId=null;chatQuestionPending=null;chatLearningTopic=null;chatAwaitingEducation=false;return chatCatalogAnswer(t);}
+      const topicComparison=chatTopicComparison(t);if(topicComparison)return topicComparison;
+      const knowledge=chatEducationAnswer(t);if(knowledge)return knowledge;
+      const agreed=chatAwaitingEducation&&/^(?:co|duoc|ok|okay|vang|da|uh|yes|dong y|minh muon mua|minh muon tim|tu van cho minh)[.!?]*$/.test(t);
+      if(t==='chon dong xe'||(t==='tim cho xe cua minh'||agreed)&&!c.vehicle){
+        chatAwaitingEducation=false;
+        return chatAdvisorReply('Bạn sử dụng dòng xe nào? Hãy nhập tên xe, ví dụ Honda Blade, Wave RS hoặc Vision K44.',chatBikeChips.concat(['Honda Blade','Honda Wave RS']));
+      }
+      if((t==='tim cho xe cua minh'||agreed)&&c.vehicle){
+        chatAwaitingEducation=false;
+        return remember(chatCatalogAnswer('xem san pham'));
+      }
+      chatAwaitingEducation=false;
+      const comparison=chatCompareVisible(t);if(comparison)return remember(comparison);
+      if(chatVisibleResults.length&&chatHas(t,['loai nao tot hon','cai nao tot hon','loai nao ben hon','cai nao ben hon','nen chon cai nao','nen mua cai nao','loai nao dang mua','loai nao nen mua','nen chon loai nao','which one is better'])&&!chatIsProductQuery(t)){
+        return chatRefineAdvice('nen chon',{text:'Mình chưa đủ dữ liệu để khẳng định sản phẩm nào bền hơn. Hãy chọn đúng thông số gốc của xe trước.',results:chatVisibleResults.slice(0,4),chips:['Tư vấn viên','Tìm sản phẩm khác'],contact:false});
+      }
       // Questions about the store or purchase process can be answered independently of the active product.
       const faq=chatFAQ(t);if(faq)return faq;
       if(chatHas(t,['xe bi rung','xe bi giat','xe bi keu','xe bi tat may','may keu','xe rung','xe khong no','cach sua','huong dan lap','tu thay','thay nhu the nao'])&&!chatHas(t,['gia','con hang'])){
@@ -2312,6 +2470,7 @@
         return remember(chatFactReply(p,k));
       }
       const explicit=chatIsProductQuery(t),current=state.detail?PRODUCT_BY_ID.get(state.detail):null;
+      const freshPart=chatFindPart(t);if(freshPart&&chatLearningTopic&&freshPart.name!==chatLearningTopic.part)chatLearningTopic=null;
       const refers=chatHas(t,['san pham nay','cai nay','sp nay','loai nay','cai do','san pham do','no','this one','it']);
       if(kind&&(!explicit||(refers&&!chatFindBike(t)&&!chatFindCode(t)))){
         const p=(refers&&current)?current:(!explicit&&chatSelectedId?PRODUCT_BY_ID.get(chatSelectedId):null)||(!explicit?current:null);
@@ -2329,7 +2488,7 @@
           return {text:'Có phải bạn muốn hỏi về '+good+' không? Chọn câu đã sửa hoặc nhập lại để tránh tra nhầm sản phẩm.',chips:[fixed,'Tìm sản phẩm khác','Tư vấn viên'],results:[],contact:false};
         }
       }
-      const original=chatCatalogAnswer(t);
+      const original=chatRefineAdvice(t,chatCatalogAnswer(t));
       if(kind&&original.results.length===1&&chatLastResults.length===1){chatQuestionPending=null;return remember(chatFactReply(original.results[0].p,kind));}
       if(kind&&original.results.length>1){return remember(chatChoiceReply(kind,original.results));}
       // Preserve a pending question if a customer is answering a model/part clarification.
@@ -2382,9 +2541,9 @@
       requestAnimationFrame(()=>{log.scrollTop=Math.max(0,wrap.offsetTop-12);});
     }
     function chatReset(){
-      chatStarted=true;chatContext=chatNewContext();chatLastResults=[];chatResultOffset=0;chatVisibleResults=[];chatSelectedId=null;chatQuestionPending=null;
+      chatStarted=true;chatContext=chatNewContext();chatLastResults=[];chatResultOffset=0;chatVisibleResults=[];chatSelectedId=null;chatQuestionPending=null;chatLearningTopic=null;chatAwaitingEducation=false;
       document.getElementById('tn-chat-log').replaceChildren();
-      chatAddMessage('Xin chào! Mình là trợ lý tra cứu của Thiên Nhẫn. Bạn đang tìm phụ tùng nào? Bạn có thể hỏi tự do, ví dụ “NTN 6201 có giá bao nhiêu?”, “Dây curoa Vision K44 còn hàng không?” hoặc “Có giao hàng về tỉnh không?”. Mình tra cứu trong '+PRODUCTS.length.toLocaleString('vi-VN')+' sản phẩm.');
+      chatAddMessage('Xin chào! Mình là trợ lý tra cứu của Thiên Nhẫn. Bạn đang tìm phụ tùng nào? Bạn có thể hỏi về công dụng của phụ tùng, chọn theo dòng xe, so sánh sản phẩm, giá và tồn kho. Ví dụ: “Nhông sên dĩa là gì?” hoặc “Mình đi Honda Blade nên chọn loại nào?”. Mình tra cứu trong '+PRODUCTS.length.toLocaleString('vi-VN')+' sản phẩm.');
       chatSetChips(chatStartChips);
     }
     function chatSend(value){
