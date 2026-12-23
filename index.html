@@ -80,6 +80,87 @@
     .product-description blockquote {border-left:3px solid #0038FF;padding-left:1rem;}
     .product-description pre {overflow:auto;}
     .product-description hr {margin:1em 0;}
+    /* Promotional campaign slides */
+    .campaign-section {padding: 26px 0 6px;}
+    .campaign-second {padding-top: 4px;padding-bottom: 22px;}
+    .campaign-carousel {position:relative;overflow:hidden;border-radius:16px;background:#10131a;box-shadow:0 10px 28px rgba(15,23,42,.11);}
+    .campaign-slide {position:relative;isolation:isolate;display:flex;align-items:center;text-align:left;width:100%;min-height:250px;height:clamp(250px,22vw,345px);overflow:hidden;color:white;background:#11131a;cursor:pointer;}
+    .campaign-slide .campaign-art {position:absolute;inset:0;z-index:-2;background-position:center;background-size:cover;background-repeat:no-repeat;}
+    .campaign-slide .campaign-text {max-width:60%;margin:0 0 0 6%;padding:17px 10px 35px;z-index:1;position:relative;text-shadow:0 2px 18px rgba(0,0,0,.16);}
+    .campaign-slide.align-right .campaign-text {margin-left:auto;margin-right:5%;max-width:55%;}
+    .campaign-title {font-weight:600;line-height:1.24;letter-spacing:.02em;font-size:clamp(13px,1.65vw,26px);margin-bottom:8px;}
+    .campaign-headline {font-size:clamp(28px,4.15vw,62px);font-weight:900;line-height:.99;letter-spacing:-.04em;margin:0 0 16px;text-wrap:balance;}
+    .campaign-desc {font-size:clamp(12px,1.05vw,16px);line-height:1.45;opacity:.9;max-width:430px;}
+    .campaign-cta {display:inline-flex;gap:10px;align-items:center;font-weight:800;font-size:13px;margin-top:20px;padding:11px 17px;border-radius:7px;background:white;color:#10131a;letter-spacing:.01em;}
+    .campaign-slide:hover .campaign-cta {box-shadow:0 0 0 3px rgba(255,255,255,.22);}
+    .campaign-slide.split .campaign-art {inset:0 0 0 51%;background-size:cover;background-position:center;background-color:#e2e8f0;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);}
+    .campaign-slide.split .campaign-shade {position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(0,0,0,.1),transparent 48%);}
+    .campaign-slide.full .campaign-shade {position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 60%);}
+    .campaign-slide.full.align-right .campaign-shade {background:linear-gradient(270deg,rgba(0,0,0,.28),transparent 60%);}
+    .campaign-controls {position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none;}
+    .campaign-dot,.campaign-arrow,.campaign-pause {pointer-events:auto;border:1px solid rgba(255,255,255,.28);background:rgba(15,23,42,.8);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s;}
+    .campaign-dot {width:10px;height:10px;border-radius:50%;padding:0;background:#7b8492;}
+    .campaign-dot.is-active {background:#fff;width:23px;border-radius:9px;}
+    .campaign-arrow {position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;font-size:24px;}
+    .campaign-arrow:focus-visible,.campaign-pause:focus-visible,.campaign-dot:focus-visible,.campaign-slide:focus-visible {outline:3px solid #60a5fa;outline-offset:2px;}
+    .campaign-arrow:hover,.campaign-pause:hover {background:#0038ff;}
+    .campaign-prev {left:8px;}.campaign-next {right:8px;}
+    .campaign-pause {border-radius:5px;width:29px;height:26px;font-size:12px;font-weight:800;margin-left:6px;}
+    .feature-tab {border:1px solid #cbd5e1;border-radius:999px;padding:9px 17px;font-size:13px;font-weight:700;color:#334155;transition:all .15s;}
+    .dark .feature-tab {border-color:#334155;color:#e2e8f0;}
+    .feature-tab.active {background:#0038ff;border-color:#0038ff;color:white;}
+    .feature-tab:hover {border-color:#0038ff;}
+    #san-pham-noi-bat {scroll-margin-top:130px;}
+    #featured-grid article h3 {font-size:13px;}
+    @media (max-width: 700px) {
+      .campaign-section {padding:18px 0 4px;}
+      .campaign-second {padding-bottom:14px;}
+      .campaign-slide {height:260px;min-height:0;}
+      .campaign-slide.full .campaign-art {background-position:65% 50%;background-size:auto 100%;}
+      .campaign-slide.full.align-right .campaign-art {background-position:25% 50%;}
+      .campaign-slide.full .campaign-shade {background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.76) 43%,rgba(0,0,0,.05) 100%);}
+      .campaign-slide.full.align-right .campaign-shade {background:linear-gradient(270deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.75) 50%,rgba(0,0,0,.1) 100%);}
+      .campaign-slide .campaign-text {margin-left:12%;max-width:76%;padding:8px 2px 34px;}
+      .campaign-slide.align-right .campaign-text {margin-right:12%;max-width:76%;}
+      .campaign-slide.split .campaign-art {inset:0 0 0 45%;clip-path:none;opacity:.75;background-position:center;}
+      .campaign-slide.split .campaign-shade {background:linear-gradient(90deg,rgba(11,15,25,.95) 0%,rgba(11,15,25,.82) 40%,rgba(11,15,25,.07) 100%);}
+      .campaign-headline {font-size:clamp(26px,7vw,43px);margin-bottom:10px;}
+      .campaign-cta {margin-top:12px;padding:8px 12px;font-size:11px;}
+      .campaign-desc {font-size:11px;}
+      .campaign-arrow {width:30px;height:30px;font-size:19px;}
+      .campaign-prev {left:5px;}.campaign-next {right:5px;}
+      #featured-grid article .aspect-\[4\/3\] {aspect-ratio:1/1;}
+    }
+    @media (prefers-reduced-motion: reduce) {.campaign-carousel * {scroll-behavior:auto!important;transition:none!important;}}
+    /* Easy inventory editor */
+    body.inventory-mode > header, body.inventory-mode > footer, body.inventory-mode > #home-view, body.inventory-mode > #product-detail-view, body.inventory-mode > #policy-page-view {display:none!important;}
+    .manager-button {padding:9px 13px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;font-size:12px;font-weight:700;line-height:1.4;}
+    .manager-button:hover {border-color:#0038ff;}
+    .manager-button:disabled {opacity:.45;cursor:not-allowed;}
+    .manager-primary {color:white;background:#0038ff;border-color:#0038ff;}
+    .dark .manager-button {background:#181c24;border-color:#334155;}
+    .dark .manager-primary {background:#0038ff;color:white;}
+    .manager-input {min-height:42px;border:1px solid #cbd5e1;border-radius:8px;padding:9px 12px;background:#fff;color:#0f172a;font-size:13px;}
+    .dark .manager-input {background:#0b0e14;color:#f1f5f9;border-color:#334155;}
+    .manager-input:focus {outline:2px solid #0038ff;outline-offset:1px;}
+    .manager-stat {padding:16px 18px;border:1px solid #e2e8f0;border-radius:13px;background:white;}
+    .dark .manager-stat {background:#11151d;border-color:#273142;}
+    .manager-stat span {display:block;font-size:12px;line-height:1.25;font-weight:600;color:#64748b;}
+    .dark .manager-stat span {color:#94a3b8;}
+    .manager-stat strong {display:block;font-size:clamp(23px,3vw,36px);font-weight:800;line-height:1.2;margin-top:8px;}
+    .manager-table th,.manager-table td {padding:12px 14px;vertical-align:middle;}
+    .manager-table tbody tr {border-top:1px solid #e2e8f0;}
+    .dark .manager-table tbody tr {border-color:#273142;}
+    .manager-table td:nth-child(2) {min-width:260px;}
+    .manager-table td:nth-child(4) {min-width:190px;}
+    .manager-table td:nth-child(5) {min-width:100px;}
+    .manager-table input[type=checkbox] {width:16px;height:16px;accent-color:#0038ff;}
+    .manager-status {display:inline-flex;gap:5px;white-space:nowrap;align-items:center;padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font-weight:700;font-size:12px;}
+    .dark .manager-status {border-color:#334155;}
+    .manager-status.in {background:#dcfce7;color:#166534;border-color:#86efac;}
+    .manager-status.out {background:#ffe4e6;color:#9f1239;border-color:#fda4af;}
+    .manager-status:not(.in):not(.out):hover {border-color:#0038ff;}
+
   </style>
 
   <!-- Persist Theme Before Paint (Default: Sáng & Xanh) -->
@@ -285,6 +366,36 @@
     <!-- =========================================================
          4. PRODUCT CATALOG & FILTER SIDEBAR
          ========================================================= -->
+    <!-- Campaign carousel 1 -->
+    <section class="campaign-section" aria-label="Thương hiệu nổi bật">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="campaign-one" class="campaign-carousel" role="region" aria-roledescription="slideshow" aria-label="Bộ sưu tập thương hiệu"></div>
+      </div>
+    </section>
+
+    <!-- Featured products, using the actual catalog's sales ranking and ratings -->
+    <section id="san-pham-noi-bat" class="py-8 sm:py-12 bg-white dark:bg-[#0B0E14]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Sản phẩm nổi bật</h2>
+          <button id="featured-view-all" type="button" class="text-sm font-bold text-[#0038FF] dark:text-blue-400 hover:underline flex items-center gap-1.5">Xem tất cả <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Chọn sản phẩm nổi bật">
+          <button type="button" data-feature="sales" role="tab" aria-selected="true" class="feature-tab active">Bán chạy</button>
+          <button type="button" data-feature="reviews" role="tab" aria-selected="false" class="feature-tab">Đánh giá cao</button>
+          <button type="button" data-feature="newest" role="tab" aria-selected="false" class="feature-tab">Mới đăng</button>
+        </div>
+        <div id="featured-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- Campaign carousel 2 -->
+    <section class="campaign-section campaign-second" aria-label="Khám phá phụ tùng chính hãng">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="campaign-two" class="campaign-carousel" role="region" aria-roledescription="slideshow" aria-label="Các dòng phụ tùng"></div>
+      </div>
+    </section>
+
     <section id="san-pham" class="py-12 bg-white dark:bg-[#0B0E14]">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -308,6 +419,7 @@
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
               Sản Phẩm (<span id="product-count" class="font-mono">0</span>)
             </h2>
+            <span id="stock-status" class="text-[11px] text-slate-500 dark:text-slate-400">Tồn kho tham khảo</span>
             <div id="active-filter-pill" class="hidden inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] dark:bg-blue-950/60 text-[#0038FF] dark:text-blue-300 text-xs font-bold">
               <span id="active-filter-text"></span>
               <button type="button" onclick="resetAllFilters()" class="hover:text-rose-600" aria-label="Xóa bộ lọc">✕</button>
@@ -330,7 +442,9 @@
               id="sort-select"
               class="h-10 px-4 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#181c24] text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-[#0038FF]"
             >
-              <option value="popular">Phổ biến nhất</option>
+              <option value="popular">Bán chạy nhất</option>
+              <option value="reviews">Đánh giá cao</option>
+              <option value="newest">Mới đăng</option>
               <option value="price-asc">Giá: Thấp đến cao</option>
               <option value="price-desc">Giá: Cao đến thấp</option>
             </select>
@@ -496,6 +610,79 @@
        DEDICATED IN-APP POLICY PAGE VIEW (Chính Sách Hoạt Động)
        ========================================================= -->
   <!-- Product detail view; catalog and cart state remain mounted. -->
+  <!-- Inventory workspace is local draft editing. Publishing requires GitHub repository access. -->
+  <main id="stock-manager-view" class="hidden bg-slate-50 dark:bg-[#0B0E14] min-h-screen">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-700">
+        <div>
+          <a id="inventory-back" href="./" class="text-xs font-bold text-[#0038FF] dark:text-blue-400 hover:underline">← Về cửa hàng</a>
+          <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold">Quản lý tình trạng hàng</h1>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Thiên Nhẫn · Danh mục sản phẩm</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="inventory-refresh" class="manager-button" type="button">↻ Tải lại dữ liệu đã đăng</button>
+          <button id="inventory-import" class="manager-button" type="button">Nhập stock.json</button>
+          <input id="inventory-file" type="file" accept="application/json,.json" class="hidden">
+          <button id="inventory-export" class="manager-button manager-primary" type="button">↓ Tải stock.json</button>
+        </div>
+      </div>
+      <div class="mt-6 rounded-2xl border border-blue-200 dark:border-blue-950 bg-blue-50 dark:bg-blue-950/30 px-5 py-4 text-sm leading-relaxed text-slate-800 dark:text-blue-100">
+        <strong class="block mb-1">Cách cập nhật website</strong>
+        <p>Chọn Còn hàng hoặc Hết hàng → tải stock.json → thay thế tệp stock.json trong thư mục website trên GitHub → commit. Khi GitHub Pages đăng phiên bản mới, khách hàng sẽ thấy trạng thái cập nhật.</p>
+        <p class="mt-2 text-xs opacity-80">Đây là công cụ soạn bản nháp, không phải trang quản trị có đăng nhập. Thay đổi chưa xuất tệp và tải lên GitHub chỉ lưu trên trình duyệt này, không ảnh hưởng tới khách hàng.</p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        <div class="manager-stat"><span>Tổng sản phẩm</span><strong id="inventory-total">0</strong></div>
+        <div class="manager-stat"><span>Còn hàng (bản nháp)</span><strong id="inventory-stocked" class="text-emerald-600 dark:text-emerald-400">0</strong></div>
+        <div class="manager-stat"><span>Hết hàng (bản nháp)</span><strong id="inventory-out" class="text-rose-600 dark:text-rose-400">0</strong></div>
+        <div class="manager-stat"><span>Thay đổi chưa đăng</span><strong id="inventory-changed" class="text-[#0038FF] dark:text-blue-400">0</strong></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-4 text-xs text-slate-500 dark:text-slate-400">
+        <p id="inventory-source" role="status">Đang dùng tình trạng từ danh mục gốc.</p>
+        <button id="inventory-clear" type="button" class="font-bold text-rose-600 dark:text-rose-400 hover:underline">Hủy tất cả thay đổi bản nháp</button>
+      </div>
+      <div class="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11151d] overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800">
+          <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+            <label class="flex-1 min-w-[180px]">
+              <span class="block text-xs font-semibold mb-1">Tìm sản phẩm / mã sản phẩm</span>
+              <input id="inventory-search" type="search" class="manager-input w-full" placeholder="Ví dụ: NTN 6201, Vision hoặc 8152">
+            </label>
+            <label>
+              <span class="block text-xs font-semibold mb-1">Thương hiệu</span>
+              <select id="inventory-brand" class="manager-input w-full sm:w-auto"></select>
+            </label>
+            <label>
+              <span class="block text-xs font-semibold mb-1">Tình trạng</span>
+              <select id="inventory-filter" class="manager-input w-full sm:w-auto">
+                <option value="all">Tất cả</option><option value="in">Còn hàng</option><option value="out">Hết hàng</option><option value="changed">Đã sửa (bản nháp)</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex flex-wrap justify-between items-center gap-3 mt-4">
+            <span id="inventory-results" class="text-xs font-semibold text-slate-600 dark:text-slate-300"></span>
+            <div class="flex flex-wrap gap-2 items-center">
+              <span id="inventory-selected" class="text-xs text-slate-500 dark:text-slate-400">0 đã chọn</span>
+              <button id="inventory-select-results" type="button" class="manager-button">Chọn tất cả kết quả lọc</button>
+              <button id="inventory-bulk-in" type="button" class="manager-button text-emerald-700 dark:text-emerald-400">✓ Đặt Còn hàng</button>
+              <button id="inventory-bulk-out" type="button" class="manager-button text-rose-700 dark:text-rose-400">✕ Đặt Hết hàng</button>
+            </div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm manager-table">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300">
+              <tr><th scope="col" class="w-12"><input id="inventory-select-page" type="checkbox" aria-label="Chọn toàn bộ trang"></th><th scope="col">Sản phẩm</th><th scope="col">Thương hiệu</th><th scope="col">Tình trạng</th><th scope="col">Bản nháp</th></tr>
+            </thead>
+            <tbody id="inventory-body"></tbody>
+          </table>
+        </div>
+        <div id="inventory-pagination" class="p-4 flex flex-wrap items-center gap-3 justify-between border-t border-slate-200 dark:border-slate-700"></div>
+      </div>
+      <p class="mt-5 text-xs text-slate-500 dark:text-slate-400">Lưu ý: Khi có nhiều người cập nhật đồng thời, hãy tải lại tệp đã đăng gần nhất trước khi sửa để tránh ghi đè thay đổi của nhau.</p>
+    </div>
+  </main>
+
   <main id="product-detail-view" class="hidden min-h-[70vh] bg-white dark:bg-[#0B0E14]">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-8 pb-5 border-b border-slate-200 dark:border-slate-800">
@@ -615,8 +802,8 @@
       </div>
       <button
         type="button"
-        onclick="mockCheckout()"
-        class="w-full py-3.5 rounded-full bg-[#0038FF] hover:bg-[#002AD1] text-white text-sm font-bold transition-colors"
+        id="checkout-button" onclick="mockCheckout()"
+        class="w-full py-3.5 rounded-full bg-[#0038FF] hover:bg-[#002AD1] disabled:bg-slate-400 text-white text-sm font-bold transition-colors"
       >
         Xác nhận đặt hàng (Mô phỏng)
       </button>
@@ -945,7 +1132,7 @@
         const saved = JSON.parse(localStorage.getItem('tn-cart-v2') || '[]');
         if (Array.isArray(saved)) state.cart = saved.flatMap(item => {
           const p = PRODUCT_BY_ID.get(item.id);
-          return p && canBuy(p) && Number.isInteger(item.qty) && item.qty > 0 ? [{...p,qty:Math.min(item.qty,999)}] : [];
+          return p && p.purchasable && p.price!==null && Number.isInteger(item.qty) && item.qty > 0 ? [{...p,qty:Math.min(item.qty,999)}] : [];
         });
       } catch (_) { state.cart = []; }
     }
@@ -1057,7 +1244,9 @@
         && terms.every(q=>p.searchIndex.includes(q)));
       if(state.sort==='price-asc')list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
       else if(state.sort==='price-desc')list.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));
-      else list.sort((a,b)=>b.popular-a.popular);
+      else if(state.sort==='reviews')list.sort(compareReviews);
+      else if(state.sort==='newest')list.sort(compareNewest);
+      else list.sort(compareSales);
       document.getElementById('product-count').textContent=list.length;
       const pill=document.getElementById('active-filter-pill');
       const filters=[];
@@ -1138,6 +1327,7 @@
             ${stars(p)}
             <div class="font-mono text-3xl font-extrabold text-[#0038FF] dark:text-blue-400">${fmtVND(p.price)}</div>
             <div class="flex flex-wrap items-center gap-3"><span class="text-xs px-3 py-1.5 rounded-full font-bold ${p.inStock?'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300':'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">${p.inStock?(p.backorder?'Có thể đặt trước':'Còn hàng'):'Hết hàng'}</span>${!canBuy(p)&&p.inStock?'<span class="text-xs text-slate-500">Liên hệ để được báo giá hoặc đặt hàng.</span>':''}</div>
+            <p id="stock-status-detail" class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(stockStatusText())}</p>
             <div class="flex flex-wrap gap-3 items-stretch py-3 border-y border-slate-200 dark:border-slate-800">
               <div class="flex items-center border border-slate-300 dark:border-slate-700 rounded-full">
                 <button type="button" onclick="changeDetailQty(-1)" class="w-10 h-12 font-bold text-lg" aria-label="Giảm số lượng">−</button>
@@ -1327,6 +1517,7 @@
     function changeQty(id, delta) {
       const item = state.cart.find(i => i.id === id);
       if (!item) return;
+      if(delta>0&&!canBuy(PRODUCT_BY_ID.get(id))){showToast('Sản phẩm hiện hết hàng.');return;}
       item.qty = Math.min(999,item.qty + delta);
       if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
       renderCart();
@@ -1341,6 +1532,9 @@
       saveCart();
       const count = state.cart.reduce((s, i) => s + i.qty, 0);
       const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const canCheckout=count>0&&state.cart.every(i=>canBuy(PRODUCT_BY_ID.get(i.id)));
+      document.getElementById('checkout-button').disabled=!canCheckout;
+      if(!canCheckout)document.getElementById('checkout-confirm').classList.add('hidden');
       document.getElementById('cart-badge').textContent = count;
       document.getElementById('cart-drawer-count').textContent = count;
       document.getElementById('cart-subtotal').textContent = fmtVND(total);
@@ -1358,12 +1552,13 @@
             <div class="mb-1">${BRAND_LOGOS[item.logo] || ''}</div>
             <div class="text-xs font-bold text-slate-900 dark:text-white leading-snug">${escapeHTML(item.name)}</div>
             <div class="font-mono text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">${fmtVND(item.price)}</div>
+            ${!canBuy(PRODUCT_BY_ID.get(item.id))?'<p class="mt-1 text-[11px] font-bold text-rose-600 dark:text-rose-400">Hết hàng – vui lòng xóa để tiếp tục</p>':''}
             <button type="button" onclick="removeItem('${item.id}')" class="text-[11px] text-rose-500 hover:underline mt-1">Xóa</button>
           </div>
           <div class="flex items-center border border-slate-200 dark:border-slate-700 rounded-full shrink-0">
             <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 text-xs font-bold hover:text-[#0038FF]">-</button>
             <span class="w-6 text-center font-mono text-xs font-bold">${item.qty}</span>
-            <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 text-xs font-bold hover:text-[#0038FF]">+</button>
+            <button type="button" onclick="changeQty('${item.id}', 1)" ${canBuy(PRODUCT_BY_ID.get(item.id))?'':'disabled'} class="w-7 h-7 text-xs font-bold hover:text-[#0038FF] disabled:opacity-40">+</button>
           </div>
         </div>
       `).join('');
@@ -1371,7 +1566,332 @@
 
     function mockCheckout() {
       if (state.cart.length === 0) return;
+      if(state.cart.some(i=>!canBuy(PRODUCT_BY_ID.get(i.id)))){showToast('Vui lòng xóa sản phẩm hết hàng trước khi đặt.');return;}
       document.getElementById('checkout-confirm').classList.remove('hidden');
+    }
+
+    // Verified old-store popularity ordering (WooCommerce sales ordering), captured 23 Dec 2026.
+    const SALES_RANK = new Map([7082,7684,7168,7096,7072,4414,7113,7092,5172,5111,4940,7631,7175,7172,7143,7117,7088,7077,6618,5993,5935,5625,5612,5099,4434,4398,4273,7978,7691,7411,7391,7152,7149,7140,7123,7065,7053,6769,6477,6008,6006,5974,5795,5792,5751,5749,5737,5669,5623,5363,5303,5299,5284,5268,5264,5245,5234,4921,4788,4761,4750,4552,4480,4461,4418,4182,4155,4141,4129,8062,7868,7864,7858,7846,7670,7461,7155,7130,7106,7103,7059,6545,6350,6282,6185,6058,6020,6004,6000,5997,5985,5970,5966,5926,5762,5747,5735,5721,5702,5694,5629,5621,5610,5606,5565,5530,5520,5515,5491,5488,5455,5427,5406,5399,5393,5383,5380,5373,5359,5322,5292,5272,5254,5242,5162,5093,5069,4965,4953,4950,4946,4942,4935,4927,4914,4880,4807,4794,4785,4767,4556,4332,4276,4228,4209,4149,4097,8152,8109,8104,8099,8094,8089,8084,8079,8074,8069,8053,8045,8035,8029,8023,8017,8009,8002,7996,7990,7984,7972,7968,7962,7956,7950,7944,7938,7932,7926,7921,7862,7860,7839,7832,7827,7822,7635,7625,7619,7494,7491,7433,7426,7419,7404,7398,7383,7375,7367,7324,7319,7313,7307,7299,7295,7290,7285,7281,7277,7273,7268,7266,7264,7258,7179,7165,7162,7159,7146,7133,7126,7120,7110,7100,7051,7049,7047,7045,7042,7039,7037,7033,7031,7025,7018,7011,7005,6999,6994,6988,6983,6977,6972,6968,6964,6941,6937,6932,6925,6920,6914,6911,6901,6893,6889,6884,6878,6870,6864,6859,6854,6844,6836,6828,6822,6816,6809,6803,6796,6790,6783,6776,6762,6756,6749,6743,6736,6729,6700,6694,6687,6681,6675,6669,6664,6658,6653,6648,6641,6637,6631,6625,6615,6609,6603,6598,6592,6587,6582,6577,6540,6536,6523,6517,6512,6504,6499,6492,6486,6481,6469,6463,6456,6450,6444,6439,6435,6428,6421,6415,6409,6404,6399,6394,6389,6383,6377,6371,6366,6357,6344,6338,6331,6325,6319,6312,6295,6289,6277,6270,6265,6262,6260,6213,6212,6211,6210,6209,6208,6207,6206,6204,6199,6194,6187,6184,6178,6172,6167,6162,6157,6150,6137,6134,6130,6125,6116,6109,6104,6099,6082,6076,6066,6052,6043,6037,6031,6026,6014,6002,5991,5989,5987,5983,5981,5978,5976,5960,5954,5937,5933,5928,5924,5918,5912,5906,5902,5895,5883,5862,5848,5843,5837,5831,5823,5819,5814,5810,5806,5801,5789,5786,5764,5756,5754,5745,5741,5733,5731,5729,5726,5724,5719,5717,5715,5698,5690,5685,5681,5677,5673,5664,5660,5654,5650,5646,5643,5640,5638,5635,5614,5608,5603,5601,5599,5585,5582,5580,5577,5575,5573,5569,5563,5560,5558,5556,5554,5549,5543,5541,5538,5534,5526,5524,5522,5517,5509,5506,5503,5500,5497,5494,5485,5479,5478,5475,5472,5458,5451,5447,5443,5431,5425,5419,5415,5412,5408,5404,5401,5397,5395,5389,5384,5376,5371,5369,5367,5361,5356,5353,5350,5346,5343,5340,5337,5334,5328,5325,5319,5316,5311,5307,5288,5280,5276,5251,5248,5239,5238,5229,5226,5221,5219,5217,5215,5213,5211,5209,5207,5205,5203,5201,5199,5197,5194,5192,5190,5188,5186,5169,5165,5160,5156,5153,5151,5148,5146,5143,5139,5136,5131,5128,5125,5122,5119,5117,5114,5108,5105,5102,5096,5088,5085,5082,5079,5075,5072,5066,5063,5060,5057,5049,5046,5042,5038,5035,5032,5030,5028,5026,5024,5022,5019,5017,5014,5011,5009,5007,5005,5003,5001,4999,4997,4995,4993,4991,4989,4987,4984,4956,4948,4938,4929,4919,4917,4910,4906,4903,4900,4896,4892,4888,4876,4871,4867,4863,4859,4853,4849,4845,4842,4839,4835,4831,4826,4823,4819,4816,4813,4810,4804,4801,4797,4791,4778,4772,4769,4764,4759,4756,4747,4605,4602,4562,4559,4542,4537,4532,4525,4520,4510,4503,4494,4488,4472,4465,4453,4446,4438,4430,4427,4422,4408,4404,4393,4387,4384,4381,4378,4344,4337,4328,4324,4321,4317,4314,4310,4307,4282,4280,4249,4245,4235,4224,4218,4214,4204,4200,4197,4194,4189,4184,4181,4172,4166,4163].map((id, i) => [id, i]));
+    const CATALOG_ORDER = new Map(PRODUCTS.map((p,i)=>[p.id,i]));
+    function compareSales(a,b) {
+      return (SALES_RANK.get(a.sourceId) ?? Infinity) - (SALES_RANK.get(b.sourceId) ?? Infinity)
+        || CATALOG_ORDER.get(a.id)-CATALOG_ORDER.get(b.id);
+    }
+    function compareReviews(a,b) {
+      return Number(b.reviewCount>0)-Number(a.reviewCount>0) ||
+        (b.rating||0)-(a.rating||0) || (b.reviewCount||0)-(a.reviewCount||0) || compareSales(a,b);
+    }
+    function compareNewest(a,b) {
+      return CATALOG_ORDER.get(a.id)-CATALOG_ORDER.get(b.id);
+    }
+    const campaignSets = [
+      [
+        {brand:'DID',category:'Nhông Sên Dĩa DID',title:'NHÔNG SÊN DĨA DID',headline:'SÊN NHẬT, SÊN TFX…',description:'Khám phá các bộ nhông sên dĩa và sên DID chính hãng.',accent:'#ff3030',background:'#000',image:'https://phutungchinhhieu.vn/wp-content/uploads/2020/08/nhong-sen-dia-did-banner.jpg',layout:'full'},
+        {brand:'BRIDGESTONE',title:'LỐP XE BRIDGESTONE',headline:'BATTLAX',description:'Lốp xe mô tô và xe tay ga chính hãng.',accent:'#ff454b',background:'#101318',image:'https://phutungchinhhieu.vn/wp-content/uploads/2021/10/Lop-xe-moto-Bridgestone-190-55ZR17MC-S22-75W-BATTLAX-HYPERSPORT-REAR.jpg',layout:'split'},
+        {brand:'FCC',title:'LY HỢP FCC',headline:'BỘ NỒI XE GA & XE SỐ',description:'Tìm bộ nồi, puly và phụ tùng ly hợp phù hợp với xe của bạn.',accent:'#5c91ff',background:'#101b36',image:'https://phutungchinhhieu.vn/wp-content/uploads/2023/06/BO-NOI-SAU-FCC-JOSHO1-RACING-SH-125-150.jpg',layout:'split'},
+        {brand:'YSS',title:'HỆ THỐNG GIẢM XÓC YSS',headline:'PHUỘC YSS',description:'Khám phá phuộc cho xe máy và mô tô phân khối lớn.',accent:'#ff454b',background:'#000',image:'https://phutungchinhhieu.vn/wp-content/uploads/2020/07/banner-yss.jpg',layout:'full'}
+      ],
+      [
+        {brand:'OSRAM',category:'Bóng Đèn OSRAM',title:'BÓNG ĐÈN OSRAM',headline:'CHIẾU SÁNG CHÍNH HÃNG',description:'Tìm bóng đèn LED và Halogen cho dòng xe của bạn.',accent:'#ff9b3f',background:'#000',image:'https://phutungchinhhieu.vn/wp-content/uploads/2020/07/banner-bong-den-osram.jpg',layout:'full',alignment:'right'},
+        {brand:'NTN',title:'VÒNG BI NTN',headline:'ĐỘ CHÍNH XÁC',description:'Bạc đạn máy, bánh xe và truyền động dành cho xe máy.',accent:'#53bdff',background:'#0b2945',image:'https://phutungchinhhieu.vn/wp-content/uploads/2025/11/BAC-DAN-MAY-NTN-25x56x15-TMB205Z-56CS15-2-01.jpg',layout:'split'},
+        {brand:'BANDO',title:'TRUYỀN ĐỘNG BANDO',headline:'DÂY CUROA & BI NỒI',description:'Chọn phụ tùng truyền động CVT theo mẫu xe.',accent:'#ff6b71',background:'#191b21',image:'https://phutungchinhhieu.vn/wp-content/uploads/2025/03/Day-curoa-Bando-FDC-2-mat-rang-New-SH-125-150-2020-Made-in-Japan.jpg',layout:'split'},
+        {brand:'KKTL',title:'PHỤ TÙNG KIM KHÍ THĂNG LONG',headline:'VÀNH & HỘP SÊN',description:'Khám phá vành và hộp sên KKTL dành cho xe máy.',accent:'#9bbaff',background:'#17284a',image:'https://phutungchinhhieu.vn/wp-content/uploads/2020/07/vanh-kktl-17-1.2.jpg',layout:'split'}
+      ]
+    ];
+    const campaignState = campaignSets.map(()=>({index:0,paused:typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches,hover:false,focus:false,inView:true}));
+    let featuredTab='sales';
+    function selectCampaign(slide) {
+      showHomePage();resetAllFilters();
+      state.brand=slide.brand;
+      if(slide.category)state.category=categoryKeyFromLabel(slide.category);
+      renderBrandStrip();render28Categories();renderProducts();scrollCatalog();
+    }
+    function renderCampaign(n) {
+      const el=document.getElementById(n===0?'campaign-one':'campaign-two');
+      if(!el)return;
+      const cfg=campaignState[n],slides=campaignSets[n],slide=slides[cfg.index];
+      el.innerHTML=`<button type="button" class="campaign-slide ${slide.layout} ${slide.alignment==='right'?'align-right':''}" data-campaign="open" aria-label="Xem sản phẩm ${escapeHTML(slide.brand)}" style="background:${slide.background}">
+        <span class="campaign-art" aria-hidden="true" style="background-image:url('${escapeHTML(slide.image)}')"></span>
+        <span class="campaign-shade" aria-hidden="true"></span>
+        <span class="campaign-text">
+          <span class="campaign-title block">${escapeHTML(slide.title)}</span>
+          <span class="campaign-headline block" style="color:${slide.accent}">${escapeHTML(slide.headline)}</span>
+          <span class="campaign-desc block">${escapeHTML(slide.description)}</span>
+          <span class="campaign-cta">Xem sản phẩm <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
+      <button class="campaign-arrow campaign-prev" type="button" data-campaign="prev" aria-label="Quảng cáo trước">‹</button>
+      <button class="campaign-arrow campaign-next" type="button" data-campaign="next" aria-label="Quảng cáo tiếp theo">›</button>
+      <div class="campaign-controls">
+        ${slides.map((s,i)=>`<button class="campaign-dot ${i===cfg.index?'is-active':''}" data-campaign-index="${i}" type="button" aria-label="Xem quảng cáo ${escapeHTML(s.brand)}" ${i===cfg.index?'aria-current="true"':''}></button>`).join('')}
+        <button class="campaign-pause" type="button" data-campaign="pause" aria-label="${cfg.paused?'Tiếp tục trình chiếu':'Tạm dừng trình chiếu'}" title="${cfg.paused?'Tiếp tục trình chiếu':'Tạm dừng trình chiếu'}">${cfg.paused?'▶':'Ⅱ'}</button>
+      </div>`;
+      el.querySelectorAll('[data-campaign]').forEach(b=>b.onclick=()=>{
+        if(b.dataset.campaign==='open'){selectCampaign(slide);return;}
+        if(b.dataset.campaign==='pause'){cfg.paused=!cfg.paused;renderCampaign(n);el.querySelector('[data-campaign="pause"]')?.focus();return;}
+        const action=b.dataset.campaign;
+        stepCampaign(n,action==='prev'?-1:1);
+        el.querySelector(`[data-campaign="${action}"]`)?.focus();
+      });
+      el.querySelectorAll('[data-campaign-index]').forEach(b=>b.onclick=()=>{
+        cfg.index=Number(b.dataset.campaignIndex);renderCampaign(n);
+        el.querySelector(`[data-campaign-index="${cfg.index}"]`)?.focus();
+      });
+    }
+    function stepCampaign(n,delta) {
+      let cfg=campaignState[n];cfg.index=(cfg.index+delta+campaignSets[n].length)%campaignSets[n].length;renderCampaign(n);
+    }
+    function initCampaigns() {
+      if(isInventoryMode)return;
+      [0,1].forEach(n=>{
+        const el=document.getElementById(n===0?'campaign-one':'campaign-two');
+        if(!el)return;
+        const cfg=campaignState[n];
+        renderCampaign(n);
+        el.addEventListener('mouseenter',()=>cfg.hover=true);
+        el.addEventListener('mouseleave',()=>cfg.hover=false);
+        el.addEventListener('focusin',()=>cfg.focus=true);
+        el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget))cfg.focus=false;});
+        if(typeof IntersectionObserver==='function'){
+          new IntersectionObserver(entries=>{cfg.inView=entries[0]?.isIntersecting===true;},{threshold:0.25}).observe(el);
+        }
+        el.addEventListener('keydown',e=>{
+          if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+            e.preventDefault();const dir=e.key==='ArrowLeft'?-1:1;stepCampaign(n,dir);
+            el.querySelector(`[data-campaign="${dir<0?'prev':'next'}"]`)?.focus();
+          }
+        });
+        // Only auto-advance while the banner is in view and unattended.
+        setInterval(()=>{
+          if(!cfg.paused&&!cfg.hover&&!cfg.focus&&cfg.inView&&!document.hidden&&!document.body.classList.contains('inventory-mode')&& !state.detail&&!document.getElementById('home-view').classList.contains('hidden'))stepCampaign(n,1);
+        },n===0?7500:8500);
+      });
+    }
+    function renderFeatured() {
+      const grid=document.getElementById('featured-grid');if(!grid)return;
+      let list=PRODUCTS.filter(canBuy);
+      if(featuredTab==='reviews')list=list.filter(p=>p.reviewCount>0).sort(compareReviews);
+      else if(featuredTab==='newest')list.sort(compareNewest);
+      else list.sort(compareSales);
+      grid.innerHTML=list.slice(0,4).map(card).join('');
+      if(!list.length)grid.innerHTML='<p class="col-span-full py-6 text-sm text-slate-500">Chưa có sản phẩm phù hợp.</p>';
+      wireCards(grid);
+      document.querySelectorAll('[data-feature]').forEach(b=>{
+        const active=b.dataset.feature===featuredTab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));
+      });
+    }
+    function initFeatured() {
+      document.querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>{featuredTab=b.dataset.feature;renderFeatured();});
+      document.getElementById('featured-view-all').onclick=()=>{
+        showHomePage();resetAllFilters();
+        state.sort=featuredTab==='sales'?'popular':featuredTab;document.getElementById('sort-select').value=state.sort;
+        renderProducts();scrollCatalog();
+      };
+      renderFeatured();
+    }
+
+    // Public inventory feed. Only the deployed stock.json changes what customers see.
+    // There is deliberately no secret or write token embedded in a public static website.
+    const STOCK_DEFAULTS = Object.fromEntries(PRODUCTS.map(p=>[String(p.sourceId),Boolean(p.inStock)]));
+    const STOCK_STORAGE_KEY='tn-inventory-draft-v1';
+    let liveStock={...STOCK_DEFAULTS},stockSource='catalog',stockUpdatedAt=null;
+    let inventoryDraft={},inventoryPage=1,inventorySelected=new Set();
+    const INVENTORY_PAGE_SIZE=25;
+    const isInventoryMode=typeof location!=='undefined'&&new URLSearchParams(location.search).get('inventory')==='1';
+    let stockFetchBusy=false;
+    function knownStockMap(payload) {
+      if(!payload||typeof payload!=='object'||payload.version!==1||!payload.stock||typeof payload.stock!=='object'||Array.isArray(payload.stock))throw new Error('Tệp stock.json không đúng định dạng.');
+      const result={};
+      for(const [key,value] of Object.entries(payload.stock)){
+        if(Object.prototype.hasOwnProperty.call(STOCK_DEFAULTS,key)){
+          if(typeof value!=='boolean')throw new Error('Trạng thái sản phẩm '+key+' phải là true hoặc false.');
+          result[key]=value;
+        }
+      }
+      if(!Object.keys(result).length)throw new Error('Không tìm thấy mã sản phẩm hợp lệ.');
+      return result;
+    }
+    function stockStatusText() {
+      const date=stockUpdatedAt?new Date(stockUpdatedAt):null;
+      return stockSource==='published'&&date&&!isNaN(date)?'Tồn kho cập nhật: '+date.toLocaleString('vi-VN'):'Tồn kho tham khảo; vui lòng xác nhận khi đặt hàng.';
+    }
+    function renderStockSource() {
+      const note=stockStatusText();
+      for(const id of ['stock-status','stock-status-detail']){
+        const el=document.getElementById(id);if(el)el.textContent=note;
+      }
+    }
+    function applyLiveStock(payload,source) {
+      const changes=knownStockMap(payload);
+      const next={...STOCK_DEFAULTS,...changes};
+      const changed=PRODUCTS.some(p=>Boolean(p.inStock)!==next[String(p.sourceId)]);
+      liveStock=next;stockSource=source;stockUpdatedAt=typeof payload.updatedAt==='string'?payload.updatedAt:null;
+      PRODUCTS.forEach(p=>p.inStock=liveStock[String(p.sourceId)]);
+      if(isInventoryMode){
+        // Draft edits which match the new published version no longer need publishing.
+        for(const [key,val] of Object.entries(inventoryDraft))if(liveStock[key]===val)delete inventoryDraft[key];
+        persistInventoryDraft();renderInventory();
+      }
+      if(changed) {
+        // Re-render current view without resetting the active filter or page number.
+        renderProducts(false);renderFeatured();renderCart();
+        if(state.detail){
+          const p=PRODUCT_BY_ID.get(state.detail),qty=state.detailQty,tab=state.detailTab;
+          if(p){renderDetail(p);state.detailQty=qty;document.getElementById('detail-quantity').textContent=qty;setDetailTab(tab);}
+        }
+      }
+      renderStockSource();return changed;
+    }
+    async function refreshStock(manual=false) {
+      if(stockFetchBusy||typeof location==='undefined'||location.protocol==='file:'){
+        if(manual&&isInventoryMode)showToast('Mở website GitHub Pages hoặc nhập tệp stock.json để tải dữ liệu đã đăng.');
+        return;
+      }
+      stockFetchBusy=true;
+      try {
+        const url=new URL('stock.json',location.href);
+        url.searchParams.set('v',String(Date.now()));
+        const response=await fetch(url.href,{cache:'no-store'});
+        if(!response.ok)throw new Error('Không tìm thấy stock.json');
+        const payload=await response.json();
+        applyLiveStock(payload,'published');
+        if(manual&&isInventoryMode)showToast('Đã tải lại tệp stock.json đã đăng.');
+      } catch(e) {
+        if(isInventoryMode){
+          const source=document.getElementById('inventory-source');
+          if(source)source.textContent=stockSource==='catalog'?'Chưa tìm thấy stock.json đã đăng. Đang dùng danh mục gốc. Nhập tệp hiện tại nếu có.':'Không tải lại được stock.json. Đang giữ dữ liệu đã tải trước đó.';
+          if(manual)showToast('Không tải được stock.json. Bản nháp của bạn vẫn được giữ.');
+        }
+      } finally {stockFetchBusy=false;}
+    }
+    function draftValue(p) {
+      const key=String(p.sourceId);
+      return Object.prototype.hasOwnProperty.call(inventoryDraft,key)?inventoryDraft[key]:liveStock[key];
+    }
+    function persistInventoryDraft() {
+      try {localStorage.setItem(STOCK_STORAGE_KEY,JSON.stringify(inventoryDraft));}catch(_){}
+    }
+    function loadInventoryDraft() {
+      try {
+        const saved=JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY)||'{}');
+        inventoryDraft={};
+        for(const [key,val] of Object.entries(saved||{})){
+          if(Object.prototype.hasOwnProperty.call(STOCK_DEFAULTS,key)&&typeof val==='boolean')inventoryDraft[key]=val;
+        }
+      } catch(_){inventoryDraft={};}
+    }
+    function updateDraft(key,value) {
+      if(!Object.prototype.hasOwnProperty.call(STOCK_DEFAULTS,key))return;
+      if(liveStock[key]===value)delete inventoryDraft[key];
+      else inventoryDraft[key]=value;
+    }
+    function inventoryResults() {
+      const q=norm(document.getElementById('inventory-search')?.value||'').split(' ').filter(Boolean);
+      const brand=document.getElementById('inventory-brand')?.value||'all';
+      const filter=document.getElementById('inventory-filter')?.value||'all';
+      return PRODUCTS.filter(p=>{
+        const key=String(p.sourceId),hay=p.searchIndex+' '+key+' '+norm(p.id);
+        return q.every(t=>hay.includes(t))&&(brand==='all'||p.brand===brand)&&
+          (filter==='all'||filter==='in'&&draftValue(p)||filter==='out'&&!draftValue(p)||filter==='changed'&&Object.prototype.hasOwnProperty.call(inventoryDraft,key));
+      });
+    }
+    function updateSelectionUI(pageProducts) {
+      document.getElementById('inventory-selected').textContent=inventorySelected.size.toLocaleString('vi-VN')+' đã chọn';
+      document.getElementById('inventory-bulk-in').disabled=inventorySelected.size===0;
+      document.getElementById('inventory-bulk-out').disabled=inventorySelected.size===0;
+      const check=document.getElementById('inventory-select-page');
+      const count=pageProducts.filter(p=>inventorySelected.has(String(p.sourceId))).length;
+      check.checked=pageProducts.length>0&&count===pageProducts.length;
+      check.indeterminate=count>0&&count<pageProducts.length;
+      const results=inventoryResults(),all=results.length>0&&results.every(p=>inventorySelected.has(String(p.sourceId)));
+      document.getElementById('inventory-select-results').textContent=all?'Bỏ chọn tất cả kết quả lọc':'Chọn tất cả kết quả lọc';
+    }
+    function renderInventory() {
+      if(!isInventoryMode)return;
+      const el=document.getElementById('inventory-body');if(!el)return;
+      const total=PRODUCTS.length,inStock=PRODUCTS.filter(draftValue).length;
+      document.getElementById('inventory-total').textContent=total.toLocaleString('vi-VN');
+      document.getElementById('inventory-stocked').textContent=inStock.toLocaleString('vi-VN');
+      document.getElementById('inventory-out').textContent=(total-inStock).toLocaleString('vi-VN');
+      document.getElementById('inventory-changed').textContent=Object.keys(inventoryDraft).length.toLocaleString('vi-VN');
+      document.getElementById('inventory-source').textContent=stockSource==='published'?'Nguồn: stock.json đã đăng'+(stockUpdatedAt&&!isNaN(new Date(stockUpdatedAt))?' · '+new Date(stockUpdatedAt).toLocaleString('vi-VN'):''):stockSource==='import'?'Nguồn: stock.json đã nhập từ máy · chưa tự động đăng lên GitHub.':'Nguồn: danh mục gốc. Chưa có tệp stock.json đã đăng.';
+      const results=inventoryResults(),maxPages=Math.max(1,Math.ceil(results.length/INVENTORY_PAGE_SIZE));
+      inventoryPage=Math.min(Math.max(1,inventoryPage),maxPages);
+      const start=(inventoryPage-1)*INVENTORY_PAGE_SIZE,rows=results.slice(start,start+INVENTORY_PAGE_SIZE);
+      document.getElementById('inventory-results').textContent=results.length.toLocaleString('vi-VN')+' sản phẩm phù hợp';
+      el.innerHTML=rows.map(p=>{
+        const key=String(p.sourceId),available=draftValue(p),changed=Object.prototype.hasOwnProperty.call(inventoryDraft,key);
+        return `<tr>
+          <td><input type="checkbox" class="inventory-row-select" data-id="${key}" aria-label="Chọn ${escapeHTML(p.name)}" ${inventorySelected.has(key)?'checked':''}></td>
+          <td><div class="flex items-center gap-3"><div class="w-14 h-14 shrink-0 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700">${renderImage(p,p.thumbnail||p.image)}</div><div class="min-w-0"><p class="font-bold text-sm leading-snug">${escapeHTML(p.name)}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">ID ${key} · ${escapeHTML(p.subcategory||p.category)}</p></div></div></td>
+          <td class="text-xs font-semibold">${escapeHTML(p.brand||'—')}</td>
+          <td><div class="flex gap-1"><button type="button" data-status="in" data-id="${key}" aria-pressed="${available}" class="manager-status ${available?'in':''}">✓ Còn hàng</button><button type="button" data-status="out" data-id="${key}" aria-pressed="${!available}" class="manager-status ${!available?'out':''}">✕ Hết hàng</button></div></td>
+          <td class="text-xs">${changed?'<span class="text-[#0038FF] dark:text-blue-400 font-bold">Đã sửa</span>':'<span class="text-slate-400">—</span>'}</td>
+        </tr>`;
+      }).join('')||'<tr><td colspan="5" class="py-10 text-center text-slate-500">Không tìm thấy sản phẩm.</td></tr>';
+      el.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{updateDraft(b.dataset.id,b.dataset.status==='in');persistInventoryDraft();renderInventory();});
+      el.querySelectorAll('.inventory-row-select').forEach(box=>box.onchange=()=>{if(box.checked)inventorySelected.add(box.dataset.id);else inventorySelected.delete(box.dataset.id);updateSelectionUI(rows);});
+      const pageEl=document.getElementById('inventory-pagination');
+      pageEl.innerHTML=`<span class="text-xs text-slate-500 dark:text-slate-400">${results.length?start+1:0}–${start+rows.length} / ${results.length}</span><div class="flex items-center gap-2"><button type="button" id="inventory-prev" class="manager-button" ${inventoryPage===1?'disabled':''}>‹ Trước</button><span class="text-xs font-bold">Trang ${inventoryPage} / ${maxPages}</span><button type="button" id="inventory-next" class="manager-button" ${inventoryPage===maxPages?'disabled':''}>Sau ›</button></div>`;
+      document.getElementById('inventory-prev').onclick=()=>{inventoryPage=Math.max(1,inventoryPage-1);renderInventory();};
+      document.getElementById('inventory-next').onclick=()=>{inventoryPage=Math.min(maxPages,inventoryPage+1);renderInventory();};
+      document.getElementById('inventory-select-page').onchange=e=>{rows.forEach(p=>{const key=String(p.sourceId);if(e.target.checked)inventorySelected.add(key);else inventorySelected.delete(key);});renderInventory();};
+      updateSelectionUI(rows);
+    }
+    function createStockExport() {
+      return {version:1,updatedAt:new Date().toISOString(),catalogCount:PRODUCTS.length,stock:{...liveStock,...inventoryDraft}};
+    }
+    function downloadStock() {
+      if(stockSource==='catalog'&&!confirm('Chưa tải được dữ liệu tồn kho đã đăng. Nếu đã có stock.json trên GitHub, hãy tải lại hoặc nhập tệp mới nhất để tránh ghi đè. Bạn vẫn muốn xuất bản nháp này?'))return;
+      const blob=new Blob([JSON.stringify(createStockExport(),null,2)+'\n'],{type:'application/json'});
+      const url=URL.createObjectURL(blob),link=document.createElement('a');
+      link.href=url;link.download='stock.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      showToast('Đã tải stock.json. Hãy tải tệp lên GitHub để đăng thay đổi.');
+    }
+    function inventoryBulk(value) {
+      if(!inventorySelected.size)return;
+      const count=inventorySelected.size;
+      if(!confirm('Đặt '+count+' sản phẩm thành '+(value?'Còn hàng':'Hết hàng')+' trong bản nháp?'))return;
+      for(const key of inventorySelected)updateDraft(key,value);
+      inventorySelected.clear();persistInventoryDraft();renderInventory();
+    }
+    function initInventory() {
+      if(!isInventoryMode)return;
+      document.body.classList.add('inventory-mode');
+      document.getElementById('stock-manager-view').classList.remove('hidden');
+      const back=new URL(location.href);back.searchParams.delete('inventory');back.hash='';
+      document.getElementById('inventory-back').href=back.href;
+      loadInventoryDraft();
+      document.getElementById('inventory-brand').innerHTML='<option value="all">Tất cả thương hiệu</option>'+[...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))].sort().map(b=>`<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join('');
+      const filterChange=()=>{inventoryPage=1;inventorySelected.clear();renderInventory();};
+      document.getElementById('inventory-search').addEventListener('input',filterChange);
+      document.getElementById('inventory-brand').addEventListener('change',filterChange);
+      document.getElementById('inventory-filter').addEventListener('change',filterChange);
+      document.getElementById('inventory-export').onclick=downloadStock;
+      document.getElementById('inventory-refresh').onclick=()=>refreshStock(true);
+      document.getElementById('inventory-import').onclick=()=>document.getElementById('inventory-file').click();
+      document.getElementById('inventory-file').onchange=async e=>{
+        const file=e.target.files[0];if(!file)return;
+        try{
+          const payload=JSON.parse(await file.text());
+          // Import merges into the local draft; it never changes public stock until published.
+          const imported=knownStockMap(payload);
+          for(const [key,value] of Object.entries(imported))updateDraft(key,value);
+          persistInventoryDraft();renderInventory();showToast('Đã nhập stock.json vào bản nháp.');
+        }catch(err){showToast(err.message||'Không thể đọc tệp stock.json.');}finally{e.target.value='';}
+      };
+      document.getElementById('inventory-select-results').onclick=()=>{
+        const list=inventoryResults(),all=list.length>0&&list.every(p=>inventorySelected.has(String(p.sourceId)));
+        list.forEach(p=>{const key=String(p.sourceId);if(all)inventorySelected.delete(key);else inventorySelected.add(key);});renderInventory();
+      };
+      document.getElementById('inventory-bulk-in').onclick=()=>inventoryBulk(true);
+      document.getElementById('inventory-bulk-out').onclick=()=>inventoryBulk(false);
+      document.getElementById('inventory-clear').onclick=()=>{
+        if(!Object.keys(inventoryDraft).length||confirm('Hủy mọi thay đổi chưa đăng trên trình duyệt này?')){
+          inventoryDraft={};inventorySelected.clear();persistInventoryDraft();renderInventory();
+        }
+      };
+      renderInventory();
     }
 
     // Initial Render
@@ -1379,6 +1899,14 @@
     render28Categories();
     renderProducts();
     renderCart();
+    initCampaigns();initFeatured();initInventory();renderStockSource();
+    refreshStock();
+    // The same-origin stock.json is the only source used for published stock overrides.
+    // Refresh while shoppers browse, but avoid replacing an operator's local draft.
+    if(!isInventoryMode){
+      setInterval(()=>{if(!document.hidden)refreshStock();},120000);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStock();});
+    }
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();});
   </script>
 </body>
