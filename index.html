@@ -186,6 +186,50 @@
     @media(max-width:360px){.about-stats-grid{grid-template-columns:1fr;}.about-stat-card{padding:16px 20px;}}
     @media(prefers-reduced-motion:reduce){.about-stat-card,.about-stat-card.about-stat-enter{transition:none;animation:none;transform:none!important;}}
 
+      /* Self-contained assistant styles; compatible with the site's dark mode. */
+    #tn-chat-root{--tc-bg:#fff;--tc-panel:#f4f6fa;--tc-card:#fff;--tc-fg:#17233b;--tc-muted:#64748b;--tc-line:#e0e6ef;--tc-accent:#0038ff;--tc-chip:#f2f5ff;position:fixed;right:24px;bottom:24px;z-index:45;color:var(--tc-fg);font:inherit}
+    .dark #tn-chat-root{--tc-bg:#111722;--tc-panel:#0b1019;--tc-card:#171e2a;--tc-fg:#eaf0fa;--tc-muted:#a2afc3;--tc-line:#293547;--tc-accent:#7e9dff;--tc-chip:#1a2847}
+    #tn-chat-root [hidden]{display:none!important}
+    #tn-chat-root button{cursor:pointer;font:inherit}
+    #tn-chat-root button:focus-visible,#tn-chat-root input:focus-visible,#tn-chat-root a:focus-visible{outline:3px solid #739aff;outline-offset:3px}
+    #tn-chat-launch{display:flex;align-items:center;gap:10px;background:#0038ff;color:white;padding:14px 19px;border:0;border-radius:999px;font-size:14px!important;font-weight:750!important;box-shadow:0 7px 28px #0038ff35;transition:transform .18s,background .18s}
+    #tn-chat-launch:hover{transform:translateY(-2px);background:#002acb}
+    #tn-chat-panel{width:390px;height:min(650px,calc(100dvh - 48px));display:flex;flex-direction:column;background:var(--tc-bg);border-radius:21px;border:1px solid var(--tc-line);overflow:hidden;box-shadow:0 18px 55px #091d463d;animation:tn-chat-in .2s ease-out}
+    @keyframes tn-chat-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .tn-chat-header{display:flex;align-items:center;gap:11px;padding:15px;background:linear-gradient(120deg,#0038ff,#172d8d);color:white;flex-shrink:0}
+    .tn-chat-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#ffffff20;color:white;flex-shrink:0}
+    .tn-chat-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.tn-chat-title strong{font-size:15px;line-height:1.2}.tn-chat-title small{font-size:11px;color:#e0e8ff;display:flex;align-items:center;gap:6px;line-height:1.3}
+    .tn-chat-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c2ffc8}
+    .tn-chat-icon{display:grid;place-items:center;width:33px;height:33px;border:0;border-radius:9px;color:white;background:transparent;flex-shrink:0}.tn-chat-icon:hover{background:#ffffff24}
+    #tn-chat-log{position:relative;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 13px 10px;background:var(--tc-panel);scrollbar-width:thin;display:flex;flex-direction:column;gap:12px}
+    .tn-chat-msg{display:flex;flex-direction:column;align-items:flex-start;gap:7px;flex-shrink:0}.tn-chat-msg.tn-user{align-items:flex-end}
+    .tn-chat-bubble{padding:11px 13px;max-width:94%;white-space:pre-line;overflow-wrap:anywhere;background:var(--tc-card);color:var(--tc-fg);border:1px solid var(--tc-line);border-radius:5px 15px 15px 15px;font-size:13px;line-height:1.56}
+    .tn-user .tn-chat-bubble{background:#0038ff;color:#fff;border-color:#0038ff;border-radius:15px 5px 15px 15px}
+    .tn-chat-products{width:100%;display:grid;gap:7px}
+    .tn-chat-product{width:100%;display:flex;align-items:center;gap:10px;background:var(--tc-card);color:var(--tc-fg);padding:9px;border:1px solid var(--tc-line);border-radius:12px;text-align:left!important;transition:border-color .15s}
+    .tn-chat-product:hover{border-color:var(--tc-accent)}
+    .tn-chat-img{width:65px;height:65px;flex:none;border-radius:8px;background:#fff;overflow:hidden;display:grid;place-items:center}
+    .tn-chat-img img,.tn-chat-img svg{width:100%;height:100%;object-fit:contain}
+    .tn-chat-product-info{flex:1;min-width:0;display:grid;gap:3px}
+    .tn-chat-product-name{font-size:12px;line-height:1.4;font-weight:650;overflow-wrap:anywhere}.tn-chat-product-price{font-size:13px;font-weight:750;color:var(--tc-accent)}
+    .tn-chat-stock{font-size:10.5px;font-weight:600;color:var(--tc-muted)}.tn-chat-stock[data-state="yes"]{color:#087c52}.dark .tn-chat-stock[data-state="yes"]{color:#75d6ae}.tn-chat-stock[data-state="no"]{color:#bc354b}.dark .tn-chat-stock[data-state="no"]{color:#f69bac}
+    .tn-chat-product-note{font-size:10px;line-height:1.35;color:var(--tc-muted)}.tn-chat-chevron{color:var(--tc-muted);font-size:17px;flex-shrink:0}
+    .tn-chat-source{font-size:10px;color:var(--tc-muted);line-height:1.4}
+    #tn-chat-suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 8px;max-height:122px;overflow-y:auto;background:var(--tc-bg);border-top:1px solid var(--tc-line);flex-shrink:0}
+    #tn-chat-suggestions:empty{display:none}
+    .tn-chat-chip{background:var(--tc-chip);border:1px solid var(--tc-line);border-radius:999px;color:var(--tc-accent);padding:6px 10px;font-size:11.5px!important;line-height:1.25;font-weight:650!important;text-align:left}
+    .tn-chat-chip:hover{border-color:var(--tc-accent)}
+    .tn-chat-contact{display:inline-flex;align-items:center;color:var(--tc-accent);font-size:12px;font-weight:700;background:var(--tc-bg);border:1px solid var(--tc-line);border-radius:10px;padding:9px 12px;text-decoration:none}
+    #tn-chat-form{display:flex;gap:7px;padding:8px 11px 4px;align-items:center;background:var(--tc-bg);flex-shrink:0}
+    #tn-chat-input{width:0;flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--tc-line);color:var(--tc-fg);background:var(--tc-panel);font:inherit;font-size:13px;padding:0 10px}
+    #tn-chat-input::placeholder{color:var(--tc-muted)}
+    #tn-chat-send{width:40px;height:40px;display:grid;place-items:center;background:#0038ff;color:white;border:0;border-radius:10px;flex-shrink:0}
+    #tn-chat-send:hover{background:#0029c7}
+    .tn-chat-footer{font-size:10px;color:var(--tc-muted);text-align:center;padding:6px 10px 12px;background:var(--tc-bg);margin:0;flex-shrink:0}
+    .tn-chat-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    @media(max-width:480px){#tn-chat-root{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#tn-chat-panel{width:calc(100vw - 24px);height:min(660px,calc(100dvh - 24px));border-radius:16px}#tn-chat-launch{padding:12px 14px;font-size:12px!important}.tn-chat-footer{padding-bottom:8px}}
+    @media(prefers-reduced-motion:reduce){#tn-chat-launch,.tn-chat-product{transition:none}#tn-chat-panel{animation:none}}
+
   </style>
 
   <!-- Persist Theme Before Paint (Default: Sáng & Xanh) -->
@@ -790,6 +834,30 @@
   <!-- =========================================================
        7. SLIDE-OUT SHOPPING CART DRAWER
        ========================================================= -->
+  <!-- Free, catalog-grounded shopping assistant. No API keys or external chat services. -->
+  <div id="tn-chat-root">
+    <button id="tn-chat-launch" type="button" aria-label="Mở trợ lý phụ tùng" aria-expanded="false" aria-controls="tn-chat-panel">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5H3.5l1.9-4A8.5 8.5 0 1 1 20.5 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12 6.4 1.1 3.2 3.2 1.1-3.2 1.1-1.1 3.2-1.1-3.2-3.2-1.1 3.2-1.1L12 6.4Z" fill="currentColor"/></svg>
+      <span>Trợ lý phụ tùng</span>
+    </button>
+    <section id="tn-chat-panel" hidden aria-label="Trợ lý phụ tùng Thiên Nhẫn">
+      <header class="tn-chat-header">
+        <div class="tn-chat-avatar" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z" fill="currentColor"/></svg></div>
+        <div class="tn-chat-title"><strong>Trợ lý Thiên Nhẫn</strong><small><span class="tn-chat-dot"></span> Tra cứu danh mục sản phẩm</small></div>
+        <button id="tn-chat-reset" class="tn-chat-icon" type="button" title="Cuộc trò chuyện mới" aria-label="Cuộc trò chuyện mới"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 4v8h8"/></svg></button>
+        <button id="tn-chat-close" class="tn-chat-icon" type="button" aria-label="Đóng trợ lý"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div id="tn-chat-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+      <div id="tn-chat-suggestions" aria-label="Gợi ý trả lời nhanh"></div>
+      <form id="tn-chat-form">
+        <label class="tn-chat-visually-hidden" for="tn-chat-input">Nhập câu hỏi</label>
+        <input id="tn-chat-input" maxlength="300" autocomplete="off" placeholder="Ví dụ: dây curoa Vision K44…" type="text">
+        <button id="tn-chat-send" type="submit" aria-label="Gửi câu hỏi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button>
+      </form>
+      <footer class="tn-chat-footer">Tra cứu tự động · Xác nhận đúng đời xe trước khi mua.</footer>
+    </section>
+  </div>
+
   <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[2px]"></div>
   <aside
     id="cart-drawer"
@@ -1744,7 +1812,7 @@
           if(p){renderDetail(p);state.detailQty=qty;document.getElementById('detail-quantity').textContent=qty;setDetailTab(tab);}
         }
       }
-      renderStockSource();return changed;
+      renderStockSource();refreshChatStock();return changed;
     }
     async function refreshStock() {
       if(stockFetchBusy||typeof location==='undefined'||location.protocol==='file:')return;
@@ -1820,12 +1888,306 @@
       observer.observe(grid);
     }
 
+    // Catalog assistant: deterministic Vietnamese intent matching. All facts come from PRODUCTS
+    // and the same live stock state as the storefront. No model, network calls or API keys.
+    const chatNormalize = s => norm(s).replace(/\bd\s*\.\s*i\s*\.\s*d\b/g,'did').replace(/\bf\s*\.\s*c\s*\.\s*c\b/g,'fcc').replace(/×/g,'x');
+    const chatEscapeRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const chatWord=(text,word)=>new RegExp('(?:^|[^a-z0-9])'+chatEscapeRe(word)+'(?=$|[^a-z0-9])','i').test(text);
+    const chatHas=(text,words)=>words.some(w=>chatWord(text,w));
+    const chatParts=[
+      {name:'Nhông sên dĩa',aliases:['nhong sen dia','nhong xich dia','nhong sen','sen nhong dia','sen nhonh dia','nhong sen dia','sen xich','nhong','dia xich','sen did','chain kit','chain','sen'],cat:/nhong sen dia/},
+      {name:'Sên cam',aliases:['sen cam','xich cam','timing chain'],cat:/sen cam/},
+      {name:'Bạc đạn',aliases:['bac dan','vong bi','bearing'],cat:/bac dan/},
+      {name:'Dây curoa',aliases:['day curoa','day cu roa','curoa','cu roa','day dai','drive belt','belt'],cat:/day curoa/},
+      {name:'Bi nồi',aliases:['bi noi','con lan','roller weight','roller'],cat:/bi noi/},
+      {name:'Ắc nồi',aliases:['ac noi','ong ac noi'],cat:/ac noi/},
+      {name:'Nồi xe / ly hợp',aliases:['noi xe','noi ga','noi so','ly hop','la bo','bo ba cang','bo noi','chuong noi','clutch','noi'],cat:/noi xe|noi tang toc/},
+      {name:'Lốp xe',aliases:['lop xe','vo xe','lop','vo','sam xe','sam','tire','tyre'],cat:/lop xe/},
+      {name:'Bóng đèn',aliases:['bong den','den pha','den led','bong pha','bong','den','headlight','bulb'],cat:/bong den/},
+      {name:'Phuộc',aliases:['phuoc','giam xoc','shock absorber','suspension'],cat:/phuoc/},
+      {name:'Còi xe',aliases:['coi xe','ken xe','coi','horn'],cat:/coi xe/},
+      {name:'Bugi',aliases:['bugi','bu gi','spark plug'],cat:/bugi/},
+      {name:'Bố thắng',aliases:['bo thang','ma phanh','bo phanh','brake pad','thang'],cat:/bo thang/},
+      {name:'Lọc gió',aliases:['loc gio','air filter'],cat:/loc gio/},
+      {name:'Vành / căm',aliases:['vanh','mam','cam xe','nan hoa','rim'],cat:/vanh/},
+      {name:'Trợ lực tay lái',aliases:['tro luc tay lai','tro luc','steering damper'],cat:/tro luc/},
+      {name:'Hộp sên',aliases:['hop sen','hop xich'],cat:/hop sen/},
+      {name:'Nhớt / nước mát',aliases:['nhot','dau may','nuoc mat','coolant','engine oil'],cat:/nhot|nuoc mat/}
+    ];
+    const chatBikes=[
+      ['Vision','vision','vision110'],['Air Blade','air blade','airblade','ab','ab110','ab125','ab150','ab160'],['Lead','lead','lead110','lead125'],['SH Mode','sh mode','shmode'],['SH','sh','shvn','sh y','sh nhap','sh125','sh150','sh160','sh300','sh350'],['PCX','pcx'],['Vario','vario'],['Click','click'],['Scoopy','scoopy'],['Wave','wave','wave rs','wave rsx','rsx'],['Dream','dream'],['Future','future','future neo','future fi'],['Blade','blade'],['Winner X','winner x','winnerx'],['Winner','winner','winner150'],['Sonic','sonic'],['Cub','cub','super cub'],['MSX','msx'],['PG1','pg1','pg 1'],['Exciter','exciter','exiter','exciter135','exciter150','exciter155','exciter 135','exciter 150','exciter 155'],['Sirius','sirius'],['Jupiter','jupiter'],['Janus','janus'],['Grande','grande'],['FreeGo','freego','free go'],['NVX','nvx','aerox'],['Nouvo','nouvo'],['FZ','fz','fz150i'],['R15','r15'],['Raider','raider'],['Satria','satria'],['Viva','viva'],['Axelo','axelo'],['Smash','smash'],['GSX','gsx'],['Vespa','vespa'],['Liberty','liberty'],['Piaggio','piaggio'],['Attila','attila'],['Spacy','spacy'],['Dylan','dylan'],['Rebel','rebel'],['CBR','cbr','cbr150r','cbr250r','cbr500r'],['CB650R','cb650r'],['Ninja','ninja'],['Z900','z900'],['MT-15','mt-15','mt15'],['MT-03','mt-03','mt03'],['BMW','bmw'],['KTM','ktm'],['Triumph','triumph'],['Ducati','ducati'],['Harley-Davidson','harley-davidson','harley']
+    ];
+    const chatMakers=[['Honda','honda'],['Yamaha','yamaha'],['Suzuki','suzuki'],['SYM','sym'],['Kawasaki','kawasaki'],['VinFast','vinfast','vin fast']];
+    const chatLocations=[
+      {name:'Láp',aliases:['lap','hop so','truyen dong cuoi'],part:'Bạc đạn'},
+      {name:'Dên',aliases:['den','truc khuyu','truc den'],part:'Bạc đạn'},
+      {name:'Cam',aliases:['truc cam','cam','cam lon','cam nho'],part:'Bạc đạn'},
+      {name:'Bánh xe',aliases:['banh xe','banh truoc','banh sau','banh','moay o'],part:'Bạc đạn'},
+      {name:'Puly / nồi',aliases:['puly','pu ly','noi truoc','noi sau','puli'],part:'Bạc đạn'},
+      {name:'Gắp',aliases:['gap','cang sau'],part:'Bạc đạn'}
+    ];
+    const chatBrandNames=[...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))];
+    const chatNewContext=()=>({part:null,vehicle:null,maker:null,brand:null,location:null,code:null,year:null,generation:null,displacement:null,budget:null,stockOnly:false,sort:null,confirmedModel:false});
+    let chatContext=chatNewContext(),chatIndex=null,chatLastResults=[],chatResultOffset=0,chatStarted=false;
+    const chatStartChips=['Tìm theo dòng xe','Tìm theo mã phụ tùng','Kiểm tra giá và tồn kho','Sản phẩm bán chạy','Đánh giá cao','Tư vấn viên'];
+    const chatPartChips=['Nhông sên dĩa','Bạc đạn','Dây curoa','Bi nồi','Bóng đèn','Lốp xe','Phuộc','Nồi xe / ly hợp'];
+    const chatBikeChips=['Honda Vision','Honda Air Blade','Honda Lead','Honda SH','Yamaha Exciter','Yamaha PG1','Honda Winner','Nhập dòng xe khác'];
+    const chatLocChips=['Bạc đạn láp','Bạc đạn dên','Bạc đạn cam','Bạc đạn bánh xe','Bạc đạn puly','Không rõ vị trí'];
+    const chatEndChips=['Chỉ còn hàng','Giá thấp nhất','Đánh giá cao','Xem thêm kết quả','Tìm sản phẩm khác','Tư vấn viên'];
+    function chatResultChips(more){return chatEndChips.filter(x=>x!=='Xem thêm kết quả'||more).map(x=>x==='Chỉ còn hàng'&&chatContext.stockOnly?'Tất cả tình trạng':x);}
+    function chatFindPart(t){
+      const all=chatParts.flatMap(p=>p.aliases.map(a=>({p,a}))).sort((a,b)=>b.a.length-a.a.length);
+      // "bạc đạn dên" must not be mistaken for "đèn"; "bi nồi" must beat generic "nồi".
+      const hit=all.find(x=>chatWord(t,x.a));return hit?hit.p:null;
+    }
+    function chatFindBike(t){
+      const all=chatBikes.flatMap(b=>b.slice(1).map(a=>({b,a}))).sort((a,b)=>b.a.length-a.a.length);
+      const found=all.find(x=>chatWord(t,x.a));return found?found.b:null;
+    }
+    function chatFindCode(t){
+      // Tire size, dimensional code, product code, bearing number. Skip years, vehicle capacities and model identifiers.
+      const size=t.match(/(?:^|[^0-9])(\d{2,3})\s*[/\-]\s*(\d{2,3})\s*(?:-\s*)?(zr|r|-)?\s*(\d{2})(?=$|\D)/);
+      if(size)return size[1]+'/'+size[2]+(size[3]&&size[3]!=='-'?size[3]:'-')+size[4];
+      const dimensions=t.match(/\b\d{2,3}\s*x\s*\d{2,3}\s*x\s*\d{1,3}\b/);if(dimensions)return dimensions[0].replace(/\s/g,'');
+      const tokens=t.match(/[a-z0-9][a-z0-9#./-]*/g)||[];
+      for(const raw of tokens){
+        const token=raw.replace(/[.,/]+$/,'');
+        if(/^(19|20)\d{2}$/.test(token)||/^\d+(k|tr|cc|cm|mm|w|v|g|d)$/.test(token)||/^(?:pg1|r15|mt-?\d+|z900|cb\d+[a-z]*|cbr\d+[a-z]*|f[zx]\d+[a-z]*|hs1|h4|h7|h1|h11|h8|h9|t10)$/.test(token)&&chatFindBike(token))continue;
+        if(/^(?:k[a-z0-9]{2}|ko[a-z0-9])$/.test(token))continue;
+        if(/^(?:\d{4,}|\d{3,}[a-z][a-z0-9#./-]*|[a-z]{1,6}[-]?\d{2,}[a-z0-9#./-]*|\d{2,}\/\d{2,}[a-z0-9#.-]*|h[14789]|hs1|h11|t10|h[0-9]{4})$/.test(token)) return token;
+      }
+      return null;
+    }
+    function chatCleanDescription(html){
+      // Only plain text is used; no HTML or links from descriptions are injected into the chat.
+      return chatNormalize(String(html||'').replace(/<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)>/gi,' ').replace(/<\/?(?:p|div|li|tr|br|ul|ol|table|h[1-6])\b[^>]*>/gi,'\n').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/&amp;/gi,'&').replace(/&[a-z#0-9]+;/gi,' '));
+    }
+    function chatBuildIndex(){
+      if(chatIndex)return chatIndex;
+      chatIndex=PRODUCTS.map(p=>{
+        const descRaw=String(p.description||'').replace(/<\/?(?:p|div|li|tr|br|ul|ol|table|h[1-6])\b[^>]*>/gi,'\n');
+        return {p,title:chatNormalize(p.name),tags:chatNormalize((p.tags||[]).join(' ')),cat:chatNormalize(p.category+' '+p.subcategory),descLines:descRaw.split(/\n|;|[✓•]/).map(chatCleanDescription).filter(x=>x.length>2&&x.length<1200)};
+      });return chatIndex;
+    }
+    function chatCodeMatch(s,code){
+      const compact=s.replace(/\s*([/x-])\s*/g,'$1'),c=code.replace(/\s/g,'');
+      if(chatWord(compact,c))return true;
+      const tire=c.match(/^(\d{2,3})\/(\d{2,3})(zr|r|-)(\d{2})$/);
+      if(tire){
+        // The original catalog uses both 120/70-17 and 120-70ZR17.
+        // A generic size query finds that dimension only, not a construction guarantee.
+        const separator=tire[3]==='-'?'(?:-|zr|r)':tire[3];
+        return new RegExp('(?:^|[^0-9])'+tire[1]+'[/\\-]'+tire[2]+separator+tire[4]+'(?=$|[^0-9])','i').test(compact);
+      }
+      // A bare four-digit bearing number means a family, not a claim that variants interchange.
+      if(/^\d{4}$/.test(c))return new RegExp('(?:^|[^a-z0-9])'+c+'(?=$|[^0-9])').test(compact);
+      return false;
+    }
+    function chatVehicleMatch(t,v){
+      if(!v)return true;
+      if(v[0]==='SH')return chatHas(t,v.slice(1))&&!chatHas(t,['sh mode','shmode']);
+      if(v[0]==='Winner')return chatHas(t,v.slice(1)); // Winner family; variant is separately checked.
+      return chatHas(t,v.slice(1));
+    }
+    function chatFilter(c){
+      const found=[];
+      for(const row of chatBuildIndex()){
+        const p=row.p, titleTags=row.title+' '+row.tags, primary=titleTags+' '+row.cat;
+        if(c.brand&&p.brand!==c.brand)continue;
+        if(c.part&&!c.part.cat.test(row.cat))continue;
+        if(c.code&&!chatCodeMatch(titleTags,c.code))continue;
+        if(c.stockOnly&&!p.inStock)continue;
+        if(c.budget!==null&&(p.price===null||p.price<=0||p.price>c.budget))continue;
+        let score=0, evidence=c.code?'Mã xuất hiện trong tên / thẻ sản phẩm':'Khớp danh mục hoặc thương hiệu';
+        // Never infer compatibility from product.vehicles alone. Require the actual name,
+        // tag, or a nearby description line naming this model.
+        const relevantLines=row.descLines.filter(line=>(!c.vehicle||chatVehicleMatch(line,c.vehicle))&&(!c.maker||c.vehicle||chatHas(line,c.maker.slice(1))));
+        if(c.vehicle){
+          if(chatVehicleMatch(row.title,c.vehicle)){score+=35;evidence='Dòng xe có trong tên sản phẩm';}
+          else if(chatVehicleMatch(row.tags,c.vehicle)){score+=24;evidence='Dòng xe có trong thẻ catalog';}
+          else if(relevantLines.length){score+=13;evidence='Dòng xe được nhắc trong mô tả';}
+          else continue;
+        }else if(c.maker){
+          if(!chatHas(primary,c.maker.slice(1))&&!relevantLines.length)continue;
+          score+=chatHas(primary,c.maker.slice(1))?15:5;
+        }
+        const details=[c.location?c.location.aliases:null,c.year?[c.year]:null,c.generation?[c.generation]:null,c.displacement?[c.displacement]:null].filter(Boolean);
+        // Require the model and requested details in the same catalog field/description line,
+        // not merely numbers or details elsewhere in an unrelated description.
+        for(const words of details){
+          const detailMatches=t=>chatHas(t,words)||(c.displacement&&words.length===1&&words[0]===c.displacement&&new RegExp('(?:sh|ab|vision|lead|exciter|winner|vario|click|pcx)'+c.displacement+'(?=$|[^0-9])').test(t));
+          const strong=(!c.vehicle||chatVehicleMatch(row.title,c.vehicle))&&detailMatches(row.title);
+          const tagmatch=(!c.vehicle||chatVehicleMatch(row.tags,c.vehicle))&&detailMatches(row.tags);
+          const descmatch=relevantLines.some(detailMatches);
+          if(!strong&&!tagmatch&&!descmatch){score=-100;break;}
+          score+=strong?12:tagmatch?8:4;
+          if(!strong&&!tagmatch)evidence='Dòng xe / chi tiết được nhắc trong mô tả';
+        }
+        if(score<0)continue;
+        if(c.code)score+=chatWord(titleTags,c.code)?40:29;
+        if(p.inStock)score+=1;
+        found.push({p,score,evidence});
+      }
+      return found.sort((a,b)=>{
+        if(c.sort==='price'){const price=x=>x.p.price>0?x.p.price:Infinity;const d=price(a)-price(b);if(!Number.isNaN(d)&&d!==0)return d;}
+        if(c.sort==='popular')return compareSales(a.p,b.p);
+        if(c.sort==='reviews')return compareReviews(a.p,b.p);
+        return b.score-a.score||compareSales(a.p,b.p);
+      });
+    }
+    function chatContextLabel(c){
+      return [c.part?.name,c.brand,c.vehicle?.[0]||c.maker?.[0],c.location?.name,c.code?.toUpperCase(),c.generation?.toUpperCase(),c.year,c.displacement?c.displacement+'cc':null,c.budget!==null?'tối đa '+fmtVND(c.budget):null,c.stockOnly?'còn hàng':null].filter(Boolean).join(' · ');
+    }
+    function chatAnswer(input){
+      const t=chatNormalize(input),c=chatContext;
+      const reply=(text,chips=[],results=[],contact=false)=>({text,chips,results,contact});
+      if(chatHas(t,['tu van vien','lien he','hotline','so dien thoai','zalo','nhan vien','nguoi that']))return reply('Bạn có thể gọi hoặc nhắn Zalo cho Thiên Nhẫn qua 094 3333 427. Nhân viên sẽ giúp đối chiếu mã phụ tùng, đời xe và tình trạng hàng.',['Tìm sản phẩm khác'],[],true);
+      if(chatHas(t,['tim san pham khac','tim moi','bat dau lai','cuoc tro chuyen moi'])){
+        chatContext=chatNewContext();chatLastResults=[];return reply('Bạn muốn tìm phụ tùng nào? Hãy chọn một cách tra cứu hoặc nhập tên/mã sản phẩm.',chatStartChips);
+      }
+      if(t==='tim theo dong xe'){chatContext=chatNewContext();return reply('Bạn đang đi xe gì? Bạn có thể chọn dòng xe hoặc nhập tên xe và đời xe.',chatBikeChips);}
+      if(t==='nhap dong xe khac')return reply('Hãy nhập tên và đời xe, ví dụ “Honda Vision 2020” hoặc “Yamaha Exciter 150”.');
+      if(t==='tim theo ma phu tung'||t==='kiem tra gia va ton kho'){chatContext=chatNewContext();return reply('Nhập mã hoặc tên phụ tùng để tra cứu giá và tồn kho, ví dụ “NTN 6201” hoặc “DID PG1”.',['NTN 6201','DID PG1','OSRAM HS1']);}
+      if(t==='xem them ket qua'){
+        if(!chatLastResults.length||chatResultOffset>=chatLastResults.length)return reply('Bạn đã xem hết kết quả hiện tại.', ['Tìm sản phẩm khác','Tư vấn viên']);
+        if(c.stockOnly)chatLastResults=chatLastResults.filter(x=>x.p.inStock);
+        if(chatResultOffset>=chatLastResults.length)return reply('Các kết quả còn lại không còn phù hợp với bộ lọc tồn kho. Bạn có thể tra cứu lại.',chatResultChips(false));
+        const items=chatLastResults.slice(chatResultOffset,chatResultOffset+4);chatResultOffset+=items.length;
+        return reply('Kết quả '+(chatResultOffset-items.length+1)+'–'+chatResultOffset+' trên '+chatLastResults.length+'.',chatResultChips(chatResultOffset<chatLastResults.length),items);
+      }
+      if(chatHas(t,['xin chao','chao ban','hello','hi'])&&t.split(' ').length<=4)return reply('Chào bạn! Mình có thể giúp tìm sản phẩm theo xe, mã phụ tùng, thương hiệu, giá và tồn kho.',chatStartChips);
+      if(chatHas(t,['cam on','thank you','thanks'])&&t.split(' ').length<=5)return reply('Rất vui được hỗ trợ bạn! Bạn có muốn tìm thêm phụ tùng không?',['Tìm sản phẩm khác','Tư vấn viên']);
+      if(chatHas(t,['san pham nay','cai nay','mat hang nay','sp nay'])&&state.detail){
+        const p=PRODUCT_BY_ID.get(state.detail);
+        if(p)return reply('Đây là sản phẩm bạn đang xem. Giá và tình trạng hàng lấy từ website. Để kiểm tra lắp vừa xe, hãy cho mình biết mẫu xe, đời xe và mã phụ tùng đang dùng.', ['Tìm sản phẩm khác','Tư vấn viên'],[{p,evidence:'Sản phẩm đang xem'}]);
+      }
+      let part=chatFindPart(t),bike=chatFindBike(t),maker=chatMakers.find(x=>chatHas(t,x.slice(1)))||null;
+      const brand=chatBrandNames.find(b=>chatWord(t,chatNormalize(b)))||null;
+      const budgetMatch=t.match(/(?:duoi|toi da|khong qua|ngan sach|tam|under)\s*(\d+(?:[.,]\d+)*)\s*(nghin|ngan|k|trieu|tr|m|dong|vnd|d)?\b/);
+      const code=chatFindCode(budgetMatch?t.replace(budgetMatch[0],' '):t);
+      const year=t.match(/\b(?:19|20)\d{2}\b/)?.[0]||null;
+      const generation=t.match(/\b(?:k[a-z0-9]{2}|ko[a-z0-9])\b/)?.[0]||null;
+      const capacityPattern=/(?:\b|(?<=sh|ab|vision|lead|exciter|winner|vario|click|pcx))(50|100|110|115|125|135|150|155|160|175|200|250|300|350|400|500|600|650|700|750|800|900|1000|1100)(?:\s*cc)?\b/;
+      const displacement=t.match(capacityPattern)?.[1]||null;
+      const budget=budgetMatch?Math.round(Number(/^(?:\d{1,3}[.,])+\d{3}$/.test(budgetMatch[1])?budgetMatch[1].replace(/[.,]/g,''):budgetMatch[1].replace(',','.'))*(/^(k|nghin|ngan)$/.test(budgetMatch[2])?1000:/^(trieu|tr|m)$/.test(budgetMatch[2])?1000000:1)):null;
+      const hasLoc=chatHas(t,['bac dan','vong bi','bearing'])||c.part?.name==='Bạc đạn';
+      let loc=hasLoc?chatLocations.find(x=>chatHas(t,x.aliases)):null;
+      if(loc){part=chatParts.find(x=>x.name==='Bạc đạn');}
+      const popular=chatHas(t,['ban chay','best seller','pho bien']),reviews=chatHas(t,['danh gia cao','best reviewed','nhieu danh gia']);
+      const cheap=chatHas(t,['gia thap nhat','re nhat','sap xep gia','cheapest']);
+      const stockOnly=chatHas(t,['chi con hang','chi hien con hang','dang con hang']);
+      const clearStock=chatHas(t,['tat ca tinh trang','ca het hang']);
+      const removeYear=t==='xem khong loc doi xe',noLoc=t==='khong ro vi tri';
+      const genericSearch=chatHas(t,['gia','ton kho','con hang','het hang','bao nhieu','tim','mua','co khong','co loai nao','xem','goi y','price','stock','fit']);
+      if(chatHas(t,['lap vua','tuong thich','lap duoc','dung duoc','co dung','phu hop','thay the'])&&!bike&&state.detail&&!part&&!code&&!c.vehicle){
+        return reply('Để kiểm tra tương thích, cần tên xe, đời xe và vị trí lắp hoặc mã phụ tùng gốc. Bạn đi xe gì?',chatBikeChips);
+      }
+      // New explicit vehicle / part replaces obsolete constraints; short follow-up replies inherit context.
+      const newBike=bike&&c.vehicle&&bike[0]!==c.vehicle[0],newPart=part&&c.part&&part.name!==c.part.name;
+      if(newBike){c.code=null;c.year=null;c.generation=null;c.displacement=null;c.confirmedModel=false;c.maker=null;}
+      if(bike&&displacement&&c.displacement&&displacement!==c.displacement){c.year=null;c.generation=null;c.confirmedModel=false;}
+      if(newPart){c.code=null;c.location=null;c.brand=null;c.budget=null;c.sort=null;}
+      if(brand&&c.brand&&brand!==c.brand)c.code=null;
+      if(code&&code!==c.code&&!part&&!bike){c.part=null;c.vehicle=null;c.maker=null;c.location=null;c.year=null;c.generation=null;c.displacement=null;if(!brand)c.brand=null;}
+      if(bike)c.vehicle=bike;if(maker)c.maker=maker;if(part)c.part=part;if(brand)c.brand=brand;if(loc)c.location=loc;if(code)c.code=code;
+      if(year){c.year=year;c.confirmedModel=true;}if(generation){c.generation=generation;c.confirmedModel=true;}
+      if(displacement&&!code&&!budgetMatch&&(bike||c.vehicle))c.displacement=displacement;
+      if(budget!==null&&budget>0)c.budget=budget;
+      if(stockOnly)c.stockOnly=true;if(clearStock)c.stockOnly=false;
+      if(popular)c.sort='popular';if(reviews)c.sort='reviews';if(cheap)c.sort='price';
+      if(removeYear){c.year=null;c.generation=null;c.confirmedModel=true;}
+      if(noLoc)c.location=null;
+      const hasNew=part||bike||maker||brand||code||year||generation||budget!==null||popular||reviews||cheap||stockOnly||clearStock||loc||removeYear||noLoc;
+      // Unrecognized new vehicle must not lead to generic products falsely labeled as compatible.
+      if(!bike&&!maker&&/\b(?:cho xe|xe cua toi|xe cua minh)\s+[a-z0-9]/.test(t)&&!code){
+        return reply('Mình chưa nhận diện được chính xác dòng xe trong câu hỏi. Bạn nhập tên mẫu xe, đời xe hoặc mã phụ tùng gốc nhé. Mình không muốn gợi ý sai phụ tùng.',chatBikeChips.concat(['Tư vấn viên']));
+      }
+      if(!hasNew&&!genericSearch)return reply('Mình chuyên tra cứu sản phẩm trong danh mục của Thiên Nhẫn. Nhập tên xe + loại phụ tùng, mã sản phẩm, hoặc thương hiệu để mình tìm chính xác hơn.',chatStartChips);
+      if(!c.part&&!c.code&&(c.vehicle||c.maker)&&!c.brand&&!c.sort)return reply('Bạn muốn tìm loại phụ tùng nào cho '+(c.vehicle?.[0]||c.maker[0])+'?',chatPartChips);
+      if(c.part?.name==='Bạc đạn'&&c.vehicle&&!c.location&&!c.code&&!noLoc&&!removeYear&&!stockOnly&&!cheap){
+        return reply('Bạc đạn trên '+c.vehicle[0]+' có nhiều vị trí lắp. Bạn cần bạc đạn vị trí nào? Nếu biết mã bạc đạn, bạn có thể nhập mã trực tiếp.',chatLocChips);
+      }
+      if(!c.part&&!c.vehicle&&!c.code&&!c.brand&&!c.maker&&!c.sort)return reply('Bạn muốn tra cứu sản phẩm nào? Nhập tên, mã hoặc thương hiệu để mình tìm.',chatStartChips);
+      if(c.vehicle&&c.part&&!c.year&&!c.generation&&!c.confirmedModel&&!c.code&&!noLoc&&!stockOnly&&!cheap){
+        c.confirmedModel=true;
+        return reply('Bạn cho mình biết đời xe hoặc mã dòng xe '+c.vehicle[0]+' nhé (ví dụ năm sản xuất hoặc mã trên phụ tùng). Nếu không rõ, mình có thể hiển thị các sản phẩm được catalog nhắc đến, nhưng chưa xác nhận lắp vừa.',['Xem không lọc đời xe','Tư vấn viên']);
+      }
+      const results=chatFilter(c);
+      chatLastResults=results;chatResultOffset=Math.min(4,results.length);
+      const label=chatContextLabel(c);
+      if(!results.length){
+        const chips=[];if(c.year||c.generation)chips.push('Xem không lọc đời xe');if(c.stockOnly)chips.push('Tất cả tình trạng');chips.push('Tìm sản phẩm khác','Tư vấn viên');
+        return reply('Mình chưa tìm thấy sản phẩm có thông tin khớp đầy đủ'+(label?' với '+label:'')+'. Điều này không có nghĩa là Thiên Nhẫn không có hàng; catalog có thể chưa ghi rõ ứng dụng. Bạn gửi mã phụ tùng gốc hoặc liên hệ tư vấn để tránh chọn sai.',chips,[],true);
+      }
+      const conditional=c.vehicle||c.maker||c.code||c.year||c.generation||c.location;
+      let msg=(c.sort==='popular'?'Sản phẩm theo thứ tự bán chạy':c.sort==='reviews'?'Sản phẩm theo đánh giá':c.sort==='price'?'Sản phẩm theo giá tăng dần':'Tìm thấy '+results.length+' sản phẩm trong catalog')+(label?' cho '+label:'')+'.';
+      if(results.length>4)msg+=' Hiển thị '+chatResultOffset+' kết quả đầu.';
+      if(conditional)msg+=' Đây là kết quả tra cứu, không phải xác nhận lắp vừa. Hãy đối chiếu mã gốc và đời xe trước khi mua.';
+      return reply(msg,chatResultChips(results.length>4),results.slice(0,4));
+    }
+    function chatStockLabel(p){return stockSource==='published'?(p.inStock?(p.backorder?'Có thể đặt trước':'Còn hàng'):'Hết hàng'):(p.inStock?'Còn hàng (tham khảo)':'Hết hàng (tham khảo)');}
+    function refreshChatStock(){
+      for(const el of document.querySelectorAll('[data-tn-chat-stock]')){
+        const p=PRODUCT_BY_ID.get(el.dataset.tnChatStock);if(!p)continue;
+        el.textContent=chatStockLabel(p);el.dataset.state=p.inStock?'yes':'no';
+      }
+      for(const el of document.querySelectorAll('.tn-chat-source'))el.textContent=stockStatusText();
+    }
+    function chatSetChips(chips){
+      const host=document.getElementById('tn-chat-suggestions');host.replaceChildren();
+      for(const label of chips){const b=document.createElement('button');b.type='button';b.className='tn-chat-chip';b.textContent=label;b.addEventListener('click',()=>chatSend(label));host.append(b);}
+    }
+    function chatAddMessage(text,fromUser=false,results=[],contact=false){
+      const log=document.getElementById('tn-chat-log'),wrap=document.createElement('div');wrap.className='tn-chat-msg'+(fromUser?' tn-user':'');
+      const bubble=document.createElement('div');bubble.className='tn-chat-bubble';bubble.textContent=text;wrap.append(bubble);
+      if(results.length){
+        const products=document.createElement('div');products.className='tn-chat-products';
+        for(const result of results){
+          const p=result.p,button=document.createElement('button');button.type='button';button.className='tn-chat-product';
+          button.setAttribute('aria-label','Xem sản phẩm '+p.name);
+          // Catalog photo renderer escapes URL and alt and falls back to an illustration.
+          button.innerHTML='<span class="tn-chat-img">'+renderImage(p,p.thumbnail||p.image,'w-full h-full object-contain')+'</span><span class="tn-chat-product-info"><span class="tn-chat-product-name">'+escapeHTML(p.name)+'</span><span class="tn-chat-product-price">'+escapeHTML(p.price>0?fmtVND(p.price):'Liên hệ')+'</span><span class="tn-chat-stock" data-tn-chat-stock="'+escapeHTML(p.id)+'" data-state="'+(p.inStock?'yes':'no')+'">'+escapeHTML(chatStockLabel(p))+'</span><span class="tn-chat-product-note">'+escapeHTML(result.evidence)+(p.reviewCount>0?' · ★ '+escapeHTML(String(p.rating))+' ('+escapeHTML(String(p.reviewCount))+' đánh giá)':'')+'</span></span><span class="tn-chat-chevron" aria-hidden="true">›</span>';
+          button.addEventListener('click',()=>{chatToggle(false);openProduct(p.id);});products.append(button);
+        }
+        wrap.append(products);const source=document.createElement('div');source.className='tn-chat-source';source.textContent=stockStatusText();wrap.append(source);
+      }
+      if(contact){const a=document.createElement('a');a.className='tn-chat-contact';a.href='tel:0943333427';a.textContent='Gọi tư vấn · 094 3333 427';wrap.append(a);}
+      log.append(wrap);
+      // Keep the start of multi-card replies visible; short replies scroll into view.
+      requestAnimationFrame(()=>{log.scrollTop=Math.max(0,wrap.offsetTop-12);});
+    }
+    function chatReset(){
+      chatStarted=true;chatContext=chatNewContext();chatLastResults=[];chatResultOffset=0;
+      document.getElementById('tn-chat-log').replaceChildren();
+      chatAddMessage('Xin chào! Mình là trợ lý tra cứu của Thiên Nhẫn. Bạn đang tìm phụ tùng nào? Mình có thể tìm trong '+PRODUCTS.length.toLocaleString('vi-VN')+' sản phẩm theo tên xe, mã phụ tùng, thương hiệu, giá và tình trạng hàng.');
+      chatSetChips(chatStartChips);
+    }
+    function chatSend(value){
+      const input=document.getElementById('tn-chat-input'),query=String(value??input.value).trim().slice(0,300);if(!query)return;
+      input.value='';chatAddMessage(query,true);
+      try{const r=chatAnswer(query);chatAddMessage(r.text,false,r.results,r.contact);chatSetChips(r.chips);}
+      catch(e){console.warn('Catalog assistant:',e);chatAddMessage('Mình chưa thể tra cứu câu hỏi này. Bạn hãy thử nhập mã sản phẩm hoặc liên hệ Thiên Nhẫn.',false,[],true);chatSetChips(chatStartChips);}
+    }
+    function chatToggle(open){
+      const panel=document.getElementById('tn-chat-panel'),launch=document.getElementById('tn-chat-launch');
+      panel.hidden=!open;launch.hidden=!!open;launch.setAttribute('aria-expanded',String(!!open));
+      if(open){if(!chatStarted)chatReset();refreshChatStock();document.getElementById('tn-chat-input').focus();}
+      else launch.focus();
+    }
+    function initCatalogChat(){
+      document.getElementById('tn-chat-launch').addEventListener('click',()=>chatToggle(true));
+      document.getElementById('tn-chat-close').addEventListener('click',()=>chatToggle(false));
+      document.getElementById('tn-chat-reset').addEventListener('click',chatReset);
+      document.getElementById('tn-chat-form').addEventListener('submit',e=>{e.preventDefault();chatSend();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('tn-chat-panel').hidden)chatToggle(false);});
+    }
+
     // Initial Render
     renderBrandStrip();
     render28Categories();
     renderProducts();
     renderCart();
-    initCampaigns();initFeatured();renderStockSource();initAboutCounters();
+    initCampaigns();initFeatured();renderStockSource();initAboutCounters();initCatalogChat();
     if(typeof location!=='undefined'&&location.hash==='#gioi-thieu')showAboutPage(null,false);
     window.addEventListener('popstate',()=>{
       if(location.hash==='#gioi-thieu')showAboutPage(null,false);
