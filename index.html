@@ -225,6 +225,10 @@
     #tn-chat-input::placeholder{color:var(--tc-muted)}
     #tn-chat-send{width:40px;height:40px;display:grid;place-items:center;background:#0038ff;color:white;border:0;border-radius:10px;flex-shrink:0}
     #tn-chat-send:hover{background:#0029c7}
+    #tn-chat-send:disabled,#tn-chat-input:disabled,.tn-chat-chip:disabled{opacity:.58;cursor:not-allowed}
+    .tn-chat-thinking .tn-chat-bubble{color:var(--tc-muted);font-style:italic;animation:tn-chat-pulse 1.4s ease-in-out infinite}
+    @keyframes tn-chat-pulse{50%{opacity:.55}}
+    @media(prefers-reduced-motion:reduce){.tn-chat-thinking .tn-chat-bubble{animation:none}}
     .tn-chat-footer{font-size:10px;color:var(--tc-muted);text-align:center;padding:6px 10px 12px;background:var(--tc-bg);margin:0;flex-shrink:0}
     .tn-chat-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
     @media(max-width:480px){#tn-chat-root{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#tn-chat-panel{width:calc(100vw - 24px);height:min(660px,calc(100vh - 24px));height:min(660px,calc(100dvh - 24px));border-radius:16px}#tn-chat-launch{padding:12px 14px;font-size:12px!important}.tn-chat-footer{padding-bottom:8px}}
@@ -843,7 +847,7 @@
     <section id="tn-chat-panel" hidden aria-label="Trợ lý phụ tùng Thiên Nhẫn">
       <header class="tn-chat-header">
         <div class="tn-chat-avatar" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z" fill="currentColor"/></svg></div>
-        <div class="tn-chat-title"><strong>Trợ lý Thiên Nhẫn</strong><small><span class="tn-chat-dot"></span> Tra cứu danh mục sản phẩm</small></div>
+        <div class="tn-chat-title"><strong>Trợ lý Thiên Nhẫn</strong><small><span class="tn-chat-dot"></span> <span id="tn-chat-mode" aria-live="polite">AI + tra cứu catalog</span></small></div>
         <button id="tn-chat-reset" class="tn-chat-icon" type="button" title="Cuộc trò chuyện mới" aria-label="Cuộc trò chuyện mới"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 4v8h8"/></svg></button>
         <button id="tn-chat-close" class="tn-chat-icon" type="button" aria-label="Đóng trợ lý"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </header>
@@ -854,7 +858,7 @@
         <input id="tn-chat-input" maxlength="300" autocomplete="off" placeholder="Nhập câu hỏi của bạn…" type="text">
         <button id="tn-chat-send" type="submit" aria-label="Gửi câu hỏi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button>
       </form>
-      <footer class="tn-chat-footer">Tra cứu tự động · Chỉ sử dụng dữ liệu catalog.</footer>
+      <footer class="tn-chat-footer">AI có thể sai · Không nhập thông tin cá nhân. Giá và tồn kho từ catalog.</footer>
     </section>
   </div>
 
@@ -1889,7 +1893,7 @@
     }
 
     // Catalog assistant: deterministic Vietnamese intent matching. All facts come from PRODUCTS
-    // and the same live stock state as the storefront. No model, network calls or API keys.
+    // and the same live stock state as the storefront. Optional AI handles conversation.
     const chatNormalize = s => norm(s).replace(/\bd\s*\.\s*i\s*\.\s*d\b/g,'did').replace(/\bf\s*\.\s*c\s*\.\s*c\b/g,'fcc').replace(/×/g,'x');
     const chatEscapeRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
     const chatWord=(text,word)=>new RegExp('(?:^|[^a-z0-9])'+chatEscapeRe(word)+'(?=$|[^a-z0-9])','i').test(text);
@@ -2540,17 +2544,139 @@
       // Keep the start of multi-card replies visible; short replies scroll into view.
       requestAnimationFrame(()=>{log.scrollTop=Math.max(0,wrap.offsetTop-12);});
     }
+    // Hybrid assistant: conversational AI is optional. Product facts, images and
+    // stock always come from the storefront's existing catalog and live stock feed.
+    const TN_AI_ENDPOINT='https://phutungchinhhieu-ai.hle27765.workers.dev/chat';
+    const TN_AI_ORIGINS=new Set(['https://hle27765-dotcom.github.io','https://phutungchinhhieu.vn','https://www.phutungchinhhieu.vn']);
+    let chatAIHistory=[],chatAISending=false,chatAIAbort=null,chatAIGeneration=0,chatAICooldown=0;
+    function chatAIRedact(value,max=650){
+      return String(value??'').replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[email]')
+        .replace(/(?:\+?84|0)(?:[ .-]?\d){9,10}(?![0-9])/g,'[số điện thoại]')
+        .replace(/\b\d{13,19}\b/g,'[số đã ẩn]').trim().slice(0,max);
+    }
+    function chatAIOnSite(){return TN_AI_ORIGINS.has(location.origin);}
+    function chatAIStatus(label){const el=document.getElementById('tn-chat-mode');if(el)el.textContent=label;}
+    function chatAIBusy(busy){
+      chatAISending=busy;
+      const input=document.getElementById('tn-chat-input'),send=document.getElementById('tn-chat-send');
+      input.disabled=busy;send.disabled=busy;
+      document.getElementById('tn-chat-form').setAttribute('aria-busy',String(busy));
+      for(const el of document.querySelectorAll('#tn-chat-suggestions button'))el.disabled=busy;
+    }
+    function chatAITyping(){
+      const log=document.getElementById('tn-chat-log'),wrap=document.createElement('div');
+      wrap.className='tn-chat-msg tn-chat-thinking';wrap.setAttribute('role','status');
+      const bubble=document.createElement('div');bubble.className='tn-chat-bubble';bubble.textContent='Đang suy nghĩ…';wrap.append(bubble);log.append(wrap);
+      requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;});return wrap;
+    }
+    function chatAIContext(){
+      const selected=chatSelectedId?PRODUCT_BY_ID.get(chatSelectedId):state.detail?PRODUCT_BY_ID.get(state.detail):null;
+      const names=chatVisibleResults.slice(0,4).map((x,i)=>(i+1)+'. '+x.p.name).join('; ');
+      return chatAIRedact([chatContextLabel(chatContext),selected?'Sản phẩm đang xem: '+selected.name:'',names?'Kết quả đang hiển thị: '+names:''].filter(Boolean).join(' | '),450);
+    }
+    function chatAIDirect(t){
+      // Exact, stateful UI actions don't need a model and must keep their semantics.
+      const commands=[...chatStartChips,...chatEndChips,'Tất cả tình trạng','Lọc theo đời xe','Xem không lọc đời xe','Xem phụ tùng lẻ','Không rõ vị trí','Chọn dòng xe','Nhập dòng xe khác','Cách chọn đúng phụ tùng','Tìm cho xe của mình','Xem sản phẩm'];
+      if(commands.some(x=>chatNaturalText(x)===t))return true;
+      if(chatOrdinal(t)!==null||chatFAQ(t)||chatFactKind(t)||chatFindCode(t))return true;
+      if(chatHas(t,['tu van vien','hotline','zalo','lien he','so sanh san pham','gia thap nhat','re hon','danh gia cao','ban chay','chi con hang','het hang','cach sua','xe bi rung','xe bi giat','xe bi keu','tu thay','huong dan lap']))return true;
+      if(chatTopicFor(t)&&chatQuestionIsDefinition(t))return true;
+      // Exact model + part search, short catalog filters and existing chip selections.
+      if(chatFindPart(t)&&chatFindBike(t)&&!chatQuestionIsDefinition(t))return true;
+      if(t.split(/\s+/).length<=4&&chatIsProductQuery(t))return true;
+      return false;
+    }
+    function chatAIQuery(original,rewritten){
+      const a=chatNaturalText(original),b=chatNaturalText(rewritten);
+      if(!b)return original;
+      const known=chatNaturalText([original,...chatAIHistory.filter(x=>x.role==='user').map(x=>x.content),chatAIContext()].join(' '));
+      const entities=t=>[chatFindBike(t)?.[0],chatFindPart(t)?.name,chatFindCode(t),...chatBrandNames.filter(x=>chatWord(t,chatNormalize(x)))].filter(Boolean);
+      // Never let normalization replace a recognized customer model, part, brand or code.
+      const from=entities(a),to=entities(b),allowed=entities(known);
+      if(from.some(x=>!to.includes(x)))return original;
+      if(to.some(x=>!allowed.includes(x)&&!chatWord(known,chatNormalize(x))))return original;
+      // Never drop or invent a numeric constraint (year, size, price, model suffix).
+      const digits=t=>t.match(/\d+/g)||[];
+      if(digits(a).some(x=>!digits(b).includes(x))||digits(b).some(x=>!digits(known).includes(x)))return original;
+      if(chatFactKind(a)&&chatFactKind(a)!==chatFactKind(b))return original;
+      return rewritten;
+    }
+    function chatAIInterpret(query,data){
+      const t=chatNaturalText(query);
+      if(!data||!['chat','catalog','contact'].includes(data.mode)||typeof data.reply!=='string'||!data.reply.trim())throw new Error('Invalid AI response');
+      if(data.mode==='contact')return chatAnswer('Tư vấn viên');
+      if(data.mode==='catalog')return chatAnswer(chatAIQuery(query,typeof data.query==='string'?data.query.slice(0,180):query));
+      // A model may explain general concepts, but not source product-specific facts.
+      const productRequest=chatIsProductQuery(t)&&!chatQuestionIsDefinition(t)&&chatHas(t,['tim','mua','co loai','nen chon','nen mua','gia','hang','goi y','tu van','cho xe','phu hop','recommend','buy']);
+      if(productRequest||chatFactKind(t))return chatAnswer(query);
+      const modelText=chatAIRedact(data.reply,1000),normalized=chatNaturalText(modelText);
+      if(/\b\d[\d.,\s]*(?:vnd|dong|nghin|trieu)\b|[₫đ]\s*\d|\d\s*[₫đ]|https?:\/\//i.test(modelText)||
+          chatHas(normalized,['dang con hang','hien con hang','chac chan lap','dam bao lap','chac chan tuong thich','co san tai','gia ban la']))return chatAnswer(query);
+      const suggestions=Array.isArray(data.suggestions)?[...new Set(data.suggestions.filter(x=>typeof x==='string').map(x=>chatAIRedact(x,75)).filter(Boolean))].slice(0,4):[];
+      return {text:modelText,chips:suggestions.length?suggestions: ['Tìm theo dòng xe','Tìm theo mã phụ tùng','Tư vấn viên'],results:[],contact:false};
+    }
+    function chatAIRecord(query,r){
+      const resultNames=(r.results||[]).map((x,i)=>(i+1)+'. '+x.p.name).join('; ');
+      chatAIHistory.push({role:'user',content:chatAIRedact(query,450)},{role:'assistant',content:chatAIRedact(r.text+(resultNames?'\nSản phẩm: '+resultNames:''),650)});
+      chatAIHistory=chatAIHistory.slice(-8);
+    }
+    function chatAILocalAnswer(query){
+      const t=chatNaturalText(query);
+      if(chatHas(t,['moi tim hieu','moi voi','chua biet gi','khong ranh','nguoi moi','new to','beginner'])&&!chatIsProductQuery(t)){
+        return {text:'Không sao đâu, mình sẽ giúp bạn tìm hiểu từng bước! Bạn không cần biết mã phụ tùng ngay. Trước hết, bạn đang chạy xe gì? Mình có thể giải thích chức năng của từng loại phụ tùng và hướng dẫn cách tìm đúng sản phẩm.',chips:['Tìm theo dòng xe','Nhông sên dĩa là gì?','Bạc đạn dùng để làm gì?','Tư vấn viên'],results:[],contact:false};
+      }
+      if(chatHas(t,['giup gi','giup duoc gi','giup toi lam gi','giup minh lam gi','giup toi gi','co the lam gi','what can you do','how can you help'])&&!chatIsProductQuery(t)){
+        return {text:'Mình có thể giúp bạn tìm hiểu công dụng phụ tùng, chọn loại theo xe, tìm mã, so sánh giá hoặc xem tình trạng hàng từ catalog. Bạn có muốn bắt đầu bằng dòng xe mình đang sử dụng không?',chips:['Tìm theo dòng xe','Tìm theo mã phụ tùng','Nhông sên dĩa là gì?','Tư vấn viên'],results:[],contact:false};
+      }
+      return chatAnswer(query);
+    }
+    async function chatAIFetch(query,controller){
+      const response=await fetch(TN_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:chatAIRedact(query,450),history:chatAIHistory,context:chatAIContext()}),signal:controller.signal,cache:'no-store',credentials:'omit'});
+      if(!response.ok){const err=new Error('AI unavailable');err.status=response.status;throw err;}
+      return response.json();
+    }
     function chatReset(){
+      chatAIGeneration++;if(chatAIAbort)chatAIAbort.abort();chatAIAbort=null;chatAIHistory=[];chatAIBusy(false);
       chatStarted=true;chatContext=chatNewContext();chatLastResults=[];chatResultOffset=0;chatVisibleResults=[];chatSelectedId=null;chatQuestionPending=null;chatLearningTopic=null;chatAwaitingEducation=false;
       document.getElementById('tn-chat-log').replaceChildren();
-      chatAddMessage('Xin chào! Mình là trợ lý tra cứu của Thiên Nhẫn. Bạn đang tìm phụ tùng nào? Bạn có thể hỏi về công dụng của phụ tùng, chọn theo dòng xe, so sánh sản phẩm, giá và tồn kho. Ví dụ: “Nhông sên dĩa là gì?” hoặc “Mình đi Honda Blade nên chọn loại nào?”. Mình tra cứu trong '+PRODUCTS.length.toLocaleString('vi-VN')+' sản phẩm.');
-      chatSetChips(chatStartChips);
+      chatAIStatus(chatAIOnSite()?'AI + tra cứu catalog':'Tra cứu catalog (bản xem trước)');
+      chatAddMessage('Chào bạn! Mình là trợ lý Thiên Nhẫn. Bạn cứ hỏi tự nhiên nhé — mình có thể giải thích phụ tùng, giúp chọn theo xe, so sánh lựa chọn và tra cứu giá, tồn kho từ '+PRODUCTS.length.toLocaleString('vi-VN')+' sản phẩm trên website. Bạn đang đi xe gì, hoặc muốn tìm hiểu điều gì trước?');
+      chatSetChips(['Mình mới tìm hiểu phụ tùng','Bạn có thể giúp gì cho mình?','Tìm theo dòng xe','Tìm theo mã phụ tùng','Nhông sên dĩa là gì?','Sản phẩm bán chạy']);
     }
-    function chatSend(value){
-      const input=document.getElementById('tn-chat-input'),query=String(value??input.value).trim().slice(0,300);if(!query)return;
-      input.value='';chatAddMessage(query,true);
-      try{const r=chatAnswer(query);chatAddMessage(r.text,false,r.results,r.contact);chatSetChips(r.chips);}
-      catch(e){console.warn('Catalog assistant:',e);chatAddMessage('Mình chưa thể tra cứu câu hỏi này. Bạn hãy thử nhập mã sản phẩm hoặc liên hệ Thiên Nhẫn.',false,[],true);chatSetChips(chatStartChips);}
+    async function chatSend(value){
+      const input=document.getElementById('tn-chat-input'),query=String(value??input.value).trim().slice(0,300);
+      if(!query||chatAISending)return;
+      const generation=chatAIGeneration;input.value='';chatAddMessage(query,true);chatAIBusy(true);
+      let r=null,typing=null,timer=null;
+      try{
+        const t=chatNaturalText(query);
+        if(chatAIOnSite()&&!chatAIDirect(t)&&Date.now()>=chatAICooldown){
+          typing=chatAITyping();chatAIStatus('AI đang xử lý…');const controller=new AbortController();chatAIAbort=controller;
+          timer=setTimeout(()=>controller.abort(),24000);
+          try{
+            const data=await chatAIFetch(query,controller);
+            if(generation!==chatAIGeneration)return;
+            r=chatAIInterpret(query,data);chatAIStatus('AI + dữ liệu catalog');
+          }catch(e){
+            if(generation!==chatAIGeneration)return;
+            chatAICooldown=Date.now()+(e.status===429?60000:15000);
+            chatAIStatus('Tra cứu catalog · AI tạm gián đoạn');
+          }finally{clearTimeout(timer);if(generation===chatAIGeneration)chatAIAbort=null;typing?.remove();}
+        }
+        if(generation!==chatAIGeneration)return;
+        if(!r){
+          r=chatAILocalAnswer(query);
+          if(!chatAIOnSite())chatAIStatus('Tra cứu catalog (bản xem trước)');
+          else if(Date.now()<chatAICooldown)chatAIStatus('Tra cứu catalog · AI tạm gián đoạn');
+        }
+        chatAIRecord(query,r);chatAddMessage(r.text,false,r.results||[],!!r.contact);chatSetChips(r.chips||[]);
+      }catch(e){
+        if(generation!==chatAIGeneration)return;
+        console.warn('Thiên Nhẫn assistant:',e);
+        chatAddMessage('Mình chưa xử lý được câu hỏi này. Bạn thử nhập tên xe, loại phụ tùng hoặc mã sản phẩm nhé.',false,[],true);chatSetChips(chatStartChips);
+      }finally{
+        if(generation===chatAIGeneration){chatAIBusy(false);if(!document.getElementById('tn-chat-panel').hidden&&document.activeElement===document.body)input.focus();}
+      }
     }
     function chatToggle(open){
       const panel=document.getElementById('tn-chat-panel'),launch=document.getElementById('tn-chat-launch');
